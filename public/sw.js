@@ -2,8 +2,18 @@
 const CACHE = 'nashty-shell-v1'
 const SHELL = ['/', '/manifest.webmanifest', '/icons/logo-96.webp', '/icons/icon-192.png']
 
+// Also saves the built JS and CSS that the page links to, so the first visit already works offline later.
+async function install() {
+  const c = await caches.open(CACHE)
+  await c.addAll(SHELL)
+  const page = await c.match('/')
+  const html = page ? await page.text() : ''
+  const assets = [...html.matchAll(/(?:src|href)="(\/assets\/[^"]+)"/g)].map((m) => m[1])
+  await c.addAll(assets)
+}
+
 self.addEventListener('install', (event) => {
-  event.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()))
+  event.waitUntil(install().then(() => self.skipWaiting()))
 })
 
 self.addEventListener('activate', (event) => {
@@ -33,7 +43,7 @@ self.addEventListener('fetch', (event) => {
     event.respondWith(
       fetch(req)
         .then((res) => put('/', res))
-        .catch(() => caches.match('/')),
+        .catch(() => caches.match('/', { ignoreVary: true })),
     )
     return
   }
@@ -44,7 +54,7 @@ self.addEventListener('fetch', (event) => {
 
   // Built files have a hash in their name and never change, so the saved copy is safe to use.
   event.respondWith(
-    caches.match(req).then((hit) => {
+    caches.match(req, { ignoreVary: true }).then((hit) => {
       const net = fetch(req)
         .then((res) => put(req, res))
         .catch(() => hit)

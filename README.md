@@ -1,22 +1,288 @@
 # Nashty Menu
 
-Menu digital Nashty Hot Chicken (Galaxy, Bekasi Selatan): menu untuk tamu lewat QR code, plus dashboard staf.
+Menu digital Nashty Hot Chicken (Galaxy, Bekasi Selatan): menu untuk tamu lewat QR code, plus dashboard untuk staf.
 Digital menu for Nashty Hot Chicken (Galaxy, Bekasi Selatan): a guest menu opened from a QR code, plus a staff dashboard.
 
-## Status
+- `/` menu tamu / guest menu
+- `/admin` dashboard staf / staff dashboard
+- `/qr` halaman QR untuk dicetak / printable QR page
 
-Tahap 1: desain (wireframe dan mockup). Website asli belum dibuat.
-Stage 1: design (wireframe and mockup). The real site is not built yet.
+[Bahasa Indonesia](#bahasa-indonesia) | [English](#english)
 
-- `design/wireframe.html`: wireframe hitam-putih / black-and-white wireframe
-- `design/mockup.html`: mockup lengkap, bisa dibuka langsung di browser / full mockup, open it in a browser
-- `design/screenshots/`: tangkapan layar 390px / screenshots at 390px
-- `design/src/mockup.src.html`: sumber mockup / mockup source
+---
 
-Build ulang mockup / rebuild the mockup:
+## Bahasa Indonesia
 
+### Isi proyek
+
+| Bagian | Isi |
+| --- | --- |
+| `src/guest` | Menu tamu. Ringan (sekitar 77 KB JavaScript terkompresi), tetap tampil saat offline. |
+| `src/admin` | Dashboard staf: saklar Habis, edit menu, foto, Highlight, promo, kategori, merch, tempat sampah, riwayat, akun. |
+| `src/qr` | Halaman QR "Scan untuk lihat menu". |
+| `src/config.ts` | Pengaturan yang mungkin kamu ubah: mode menu habis, jam buka, alamat, link, alamat QR. |
+| `supabase/migrations` | SQL database: `001_schema.sql` (tabel dan keamanan), `002_seed.sql` (55 menu), `003_storage.sql` (tempat foto). |
+| `tests/local` | Tes keamanan database dan tes "staf ceroboh" di browser. |
+| `design` | Wireframe dan mockup yang sudah disetujui. |
+
+Teknologi: React, TypeScript, Vite, Supabase (database, login, foto), Cloudflare Pages, Tabler Icons.
+
+### 1. Buat project Supabase
+
+1. Buka [supabase.com](https://supabase.com), buat project baru. Pilih region **Southeast Asia (Singapore)**. Simpan password database di tempat aman (tidak dipakai di website).
+2. Buka **SQL Editor**, tempel dan jalankan file ini **berurutan**, satu per satu:
+   1. `supabase/migrations/001_schema.sql`
+   2. `supabase/migrations/002_seed.sql`
+   3. `supabase/migrations/003_storage.sql`
+3. Buka **Authentication, Sign In / Providers**. Matikan **Allow new users to sign up** (hanya Owner yang menambah staf).
+4. Buka **Authentication, URL Configuration**. Isi **Site URL** dengan `https://nashty-menu.pages.dev` dan tambahkan `https://nashty-menu.pages.dev/admin` ke **Redirect URLs** (untuk link "Lupa password").
+5. Hapus isi tempat sampah otomatis setelah 30 hari: buka **Database, Extensions**, aktifkan `pg_cron`, lalu jalankan di SQL Editor:
+
+   ```sql
+   select cron.schedule('nashty-purge-trash', '17 3 * * *', 'select public.purge_trash()');
+   ```
+
+### 2. Buat akun Owner pertama
+
+1. **Authentication, Users, Add user, Create new user**. Isi email dan password, centang **Auto Confirm User**.
+2. Di SQL Editor, jalankan (ganti emailnya):
+
+   ```sql
+   insert into public.staff (user_id, email, display_name, role)
+   select id, email, 'Owner 1', 'owner' from auth.users where email = 'email-owner@contoh.com';
+   ```
+
+3. Staf berikutnya: buat user-nya di **Authentication, Users** seperti langkah 1, lalu Owner mendaftarkannya dari dashboard: **Lainnya, Akun staf, Tambah staf** (pilih Operator atau Owner).
+
+Satu akun per orang. Jangan pakai akun bersama, supaya riwayat perubahan menunjukkan siapa yang mengubah.
+
+### 3. Kunci untuk website (environment variables)
+
+Ambil dari **Project Settings, API Keys**:
+
+| Nama | Isi |
+| --- | --- |
+| `VITE_SUPABASE_URL` | Project URL, misal `https://abcd1234.supabase.co` |
+| `VITE_SUPABASE_ANON_KEY` | Kunci **anon public** (atau **publishable**, `sb_publishable_...`) |
+
+Hanya kunci anon / publishable. **Jangan pernah** memakai kunci `service_role` atau `sb_secret_...` di website atau di repo. Keamanan dijaga oleh aturan database (Row Level Security), bukan oleh kunci.
+
+### 4. Jalankan di komputer (opsional)
+
+Butuh Node.js 22.
+
+```bash
+npm install
 ```
-node design/tools/build-mockup.js design/src/mockup.src.html design/mockup.html design/tools/tabler-icons.json design/tools/qr.svg
+
+```bash
+cp .env.example .env
 ```
+
+Isi dua nilai di `.env`, lalu:
+
+```bash
+npm run dev
+```
+
+Buka `http://localhost:5173`. Tanpa `.env`, menu tamu tetap tampil memakai data menu cetak, dan dashboard memberi tahu bahwa Supabase belum tersambung.
+
+Cek keamanan project Supabase kamu (tamu tidak boleh mengubah apa pun):
+
+```bash
+npm run check:rls
+```
+
+### 5. Deploy ke Cloudflare Pages
+
+1. Di Cloudflare: **Workers & Pages, Create, Pages, Connect to Git**, pilih repo `nashty-menu`, branch `main`.
+2. Nama project: `nashty-menu` (alamatnya jadi `nashty-menu.pages.dev`, sama dengan alamat di QR).
+3. Build command: `npm run build`. Build output directory: `dist`.
+4. **Environment variables** (Production dan Preview): `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`, dan `NODE_VERSION` = `22`.
+5. Simpan dan deploy. Setiap push ke `main` akan deploy otomatis.
+6. Buka `https://nashty-menu.pages.dev/qr`, tekan **Cetak**.
+
+Kalau nanti pakai domain sendiri, ubah `SITE_URL` di `src/config.ts` lalu cetak ulang QR.
+
+### Pengaturan di `src/config.ts`
+
+- `SOLD_OUT_MODE`: `'grey'` (menu habis tetap tampil abu-abu dengan tulisan Habis) atau `'hide'` (menu habis disembunyikan).
+- `HOURS`, `ADDRESS`, `LINKS`: jam buka, alamat, Instagram, WhatsApp, cek poin.
+- `SITE_URL`: alamat di QR code.
+
+### Ganti logo dan gambar
+
+- Logo: `public/icons/logo-96.webp`, `logo-256.webp`, `icon-192.png`, `icon-512.png`, `maskable-512.png`, `apple-touch-icon.png`.
+- Gambar saat link dibagikan: `public/og-image.png` (1200 x 630).
+- Foto menu: tambahkan dari dashboard (**Edit menu, Foto**). Foto dipotong dan dikecilkan otomatis.
+
+### Peran staf
+
+| Bisa | Owner | Operator |
+| --- | --- | --- |
+| Saklar Tersedia / Habis, ganti foto | Ya | Ya |
+| Pilih Highlight, nyalakan / matikan promo | Ya | Ya |
+| Harga promo | Ya | Ya, minimal 50% dari harga normal |
+| Ubah harga normal, nama, deskripsi | Ya | Tidak |
+| Tambah, sembunyikan, hapus menu | Ya | Tidak |
+| Kategori, akun staf, riwayat perubahan | Ya | Tidak |
+
+Aturan ini dijaga di database, bukan hanya dengan menyembunyikan tombol. Batas promo operator bisa diubah Owner di tabel `app_settings` (`operator_promo_min_pct`).
+
+### Fitur keamanan untuk staf
+
+- Menu baru dan salinan selalu mulai **tersembunyi** sampai ditekan **Tayangkan**. Promo bisa disimpan sebagai **draft**.
+- Setiap perubahan bisa dibatalkan 10 detik lewat **Batalkan**. Owner bisa **Kembalikan** dari 50 perubahan terakhir.
+- Hapus = pindah ke **tempat sampah**, bisa dipulihkan 30 hari.
+- Isian yang belum disimpan tersimpan di HP (aman kalau tab tertutup atau internet putus).
+- Kalau dua orang mengedit menu yang sama, yang menyimpan kedua diberi tahu dan tidak menimpa.
+
+### Tes lokal
+
+Tes keamanan database (Postgres 16 lokal, 59 tes):
+
+```bash
+bash tests/local/run.sh
+```
+
+Tes "staf ceroboh" di browser memakai pengganti Supabase lokal (Postgres + [PostgREST](https://postgrest.org) 12). Lihat komentar di `tests/local/stack/start.sh` dan `tests/local/careless.cjs`.
+
+---
+
+## English
+
+### What is in the project
+
+| Part | Contents |
+| --- | --- |
+| `src/guest` | Guest menu. Light (about 77 KB of compressed JavaScript), still shows when offline. |
+| `src/admin` | Staff dashboard: sold-out switch, dish editing, photos, Highlight, promos, categories, merch, trash, change history, accounts. |
+| `src/qr` | "Scan to see the menu" QR page. |
+| `src/config.ts` | Settings you may change: sold-out mode, opening hours, address, links, QR address. |
+| `supabase/migrations` | Database SQL: `001_schema.sql` (tables and security), `002_seed.sql` (55 dishes), `003_storage.sql` (photo storage). |
+| `tests/local` | Database security tests and in-browser "careless staff" tests. |
+| `design` | The approved wireframe and mockup. |
+
+Stack: React, TypeScript, Vite, Supabase (database, login, photos), Cloudflare Pages, Tabler Icons.
+
+### 1. Create the Supabase project
+
+1. Go to [supabase.com](https://supabase.com) and create a project. Choose the **Southeast Asia (Singapore)** region. Keep the database password somewhere safe (the website does not use it).
+2. Open the **SQL Editor** and run these files **in order**, one at a time:
+   1. `supabase/migrations/001_schema.sql`
+   2. `supabase/migrations/002_seed.sql`
+   3. `supabase/migrations/003_storage.sql`
+3. Open **Authentication, Sign In / Providers** and turn off **Allow new users to sign up** (only the Owner adds staff).
+4. Open **Authentication, URL Configuration**. Set **Site URL** to `https://nashty-menu.pages.dev` and add `https://nashty-menu.pages.dev/admin` to **Redirect URLs** (for "forgot password" links).
+5. Empty the trash automatically after 30 days: in **Database, Extensions** enable `pg_cron`, then run in the SQL Editor:
+
+   ```sql
+   select cron.schedule('nashty-purge-trash', '17 3 * * *', 'select public.purge_trash()');
+   ```
+
+### 2. Create the first Owner account
+
+1. **Authentication, Users, Add user, Create new user**. Enter email and password, tick **Auto Confirm User**.
+2. In the SQL Editor, run (with the real email):
+
+   ```sql
+   insert into public.staff (user_id, email, display_name, role)
+   select id, email, 'Owner 1', 'owner' from auth.users where email = 'owner-email@example.com';
+   ```
+
+3. More staff: create the user in **Authentication, Users** as in step 1, then the Owner registers them in the dashboard: **Lainnya, Akun staf, Tambah staf** (Operator or Owner).
+
+One account per person, never shared, so the change history shows who changed what.
+
+### 3. Website keys (environment variables)
+
+From **Project Settings, API Keys**:
+
+| Name | Value |
+| --- | --- |
+| `VITE_SUPABASE_URL` | Project URL, for example `https://abcd1234.supabase.co` |
+| `VITE_SUPABASE_ANON_KEY` | The **anon public** key (or the **publishable** key, `sb_publishable_...`) |
+
+Anon / publishable key only. **Never** put the `service_role` or `sb_secret_...` key in the website or the repo. Security comes from the database rules (Row Level Security), not from the key.
+
+### 4. Run it locally (optional)
+
+Needs Node.js 22.
+
+```bash
+npm install
+```
+
+```bash
+cp .env.example .env
+```
+
+Fill in the two values in `.env`, then:
+
+```bash
+npm run dev
+```
+
+Open `http://localhost:5173`. Without `.env` the guest menu still shows the printed-menu data, and the dashboard says Supabase is not connected.
+
+Check your Supabase project's security (guests must not be able to change anything):
+
+```bash
+npm run check:rls
+```
+
+### 5. Deploy to Cloudflare Pages
+
+1. In Cloudflare: **Workers & Pages, Create, Pages, Connect to Git**, pick the `nashty-menu` repo, branch `main`.
+2. Project name: `nashty-menu` (the address becomes `nashty-menu.pages.dev`, which is the address in the QR code).
+3. Build command: `npm run build`. Build output directory: `dist`.
+4. **Environment variables** (Production and Preview): `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`, and `NODE_VERSION` = `22`.
+5. Save and deploy. Every push to `main` deploys automatically.
+6. Open `https://nashty-menu.pages.dev/qr` and press **Cetak** (print).
+
+If you move to your own domain later, change `SITE_URL` in `src/config.ts` and print the QR again.
+
+### Settings in `src/config.ts`
+
+- `SOLD_OUT_MODE`: `'grey'` (sold-out dishes stay visible, greyed, marked Habis) or `'hide'` (sold-out dishes are hidden).
+- `HOURS`, `ADDRESS`, `LINKS`: opening hours, address, Instagram, WhatsApp, points check.
+- `SITE_URL`: the address in the QR code.
+
+### Replacing the logo and images
+
+- Logo: `public/icons/logo-96.webp`, `logo-256.webp`, `icon-192.png`, `icon-512.png`, `maskable-512.png`, `apple-touch-icon.png`.
+- Link preview image: `public/og-image.png` (1200 x 630).
+- Dish photos: add them in the dashboard (**Edit menu, Foto**). Photos are cropped and compressed automatically.
+
+### Staff roles
+
+| Can | Owner | Operator |
+| --- | --- | --- |
+| Available / sold-out switch, change photo | Yes | Yes |
+| Choose Highlight, turn promos on / off | Yes | Yes |
+| Promo price | Yes | Yes, at least 50% of the normal price |
+| Change normal price, name, description | Yes | No |
+| Add, hide, delete dishes | Yes | No |
+| Categories, staff accounts, change history | Yes | No |
+
+These rules are enforced in the database, not only by hiding buttons. The Owner can change the operator promo limit in the `app_settings` table (`operator_promo_min_pct`).
+
+### Safety features for staff
+
+- New dishes and copies always start **hidden** until **Tayangkan** is pressed. Promos can be saved as **drafts**.
+- Every change can be undone for 10 seconds with **Batalkan**. The Owner can **Kembalikan** any of the last 50 changes.
+- Delete = move to the **trash**, restorable for 30 days.
+- Unsaved edits are kept on the phone (safe if the tab closes or the internet drops).
+- If two people edit the same dish, the second save is stopped with a message instead of overwriting.
+
+### Local tests
+
+Database security tests (local Postgres 16, 59 tests):
+
+```bash
+bash tests/local/run.sh
+```
+
+The in-browser "careless staff" tests use a local Supabase stand-in (Postgres + [PostgREST](https://postgrest.org) 12). See the comments in `tests/local/stack/start.sh` and `tests/local/careless.cjs`.
 
 Icons: Tabler Icons (MIT).
