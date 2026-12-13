@@ -1,0 +1,125 @@
+-- Security tests. Each test runs one statement as a role and expects it to be allowed or blocked.
+-- "Blocked" means an error OR zero rows affected (RLS hides rows silently). All changes are rolled back.
+\set QUIET on
+\pset tuples_only on
+insert into public.staff(user_id, email, display_name, role) values
+  ('00000000-0000-4000-a000-000000000001', 'owner@test.local', 'Owner Test', 'owner'),
+  ('00000000-0000-4000-a000-000000000002', 'operator@test.local', 'Kasir Test', 'operator');
+
+create table pg_temp.results(name text, ok boolean, detail text);
+
+create function pg_temp.t(p_name text, p_role text, p_uid text, p_stmt text, p_expect_allowed boolean) returns void
+language plpgsql as $$
+declare n bigint := -1; err text;
+begin
+  begin
+    perform set_config('request.jwt.claim.sub', coalesce(p_uid, ''), true);
+    execute format('set local role %I', p_role);
+    execute p_stmt;
+    get diagnostics n = row_count;
+    raise exception '__undo__';
+  exception when others then
+    if sqlerrm <> '__undo__' then err := sqlerrm; n := 0; end if;
+  end;
+  insert into pg_temp.results values (p_name, (n > 0) = p_expect_allowed,
+    case when n > 0 then 'allowed' else 'blocked' end || coalesce(' (' || err || ')', ''));
+end $$;
+
+\set OWN '''00000000-0000-4000-a000-000000000001'''
+\set OPR '''00000000-0000-4000-a000-000000000002'''
+\set STR '''00000000-0000-4000-a000-000000000003'''
+
+-- ids from the seed
+select id as nasi from public.menu_items where name_en = 'Paket Nasi' \gset
+select id as cat from public.menu_categories where name_en = 'Nashty Combos' \gset
+select id as merch from public.merch_items limit 1 \gset
+
+select pg_temp.t('guest reads visible dishes', 'anon', null, 'select id, name_id, price from public.menu_items', true);
+select pg_temp.t('guest cannot read price_wings', 'anon', null, 'select price_wings from public.menu_items', false);
+select pg_temp.t('guest cannot read include_in_new_menu', 'anon', null, 'select include_in_new_menu from public.menu_items', false);
+select pg_temp.t('guest cannot insert a dish', 'anon', null, format('insert into public.menu_items(category_id, name_id, name_en, price) values (%L, ''X'', ''X'', 1000)', :'cat'), false);
+select pg_temp.t('guest cannot change a price', 'anon', null, format('update public.menu_items set price = 1000 where id = %L', :'nasi'), false);
+select pg_temp.t('guest cannot mark sold out', 'anon', null, format('update public.menu_items set available = false where id = %L', :'nasi'), false);
+select pg_temp.t('guest cannot delete a dish', 'anon', null, format('delete from public.menu_items where id = %L', :'nasi'), false);
+select pg_temp.t('guest cannot add a category', 'anon', null, 'insert into public.menu_categories(name_id, name_en) values (''X'', ''X'')', false);
+select pg_temp.t('guest cannot rename a category', 'anon', null, format('update public.menu_categories set name_id = ''X'' where id = %L', :'cat'), false);
+select pg_temp.t('guest cannot read change log', 'anon', null, 'select * from public.change_log', false);
+select pg_temp.t('guest cannot read staff', 'anon', null, 'select * from public.staff', false);
+select pg_temp.t('guest cannot edit settings', 'anon', null, 'update public.app_settings set highlight_title_id = ''X''', false);
+select pg_temp.t('guest cannot add merch', 'anon', null, 'insert into public.merch_items(name_id, name_en) values (''X'', ''X'')', false);
+select pg_temp.t('guest cannot see hidden merch', 'anon', null, 'select id from public.merch_items', false);
+select pg_temp.t('guest cannot add staff', 'anon', null, 'select public.add_staff(''stranger@test.local'', ''X'', ''owner'')', false);
+select pg_temp.t('guest cannot bump menu version', 'anon', null, 'update public.menu_version set changed_at = now()', false);
+
+select pg_temp.t('logged-in non-staff cannot mark sold out', 'authenticated', :STR, format('update public.menu_items set available = false where id = %L', :'nasi'), false);
+select pg_temp.t('logged-in non-staff cannot add a dish', 'authenticated', :STR, format('insert into public.menu_items(category_id, name_id, name_en, price) values (%L, ''X'', ''X'', 1000)', :'cat'), false);
+
+select pg_temp.t('operator marks sold out', 'authenticated', :OPR, format('update public.menu_items set available = false where id = %L', :'nasi'), true);
+select pg_temp.t('operator replaces a photo', 'authenticated', :OPR, format('update public.menu_items set image_url = ''https://x/y.webp'', image_prev = image_url where id = %L', :'nasi'), true);
+select pg_temp.t('operator highlights a dish', 'authenticated', :OPR, format('update public.menu_items set is_highlight = true, highlight_order = 1, highlight_badge = ''Baru'' where id = %L', :'nasi'), true);
+select pg_temp.t('operator sets a promo within limit', 'authenticated', :OPR, format('update public.menu_items set promo_price = 25000, promo_active = true where id = %L', :'nasi'), true);
+select pg_temp.t('operator promo below owner limit', 'authenticated', :OPR, format('update public.menu_items set promo_price = 10000 where id = %L', :'nasi'), false);
+select pg_temp.t('operator promo higher than normal', 'authenticated', :OPR, format('update public.menu_items set promo_price = 40000 where id = %L', :'nasi'), false);
+select pg_temp.t('operator cannot change normal price', 'authenticated', :OPR, format('update public.menu_items set price = 30000 where id = %L', :'nasi'), false);
+select pg_temp.t('operator cannot rename a dish', 'authenticated', :OPR, format('update public.menu_items set name_id = ''X'' where id = %L', :'nasi'), false);
+select pg_temp.t('operator cannot hide a dish', 'authenticated', :OPR, format('update public.menu_items set is_visible = false where id = %L', :'nasi'), false);
+select pg_temp.t('operator cannot move to trash', 'authenticated', :OPR, format('update public.menu_items set deleted_at = now() where id = %L', :'nasi'), false);
+select pg_temp.t('operator cannot hard delete', 'authenticated', :OPR, format('delete from public.menu_items where id = %L', :'nasi'), false);
+select pg_temp.t('operator cannot add a dish', 'authenticated', :OPR, format('insert into public.menu_items(category_id, name_id, name_en, price) values (%L, ''X'', ''X'', 1000)', :'cat'), false);
+select pg_temp.t('operator cannot rename a category', 'authenticated', :OPR, format('update public.menu_categories set name_id = ''X'' where id = %L', :'cat'), false);
+select pg_temp.t('operator cannot add a category', 'authenticated', :OPR, 'insert into public.menu_categories(name_id, name_en) values (''X'', ''X'')', false);
+select pg_temp.t('operator cannot read change log', 'authenticated', :OPR, 'select * from public.change_log', false);
+select pg_temp.t('operator cannot see other accounts', 'authenticated', :OPR, format('select * from public.staff where user_id <> %L', :OPR), false);
+select pg_temp.t('operator cannot add staff', 'authenticated', :OPR, 'select public.add_staff(''stranger@test.local'', ''X'', ''owner'')', false);
+select pg_temp.t('operator cannot make himself owner', 'authenticated', :OPR, format('update public.staff set role = ''owner'' where user_id = %L', :OPR), false);
+select pg_temp.t('operator edits highlight title', 'authenticated', :OPR, 'update public.app_settings set highlight_title_id = ''Promo minggu ini''', true);
+select pg_temp.t('operator cannot change promo limit', 'authenticated', :OPR, 'update public.app_settings set operator_promo_min_pct = 1', false);
+select pg_temp.t('operator shows merch', 'authenticated', :OPR, format('update public.merch_items set is_visible = true where id = %L', :'merch'), true);
+select pg_temp.t('operator cannot rename merch', 'authenticated', :OPR, format('update public.merch_items set name_id = ''X'' where id = %L', :'merch'), false);
+select pg_temp.t('operator cannot add merch', 'authenticated', :OPR, 'insert into public.merch_items(name_id, name_en) values (''X'', ''X'')', false);
+select pg_temp.t('operator cannot restore from log', 'authenticated', :OPR, 'select public.restore_change(1)', false);
+
+select pg_temp.t('owner changes a price', 'authenticated', :OWN, format('update public.menu_items set price = 39000 where id = %L', :'nasi'), true);
+select pg_temp.t('owner cannot set price 0', 'authenticated', :OWN, format('update public.menu_items set price = 0 where id = %L', :'nasi'), false);
+select pg_temp.t('owner cannot set negative price', 'authenticated', :OWN, format('update public.menu_items set price = -5 where id = %L', :'nasi'), false);
+select pg_temp.t('owner cannot save empty name', 'authenticated', :OWN, format('update public.menu_items set name_id = ''  '' where id = %L', :'nasi'), false);
+select pg_temp.t('owner cannot set promo above normal', 'authenticated', :OWN, format('update public.menu_items set promo_price = 38000 where id = %L', :'nasi'), false);
+select pg_temp.t('owner cannot set 3 tags', 'authenticated', :OWN, format('update public.menu_items set tags = array[''Baru'',''Pedas'',''Favorit''] where id = %L', :'nasi'), false);
+select pg_temp.t('owner cannot set heat 5', 'authenticated', :OWN, format('update public.menu_items set heat_max = 5 where id = %L', :'nasi'), false);
+select pg_temp.t('owner adds a dish', 'authenticated', :OWN, format('insert into public.menu_items(category_id, name_id, name_en, price) values (%L, ''Tes'', ''Test'', 10000)', :'cat'), true);
+select pg_temp.t('owner adds a category', 'authenticated', :OWN, 'insert into public.menu_categories(name_id, name_en) values (''Promo 2 Hari'', ''2-Day Promo'')', true);
+select pg_temp.t('owner moves dish to trash', 'authenticated', :OWN, format('update public.menu_items set deleted_at = now() where id = %L', :'nasi'), true);
+select pg_temp.t('owner reads change log', 'authenticated', :OWN, 'select * from public.change_log', true);
+select pg_temp.t('owner adds staff by email', 'authenticated', :OWN, 'select public.add_staff(''stranger@test.local'', ''Kasir 2'', ''operator'')', true);
+select pg_temp.t('last owner cannot demote himself', 'authenticated', :OWN, format('update public.staff set role = ''operator'' where user_id = %L', :OWN), false);
+
+-- Delete then restore, end to end (committed inside this block, then checked).
+do $$
+declare v_id uuid; v_log bigint; v_deleted timestamptz; v_vis boolean;
+begin
+  select id into v_id from public.menu_items where name_en = 'Lava Fries';
+  perform set_config('request.jwt.claim.sub', '00000000-0000-4000-a000-000000000001', true);
+  set local role authenticated;
+  update public.menu_items set deleted_at = now() where id = v_id;
+  select is_visible into v_vis from public.menu_items where id = v_id;
+  reset role;
+  select max(id) into v_log from public.change_log where row_id = v_id::text;
+  perform set_config('request.jwt.claim.sub', '00000000-0000-4000-a000-000000000001', true);
+  set local role authenticated;
+  perform public.restore_change(v_log);
+  select deleted_at into v_deleted from public.menu_items where id = v_id;
+  reset role;
+  insert into pg_temp.results values ('delete then restore a dish', v_deleted is null,
+    case when v_deleted is null then 'restored' else 'still deleted' end);
+end $$;
+
+do $$
+declare n int; who text;
+begin
+  select count(*), string_agg(distinct actor_name, ',') into n, who from public.change_log where action = 'update' and row_id = (select id::text from public.menu_items where name_en = 'Lava Fries');
+  insert into pg_temp.results values ('change log records who', n >= 2 and who = 'Owner Test', n || ' entries by ' || who);
+end $$;
+
+\pset tuples_only off
+select case when ok then 'PASS' else 'FAIL' end as result, name, detail from pg_temp.results;
+select count(*) filter (where ok) as passed, count(*) filter (where not ok) as failed from pg_temp.results;
