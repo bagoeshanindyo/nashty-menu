@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nashty Menu - Mockup v2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=DM+Sans:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Tokens copied from the landing page (index.html :root) */
+:root{
+  --o:#FF6B00;--o2:#FF8A00;
+  --bg:#080808;--s1:#0e0e0e;--s2:#141414;--s3:#1a1a1a;--s4:#222222;
+  --w:#fff;--mu:#888;--mu2:#444;
+  --bw:rgba(255,255,255,.07);--bw2:rgba(255,255,255,.12);
+  --bo:rgba(255,107,0,.22);
+  --g:#F5C842;
+  --tx2:rgba(255,255,255,.74);
+  --r-card:18px;--r-sm:12px;--r-pill:100px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#050505;color:var(--w);font-family:'DM Sans',sans-serif;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+.ic{display:inline-block;vertical-align:middle;flex-shrink:0}
+.mono{font-family:'DM Mono',monospace}
+
+/* ---------- Board (the page that holds the phone frames) ---------- */
+.board{max-width:1680px;margin:0 auto;padding:40px 24px 80px}
+.bh{max-width:860px;margin-bottom:36px}
+.bh .s-label{margin-bottom:12px}
+.bh h1{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:56px;line-height:.92;text-transform:uppercase}
+.bh h1 em{font-style:normal;color:var(--o)}
+.bh p{color:var(--mu);font-size:16px;line-height:1.6;margin-top:12px}
+.grp{margin:56px 0 18px;border-top:1px solid var(--bw);padding-top:28px}
+.grp h2{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:34px;text-transform:uppercase}
+.grp p{color:var(--mu);font-size:15px;margin-top:4px;max-width:760px;line-height:1.55}
+.row{display:flex;flex-wrap:wrap;gap:36px;align-items:flex-start}
+.fw{width:390px;max-width:100%}
+.ft{font-family:'DM Mono',monospace;font-size:12px;color:var(--mu);margin-bottom:10px;display:flex;gap:8px;align-items:center}
+.ft b{color:var(--o);font-weight:500}
+.notes{margin-top:14px;list-style:none;counter-reset:n}
+.notes li{counter-increment:n;font-size:14px;color:var(--tx2);line-height:1.5;padding-left:30px;position:relative;margin-bottom:7px}
+.notes li::before{content:counter(n);position:absolute;left:0;top:1px;width:20px;height:20px;border-radius:50%;border:1px solid var(--bo);color:var(--o);font:500 11px/18px 'DM Mono',monospace;text-align:center}
+.demo-tag{display:inline-block;font-family:'DM Mono',monospace;font-size:11px;color:var(--g);border:1px solid rgba(245,200,66,.3);border-radius:6px;padding:1px 6px}
+
+/* Phone frame */
+.phone{width:390px;max-width:100%;height:844px;border:1px solid var(--bw2);border-radius:28px;overflow:hidden;background:var(--bg);position:relative}
+.scr{height:100%;overflow-y:auto;overflow-x:hidden;position:relative;scrollbar-width:none}
+.scr::-webkit-scrollbar{display:none}
+
+/* ---------- Shared components (landing page style) ---------- */
+.s-label{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--o);display:flex;align-items:center;gap:10px}
+.s-label::before{content:'';width:20px;height:1px;background:var(--o)}
+.btn-fire{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--o);color:var(--bg);min-height:48px;padding:0 26px;border-radius:var(--r-pill);font-size:16px;font-weight:700;border:none;cursor:pointer;text-decoration:none;white-space:nowrap}
+.btn-ghost{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:transparent;color:var(--w);min-height:48px;padding:0 22px;border-radius:var(--r-pill);font-size:15px;font-weight:500;border:1px solid rgba(255,255,255,.15);cursor:pointer;text-decoration:none;white-space:nowrap}
+.btn-ghost:disabled,.btn-fire:disabled{opacity:.38;cursor:not-allowed}
+.btn-block{width:100%}
+.badge{display:inline-flex;align-items:center;gap:4px;background:var(--o);color:var(--bg);font-size:12px;font-weight:700;letter-spacing:.02em;padding:3px 10px;border-radius:var(--r-pill);line-height:1.3}
+.tag{display:inline-flex;align-items:center;gap:4px;background:rgba(255,107,0,.12);border:1px solid var(--bo);color:var(--o);font-size:12px;font-weight:700;padding:2px 9px;border-radius:var(--r-pill);line-height:1.3}
+.tag.so{background:rgba(255,255,255,.06);border-color:var(--bw2);color:var(--w)}
+.thumb{background:var(--s3);border:1px solid var(--bw);display:flex;align-items:center;justify-content:center;color:var(--mu2);border-radius:var(--r-sm);aspect-ratio:1/1;overflow:hidden}
+
+/* ---------- Guest menu ---------- */
+.g-top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--bw)}
+.g-hd{display:flex;align-items:center;justify-content:space-between;padding:12px 16px 8px}
+.logo{display:flex;align-items:center;gap:10px}
+.logo img{width:40px;height:40px;border-radius:10px;border:1px solid rgba(255,107,0,.2);display:block;flex-shrink:0}
+.logo.big{flex-direction:column;gap:12px}
+.logo.big img{width:88px;height:88px;border-radius:20px;border:2px solid var(--bo)}
+.brand{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:26px;letter-spacing:.04em;color:var(--o);line-height:1}
+.brand small{display:block;font-family:'DM Sans',sans-serif;font-size:13px;font-weight:500;letter-spacing:0;color:var(--mu);margin-top:3px}
+.lang{display:flex;align-items:center;border:1px solid var(--bw2);border-radius:var(--r-pill);padding:3px;gap:2px}
+.lang .ic{color:var(--mu);margin:0 4px 0 8px}
+.lang button{min-width:44px;height:38px;border:none;background:none;border-radius:var(--r-pill);font-size:15px;font-weight:700;color:var(--mu);cursor:pointer}
+.lang button.on{background:var(--o);color:var(--bg)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:6px 16px 12px;scrollbar-width:none;scroll-behavior:smooth}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex-shrink:0;min-height:44px;padding:0 14px;border-radius:var(--r-pill);border:1px solid var(--bw2);background:var(--s2);color:var(--tx2);font-size:14px;font-weight:600;cursor:pointer;white-space:nowrap}
+.chip.on{background:var(--o);border-color:var(--o);color:var(--bg)}
+.g-body{padding:16px 16px 0}
+.search{display:flex;align-items:center;gap:10px;background:var(--s2);border:1px solid var(--bw2);border-radius:var(--r-pill);padding:0 16px;height:50px;color:var(--mu)}
+.search input{flex:1;background:none;border:none;outline:none;font-size:16px;color:var(--w);min-width:0}
+.search input::placeholder{color:var(--mu)}
+.offline{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--tx2);background:var(--s2);border:1px solid var(--bw);border-radius:var(--r-sm);padding:10px 12px;margin-top:12px}
+.offline .ic{color:var(--g)}
+.sec{padding-top:30px;scroll-margin-top:120px}
+.sh{margin-bottom:14px}
+.st{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:30px;line-height:.95;text-transform:uppercase;letter-spacing:-.005em}
+.ss{font-size:14px;color:var(--mu);margin-top:4px}
+.sh .s-label{margin-bottom:8px}
+.sub-sh{margin:22px 0 12px;display:flex;align-items:baseline;gap:10px;border-top:1px solid var(--bw);padding-top:16px}
+.sub-sh h3{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:21px;text-transform:uppercase;line-height:1}
+.sub-sh span{font-size:13px;color:var(--mu)}
+.list{display:flex;flex-direction:column;gap:10px}
+
+.card{display:grid;grid-template-columns:84px 1fr;column-gap:14px;row-gap:8px;background:var(--s2);border:1px solid var(--bw);border-radius:var(--r-card);padding:12px}
+.card .thumb{width:84px}
+.cb{display:flex;flex-direction:column;justify-content:center;gap:5px;min-width:0}
+.tags{display:flex;gap:6px;flex-wrap:wrap}
+.dn{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:20px;line-height:1;text-transform:uppercase;letter-spacing:.005em}
+.pr{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px}
+.price{font-family:'DM Mono',monospace;font-size:15px;font-weight:500;color:var(--w)}
+.pn{font-size:13px;color:var(--mu)}
+.sz{display:inline-flex;align-items:baseline;gap:6px}
+.old{font-family:'DM Mono',monospace;font-size:14px;color:var(--mu);text-decoration:line-through}
+.promo{font-family:'DM Mono',monospace;font-size:18px;font-weight:500;color:var(--o)}
+.save{font-size:12px;font-weight:700;color:var(--o);border:1px solid var(--bo);border-radius:var(--r-pill);padding:1px 8px}
+.dd{grid-column:1/-1;font-size:14px;line-height:1.45;color:var(--tx2)}
+.meta{grid-column:1/-1;display:flex;align-items:center;gap:8px;font-size:13px;color:var(--g)}
+.heat{display:inline-flex;gap:1px;color:var(--o)}
+.heat .off{color:var(--mu2)}
+.card.so .thumb,.card.so .cb>*:not(.tags),.card.so .dd{opacity:.4}
+.card.so{background:var(--s1)}
+.so-line{grid-column:1/-1;font-size:13px;color:var(--mu);display:flex;align-items:center;gap:6px}
+.card.featured{grid-template-columns:1fr}
+.card.featured .thumb{width:100%;aspect-ratio:4/3}
+
+.hero{background:var(--s2);border:1px solid var(--bo);border-radius:20px;overflow:hidden}
+.hero+.hero{margin-top:12px}
+.hero .thumb{border:none;border-radius:0;aspect-ratio:4/3;width:100%;border-bottom:1px solid var(--bw)}
+.hb{padding:16px 16px 0}
+.hb .dn{font-size:30px;margin:8px 0 6px}
+.opt{font-size:15px;font-weight:600;color:var(--w);margin-bottom:4px}
+.hb .dd{margin-bottom:12px}
+.hpr{display:flex;align-items:center;justify-content:space-between;background:var(--o);color:var(--bg);padding:12px 16px;margin-top:2px}
+.hpr .price{color:var(--bg);font-size:23px;font-weight:500}
+.hpr .up{font-size:15px;font-weight:700}
+.hero.so .hpr{background:var(--s4);color:var(--mu)}
+.hero.so .hpr .price{color:var(--mu);text-decoration:line-through}
+.hero.so .thumb,.hero.so .hb{opacity:.45}
+
+.heat-guide{background:var(--s2);border:1px solid var(--bw);border-radius:var(--r-card);padding:6px 14px}
+.hg-row{display:grid;grid-template-columns:26px 72px 1fr;align-items:center;gap:8px;min-height:48px;border-bottom:1px solid var(--bw)}
+.hg-row:last-child{border-bottom:none}
+.hg-lv{font-family:'DM Mono',monospace;font-size:15px;color:var(--mu)}
+.hg-t{font-size:15px;font-weight:600;display:flex;align-items:center;gap:6px}
+.hg-t small{display:block;font-size:14px;font-weight:400;color:var(--mu)}
+.hg-row.safe .hg-lv{color:var(--g)}
+
+.hl-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.hl{background:var(--s2);border:1px solid var(--bw);border-radius:var(--r-card);padding:10px;display:flex;flex-direction:column;gap:6px;position:relative}
+.hl .thumb{width:100%}
+.hl .badge{position:absolute;top:18px;left:18px}
+.hl .dn{font-size:18px}
+.cat-hl{background:var(--s2);border:1px solid var(--bo);border-radius:var(--r-card);padding:14px;margin-top:12px}
+.cat-hl .s-label{margin-bottom:6px}
+.cat-hl p{font-size:14px;color:var(--mu)}
+
+.merch-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mc{background:var(--s1);border:1px solid var(--bw);border-radius:var(--r-card);padding:10px;display:flex;flex-direction:column;gap:6px}
+.mc .thumb{width:100%}
+.mc .dn{font-size:17px}
+.mc .pn{font-size:14px}
+.merch-note{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:14px;color:var(--tx2)}
+.ph{color:var(--g);font-family:'DM Mono',monospace;font-size:14px}
+.info{margin-top:12px;background:var(--s2);border:1px solid var(--bw);border-radius:var(--r-card);padding:16px;display:flex;gap:12px}
+.info .ic{color:var(--mu);margin-top:2px}
+.info b{display:block;font-size:15px}
+.info span{font-size:14px;color:var(--mu);display:block;line-height:1.5}
+.btns{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+.btns2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.gfoot{padding:26px 0 40px;text-align:center;font-size:14px;color:var(--mu);line-height:1.6}
+.empty{display:none;text-align:center;color:var(--mu);font-size:16px;padding:40px 0}
+
+/* ---------- Admin ---------- */
+.a-top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--bw);padding:12px 16px;display:flex;align-items:center;gap:10px}
+.a-top h2{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:26px;text-transform:uppercase;flex:1;line-height:1}
+.a-top h2 small{display:block;font-family:'DM Sans',sans-serif;font-size:13px;font-weight:500;color:var(--mu);text-transform:none;margin-top:3px}
+.role{font-size:12px;font-weight:700;border:1px solid var(--bw2);border-radius:var(--r-pill);padding:3px 10px;color:var(--tx2)}
+.role.own{border-color:var(--bo);color:var(--o)}
+.ib{width:44px;height:44px;border-radius:12px;border:1px solid var(--bw2);background:var(--s2);display:inline-flex;align-items:center;justify-content:center;color:var(--tx2);cursor:pointer;flex-shrink:0}
+.ib:disabled{opacity:.35;cursor:not-allowed}
+.a-body{padding:16px 16px 100px}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.kpi{background:var(--s2);border:1px solid var(--bw);border-radius:14px;padding:12px}
+.kpi b{font-family:'DM Mono',monospace;font-size:26px;font-weight:500;display:block;line-height:1.1}
+.kpi span{font-size:13px;color:var(--mu);line-height:1.3;display:block;margin-top:2px}
+.kpi.hot b{color:var(--o)}
+.kpi-sub{font-size:14px;color:var(--mu);margin-top:8px}
+.a-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.a-actions .btn-ghost{font-size:15px;padding:0 12px}
+.grp-h{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:20px;text-transform:uppercase;color:var(--tx2);margin:22px 0 8px;display:flex;justify-content:space-between;align-items:baseline}
+.grp-h span{font-family:'DM Sans',sans-serif;font-size:13px;font-weight:500;text-transform:none;color:var(--mu)}
+.ai{display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:center;background:var(--s2);border:1px solid var(--bw);border-radius:14px;padding:10px 10px 10px 10px;margin-bottom:8px}
+.ai .thumb{width:44px;border-radius:10px}
+.ai-n{font-size:15px;font-weight:600;line-height:1.25}
+.ai-p{font-family:'DM Mono',monospace;font-size:14px;color:var(--mu)}
+.ai-w{font-size:12px;color:var(--g);display:inline-flex;align-items:center;gap:3px}
+.ai.so .ai-n{color:var(--mu)}
+.sw{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:78px;cursor:pointer;background:none;border:none;padding:4px 0}
+.sw-t{width:56px;height:32px;border-radius:var(--r-pill);background:var(--o);position:relative;transition:background .2s}
+.sw-t::after{content:'';position:absolute;top:4px;left:28px;width:24px;height:24px;border-radius:50%;background:var(--bg);transition:left .2s}
+.sw-l{font-size:13px;font-weight:700;color:var(--o)}
+.sw.off .sw-t{background:var(--s4)}
+.sw.off .sw-t::after{left:4px;background:var(--mu)}
+.sw.off .sw-l{color:var(--mu)}
+.nav{position:absolute;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(5,1fr);background:rgba(14,14,14,.98);border-top:1px solid var(--bw);padding:6px 4px 14px;z-index:6}
+.nav a{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:12px;font-weight:600;color:var(--mu);text-decoration:none;min-height:48px;justify-content:center}
+.nav a.on{color:var(--o)}
+.nav a.lock{opacity:.35}
+.fld{margin-top:16px}
+.fld label{display:block;font-size:15px;font-weight:600;margin-bottom:6px}
+.hint{font-size:13px;color:var(--mu);margin-top:5px;line-height:1.4}
+.err{font-size:14px;color:var(--o);margin-top:6px;display:flex;gap:6px;align-items:flex-start;line-height:1.4}
+.inp{width:100%;height:48px;background:var(--s2);border:1px solid var(--bw2);border-radius:12px;padding:0 14px;font-size:16px;color:var(--w);outline:none}
+.inp:focus{border-color:var(--o)}
+.inp.ro{color:var(--mu);background:var(--s1);display:flex;align-items:center;justify-content:space-between}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ta{height:auto;padding:12px 14px;line-height:1.4;resize:none}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{min-height:44px;min-width:44px;padding:0 14px;border-radius:var(--r-pill);border:1px solid var(--bw2);background:var(--s2);font-size:15px;font-weight:600;color:var(--tx2);cursor:pointer}
+.seg button.on{background:var(--o);border-color:var(--o);color:var(--bg)}
+.box{background:var(--s2);border:1px solid var(--bw);border-radius:var(--r-card);padding:14px;margin-top:14px}
+.box h4{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:20px;text-transform:uppercase;margin-bottom:4px}
+.box p{font-size:14px;color:var(--mu);line-height:1.45}
+.pv{background:var(--s1);border:1px dashed var(--bw2);border-radius:20px;padding:10px}
+.pv-l{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--mu);margin:0 0 8px 4px;display:flex;align-items:center;gap:6px}
+.crop{position:relative;width:100%;aspect-ratio:1/1;border-radius:14px;background:var(--s3);border:1px solid var(--bw);display:flex;align-items:center;justify-content:center;color:var(--mu2);overflow:hidden}
+.crop::after{content:'';position:absolute;inset:12%;border:2px solid var(--o);border-radius:10px;box-shadow:0 0 0 999px rgba(8,8,8,.55)}
+.crop small{position:absolute;bottom:10px;left:0;right:0;text-align:center;font-size:13px;color:var(--tx2);z-index:1}
+.status{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--tx2)}
+.status .dot{width:8px;height:8px;border-radius:50%;background:#7a7a7a}
+.status.ok .dot{background:var(--o)}
+.sticky-save{position:absolute;left:0;right:0;bottom:0;padding:12px 16px 18px;background:rgba(8,8,8,.98);border-top:1px solid var(--bw);display:flex;gap:8px;z-index:6}
+.sticky-save .btn-fire{flex:1}
+.lastby{font-size:13px;color:var(--mu);margin-top:10px;display:flex;gap:6px;align-items:center}
+.cat-row{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;background:var(--s2);border:1px solid var(--bw);border-radius:14px;padding:10px 10px 10px 14px;margin-bottom:8px}
+.cat-row b{font-size:16px;display:block}
+.cat-row span{font-size:13px;color:var(--mu)}
+.cat-row .acts{display:flex;gap:6px}
+.cat-row .ib{width:44px;height:44px}
+.cat-row.hid b{color:var(--mu)}
+.cat-row.exp{border-color:var(--bo);grid-template-columns:1fr}
+.toast{position:absolute;left:12px;right:12px;bottom:84px;background:var(--s4);border:1px solid var(--bw2);border-radius:14px;padding:10px 10px 10px 16px;display:flex;align-items:center;gap:10px;font-size:15px;z-index:7}
+.toast span{flex:1}
+.toast button{min-height:44px;padding:0 14px;border-radius:var(--r-pill);border:1px solid var(--bo);background:none;color:var(--o);font-weight:700;font-size:15px;cursor:pointer}
+.hist{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;padding:12px 0;border-bottom:1px solid var(--bw)}
+.hist b{font-size:15px;font-weight:600;display:block;line-height:1.35}
+.hist span{font-size:13px;color:var(--mu)}
+.hist .btn-ghost{min-height:44px;font-size:14px;padding:0 14px}
+.lockline{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--mu);margin-top:8px}
+.cmp{width:100%;border-collapse:collapse;font-size:14px;margin-top:6px}
+.cmp td{padding:9px 4px;border-bottom:1px solid var(--bw);color:var(--tx2);vertical-align:middle}
+.cmp td:nth-child(n+2){text-align:center;width:64px}
+.cmp th{font-size:12px;color:var(--mu);text-align:center;padding:6px 4px;font-weight:700}
+.cmp th:first-child{text-align:left}
+.cmp td.yes{color:var(--o)}.cmp td.no{color:var(--mu2)}
+.login{padding:70px 24px 30px;display:flex;flex-direction:column;min-height:100%}
+.login .brand{font-size:44px;text-align:center}
+.login h1{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:34px;text-transform:uppercase;text-align:center;margin-top:28px}
+.login > p{text-align:center;color:var(--mu);font-size:16px;margin-top:6px}
+.pwa{display:flex;gap:10px;align-items:flex-start;background:var(--s2);border:1px solid var(--bw);border-radius:14px;padding:12px;font-size:14px;color:var(--tx2);line-height:1.45;margin-top:auto}
+.pwa .ic{color:var(--o)}
+.help-step{display:grid;grid-template-columns:36px 1fr;gap:12px;margin-top:18px}
+.help-step .n{width:36px;height:36px;border-radius:50%;background:var(--o);color:var(--bg);font:500 17px/36px 'DM Mono',monospace;text-align:center}
+.help-step b{font-size:17px;display:block;margin-bottom:4px}
+.help-step p{font-size:15px;color:var(--tx2);line-height:1.45}
+.shot{margin-top:10px;aspect-ratio:16/10;border-radius:12px;background:var(--s3);border:1px solid var(--bw);display:flex;align-items:center;justify-content:center;color:var(--mu);font-size:13px;gap:6px}
+.qr-wrap{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:30px 24px;text-align:center}
+.qr{background:#f4efe6;border-radius:20px;padding:22px;width:290px}
+.qr svg{width:100%;height:auto;display:block}
+.qr-wrap h1{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:40px;text-transform:uppercase;margin-top:26px;line-height:1}
+.qr-wrap p{color:var(--mu);font-size:16px;margin-top:8px}
+
+/* Walkthrough + design notes */
+.walk{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px;margin-top:8px}
+.wk{background:var(--s2);border:1px solid var(--bw);border-radius:var(--r-card);padding:16px}
+.wk .n{font-family:'DM Mono',monospace;color:var(--o);font-size:13px}
+.wk b{display:block;font-size:17px;margin:4px 0 6px}
+.wk p{font-size:14px;color:var(--tx2);line-height:1.5}
+.wk .ok{margin-top:8px;font-size:13px;color:var(--mu);display:flex;gap:6px;align-items:flex-start}
+.wk .ok .ic{color:var(--o)}
+.dn-list{margin-top:10px;max-width:900px}
+.dn-list li{font-size:15px;color:var(--tx2);line-height:1.55;margin:0 0 10px 18px}
+.dn-list b{color:var(--w)}
+.q-list li{font-size:15px;color:var(--tx2);line-height:1.55;margin:0 0 10px 18px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media (max-width:440px){.board{padding:24px 0 60px}.bh,.grp{padding-left:12px;padding-right:12px}.row{gap:28px}.fw{width:100%}.phone{border-radius:0;border-left:none;border-right:none}.ft,.notes{padding:0 12px}.bh h1{font-size:44px}.walk{padding:0 12px}}
+</style>
+</head>
+<body>
+<div class="board">
+  <header class="bh">
+    <div class="s-label">Stage 1 - Mockup v2</div>
+    <h1>Nashty <em>Menu</em></h1>
+    <p>Full visual mockup. Every phone frame is 390px wide and scrolls on its own. Colors, fonts, pill buttons and card radius are copied from the landing page. Photos are plain dark tiles until real photos are added. Interactive: category chips, search, ID / EN, the Tersedia / Habis switches (they change the guest menu on the left), and the promo price field.</p>
+  </header>
+
+  <section class="grp"><h2>1. Guest menu</h2><p>What a guest sees after scanning the QR code. Frame A is the full menu, every category and every item from the seed list, scrollable end to end.</p></section>
+  <div class="row">
+    <div class="fw">
+      <div class="ft"><b>A</b> Guest menu, Indonesian, full menu</div>
+      <div class="phone"><div class="scr" id="gA"></div></div>
+      <ol class="notes">
+        <li>Header: Nashty logo, wordmark, outlet, ID / EN switch. No popup, no language question.</li>
+        <li>Chips stick to the top. 8 chips; the active chip follows the scroll. Tap to jump.</li>
+        <li>Search filters as you type (try "mozza" or "kopi").</li>
+        <li>"Mulai dari sini": the two Paket meals as hero cards, larger 4:3 photo slot, Favorit tag, Upsize note.</li>
+        <li>"Pilih panasmu" heat guide, shown once. Levels 1 to 4: Tidak pedas, Sedang, Pedas, Nashty.</li>
+        <li>Every card: square photo slot, name, price in DM Mono, then the ingredient line. Same order on every card.</li>
+        <li>Drinks: one chip, five sub-headers. Merch, hours, address and buttons at the bottom.</li>
+      </ol>
+    </div>
+    <div class="fw">
+      <div class="ft"><b>B</b> Guest menu, English, top of page</div>
+      <div class="phone"><div class="scr" id="gB"></div></div>
+      <ol class="notes">
+        <li>Same screen with EN selected. Category names stay the same; subtitles, descriptions and labels switch.</li>
+        <li>The choice is remembered on the phone (localStorage in try/catch) for the next visit.</li>
+      </ol>
+    </div>
+    <div class="fw">
+      <div class="ft"><b>C</b> Highlight, promo and Habis <span class="demo-tag">contoh, bukan data asli</span></div>
+      <div class="phone"><div class="scr" id="gC"></div></div>
+      <ol class="notes">
+        <li>Offline notice: the last saved menu is shown, with the time it was saved.</li>
+        <li>Highlight area under the header, above categories. Title is editable. Up to 6 dishes, each with one orange badge.</li>
+        <li>Promo: normal price struck through in grey, promo price larger in orange, "Hemat" percentage calculated.</li>
+        <li>A highlight category ("Promo 2 Hari") with its own schedule, pinned near the top.</li>
+        <li>Sold out: card greyed out, "Habis" label, "Habis, balik lagi besok". (Config can hide it instead.)</li>
+        <li>Heat range on a dish appears only after the owner fills it in.</li>
+      </ol>
+    </div>
+    <div class="fw">
+      <div class="ft"><b>D</b> QR page (/qr, printable)</div>
+      <div class="phone"><div class="scr">
+        <div class="qr-wrap">
+          <div class="logo big"><img src="assets/logo-256.webp" alt="Nashty" width="88" height="88"><div class="brand">NASHTY</div></div>
+          <div class="qr" style="margin-top:22px"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 29 29" shape-rendering="crispEdges"><path stroke="#080808" d="M0 0.5h7m3 0h2m2 0h1m3 0h2m2 0h7M0 1.5h1m5 0h1m4 0h1m4 0h1m1 0h1m1 0h1m1 0h1m5 0h1M0 2.5h1m1 0h3m1 0h1m2 0h4m1 0h2m1 0h1m4 0h1m1 0h3m1 0h1M0 3.5h1m1 0h3m1 0h1m2 0h1m2 0h2m2 0h1m1 0h2m2 0h1m1 0h3m1 0h1M0 4.5h1m1 0h3m1 0h1m5 0h1m5 0h1m3 0h1m1 0h3m1 0h1M0 5.5h1m5 0h1m1 0h3m4 0h2m1 0h3m1 0h1m5 0h1M0 6.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M9 7.5h5m1 0h4M0 8.5h1m2 0h1m1 0h2m1 0h2m4 0h1m1 0h1m3 0h2m1 0h1M0 9.5h6m4 0h4m1 0h4m1 0h1m1 0h1m2 0h1m2 0h1M3 10.5h1m1 0h5m3 0h3m1 0h5m2 0h4M3 11.5h1m1 0h1m1 0h2m1 0h1m2 0h1m2 0h1m1 0h1m2 0h1m2 0h1m1 0h2M1 12.5h3m2 0h1m2 0h3m2 0h2m1 0h6m2 0h1m1 0h2M0 13.5h1m1 0h2m6 0h1m1 0h5m2 0h1M0 14.5h1m1 0h3m1 0h1m2 0h1m3 0h2m5 0h1m4 0h4M5 15.5h1m1 0h2m1 0h2m3 0h1m1 0h1m1 0h2m2 0h1m1 0h1m1 0h1M1 16.5h3m2 0h6m1 0h1m3 0h1m1 0h1m3 0h1m3 0h1M2 17.5h1m1 0h1m4 0h1m3 0h4m4 0h3m1 0h1m2 0h1M0 18.5h1m1 0h6m2 0h2m2 0h3m3 0h2m1 0h2m2 0h2M2 19.5h2m4 0h1m1 0h1m1 0h1m1 0h1m2 0h1m1 0h2m1 0h2m3 0h2M0 20.5h1m3 0h4m2 0h2m3 0h1m3 0h6m1 0h1M8 21.5h2m4 0h2m1 0h1m1 0h2m3 0h1m1 0h3M0 22.5h7m4 0h2m3 0h1m3 0h1m1 0h1m1 0h1m2 0h1M0 23.5h1m5 0h1m1 0h1m1 0h2m2 0h2m2 0h1m1 0h1m3 0h3M0 24.5h1m1 0h3m1 0h1m3 0h3m3 0h2m2 0h5m2 0h1M0 25.5h1m1 0h3m1 0h1m1 0h1m1 0h1m4 0h1m1 0h3m2 0h5m1 0h1M0 26.5h1m1 0h3m1 0h1m2 0h4m1 0h3m2 0h1m4 0h3m1 0h1M0 27.5h1m5 0h1m2 0h3m2 0h1m1 0h2m1 0h2m1 0h3m2 0h1M0 28.5h7m1 0h1m1 0h1m1 0h1m2 0h1m2 0h1m1 0h2m1 0h1m1 0h1m1 0h1"/></svg>
+</div>
+          <h1>Scan untuk lihat menu</h1>
+          <p>Scan to see the menu</p>
+          <p class="ph" style="margin-top:14px">nashty-menu.pages.dev</p>
+          <button class="btn-ghost" style="margin-top:22px"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 17h2a2 2 0 0 0 2 -2v-4a2 2 0 0 0 -2 -2h-14a2 2 0 0 0 -2 2v4a2 2 0 0 0 2 2h2" /> <path d="M17 9v-4a2 2 0 0 0 -2 -2h-6a2 2 0 0 0 -2 2v4" /> <path d="M7 15a2 2 0 0 1 2 -2h6a2 2 0 0 1 2 2v4a2 2 0 0 1 -2 2h-6a2 2 0 0 1 -2 -2l0 -4" /></svg> Cetak</button>
+        </div>
+      </div></div>
+      <ol class="notes">
+        <li>QR generated in the browser from the real menu URL. Print button uses the browser print dialog.</li>
+        <li>Light card behind the QR so phone cameras read it reliably.</li>
+      </ol>
+    </div>
+  </div>
+
+  <section class="grp"><h2>2. Dashboard (/admin)</h2><p>Mobile first. Owner and Operator use the same screens; the Operator sees owner-only actions greyed out. Permissions are enforced in the database, not only on screen.</p></section>
+  <div class="row">
+    <div class="fw">
+      <div class="ft"><b>E</b> Login</div>
+      <div class="phone"><div class="scr">
+        <div class="login">
+          <div class="logo big"><img src="assets/logo-256.webp" alt="Nashty" width="88" height="88"><div class="brand">NASHTY</div></div>
+          <h1>Masuk dashboard</h1>
+          <p>Khusus staf Nashty.</p>
+          <div class="fld"><label>Email</label><input class="inp" value="" placeholder="nama@email.com"><div class="hint">Satu akun per orang. Jangan pakai akun bersama.</div></div>
+          <div class="fld"><label>Password</label><input class="inp" type="password" value="password"></div>
+          <button class="btn-fire btn-block" style="margin-top:20px">Masuk</button>
+          <a class="btn-ghost btn-block" style="margin-top:10px">Lupa password? Kirim link ke email</a>
+          <div class="lockline"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v6a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2v-6" /> <path d="M11 16a1 1 0 1 0 2 0a1 1 0 0 0 -2 0" /> <path d="M8 11v-4a4 4 0 1 1 8 0v4" /></svg> Tetap masuk 30 hari di HP ini.</div>
+          <div class="pwa" style="margin-top:30px"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5l0 14" /> <path d="M5 12l14 0" /></svg><div>Tips: tambahkan dashboard ke layar utama HP lewat menu browser, "Tambahkan ke layar utama".</div></div>
+        </div>
+      </div></div>
+      <ol class="notes">
+        <li>Email + password per person (Supabase Auth). Reset by email.</li>
+        <li>The only install hint in the project, inline, not a popup.</li>
+      </ol>
+    </div>
+    <div class="fw">
+      <div class="ft"><b>F</b> Dashboard home (Owner)</div>
+      <div class="phone"><div class="scr" id="aF"></div></div>
+      <ol class="notes">
+        <li>Summary: sold out count, live promos and when they end, dishes without photo.</li>
+        <li>Preview, "Semua tersedia" (asks to confirm), Bantuan and Logout.</li>
+        <li>Dish list by category with search. The big switch is live: try it, frame A changes.</li>
+        <li>Tap a dish to edit (1 tap). Prices marked "cek harga" are the three to verify.</li>
+        <li>Bottom tabs: Menu, Highlight, Kategori, Merch, Lainnya (trash, history, accounts).</li>
+      </ol>
+    </div>
+    <div class="fw">
+      <div class="ft"><b>G</b> Edit dish (Owner)</div>
+      <div class="phone"><div class="scr" id="aG"></div></div>
+      <ol class="notes">
+        <li>Live card preview at the top shows the result before saving.</li>
+        <li>Photo: camera or gallery, crop preview in the fixed square slot, compressed to WebP about 120 KB. Old photo kept.</li>
+        <li>Every field has a one-line hint. Wings price is stored but never shown to guests.</li>
+        <li>Status "Tersimpan" / "Gagal menyimpan, coba lagi". Drafts autosave on the phone.</li>
+        <li>One main action (Simpan). Hide is offered before delete; delete goes to the trash.</li>
+      </ol>
+    </div>
+    <div class="fw">
+      <div class="ft"><b>H</b> Highlight picker and promo price</div>
+      <div class="phone"><div class="scr" id="aH"></div></div>
+      <ol class="notes">
+        <li>Editable Highlight title, up to 6 dishes, order with up / down, one badge each.</li>
+        <li>Promo: only the promo price is typed. The struck price is the real normal price from the database.</li>
+        <li>Type a promo price: the card, percentage, validation and confirm sentence update live.</li>
+        <li>Optional start / end. Ends by itself; the dashboard shows "berakhir 2 hari lagi".</li>
+      </ol>
+    </div>
+    <div class="fw">
+      <div class="ft"><b>I</b> Edit categories (Owner)</div>
+      <div class="phone"><div class="scr" id="aI"></div></div>
+      <ol class="notes">
+        <li>Reorder with up / down buttons (phone friendly), show / hide with the eye.</li>
+        <li>Expanded row: rename ID / EN, subtitles, optional schedule (Asia/Jakarta), highlight switch.</li>
+        <li>Delete is disabled while a category still has dishes, with the reason shown.</li>
+      </ol>
+    </div>
+    <div class="fw">
+      <div class="ft"><b>J</b> Trash and change history</div>
+      <div class="phone"><div class="scr" id="aJ"></div></div>
+      <ol class="notes">
+        <li>Tempat sampah: deleted items stay 30 days, restore with one tap.</li>
+        <li>Riwayat perubahan: last 50 changes, who and when, "Kembalikan" per change.</li>
+        <li>Undo toast for 10 seconds after every change.</li>
+      </ol>
+    </div>
+    <div class="fw">
+      <div class="ft"><b>K</b> Same dashboard, Operator view</div>
+      <div class="phone"><div class="scr" id="aK"></div></div>
+      <ol class="notes">
+        <li>Owner-only actions are visible but greyed out with a lock and a reason.</li>
+        <li>Kategori tab locked. No accounts, no change log access.</li>
+        <li>Table: what each role can do. The database enforces the same rules.</li>
+      </ol>
+    </div>
+    <div class="fw">
+      <div class="ft"><b>L</b> Merch tab</div>
+      <div class="phone"><div class="scr" id="aL"></div></div>
+      <ol class="notes">
+        <li>Editable section title and subtitle (ID / EN).</li>
+        <li>Same list, Habis switch, visibility and photo upload as dishes. Add / delete for Owner only.</li>
+        <li>Seed: one hidden placeholder "3D Printed Toy", no price ("Tanya kasir").</li>
+      </ol>
+    </div>
+    <div class="fw">
+      <div class="ft"><b>M</b> Bantuan (help for this screen)</div>
+      <div class="phone"><div class="scr" id="aM"></div></div>
+      <ol class="notes">
+        <li>Opens as its own screen from the "?" button, not a popup. 3 steps with screenshots, in Indonesian.</li>
+      </ol>
+    </div>
+  </div>
+
+  <section class="grp"><h2>3. Walkthrough: the guest journey</h2><p>Checked against frames A to C. Target: a first-time guest finds and decides on a dish in under 30 seconds with no instructions.</p></section>
+  <div class="walk" id="walk"></div>
+
+  <section class="grp"><h2>Design notes</h2>
+    <ul class="dn-list">
+      <li><b>Colors:</b> landing page tokens unchanged: #080808 background, #141414 cards with a 7% white border, #FF6B00 as the only accent. Gold #F5C842 only for tiny notes (time limit, level 1 "Tidak pedas", placeholders).</li>
+      <li><b>Type:</b> Barlow Condensed 800/900 uppercase for headings and dish names, DM Sans for text, DM Mono for every price. Text one step smaller than v1 (descriptions 14px, dish names 20px); tap targets stay 44px or more.</li>
+      <li><b>Buttons:</b> the landing page pill buttons (btn-fire, btn-ghost), 48px tall. One change: dark text on orange instead of white, because white on #FF6B00 fails contrast in bright light.</li>
+      <li><b>Hero block:</b> the two Paket meals are the only large orange area, with a 4:3 photo slot and the price on an orange bar.</li>
+      <li><b>Cards:</b> square photo slot on every card, dark flame tile when empty, so nothing jumps when photos load. Name, price, ingredient line always in the same place.</li>
+      <li><b>Heat guide:</b> one card, levels 1 to 4 (Tidak pedas, Sedang, Pedas, Nashty) with Tabler flame icons; level 4 gets an extra orange flame. No flames on dishes until heat levels are filled in.</li>
+      <li><b>Sold out:</b> card dims to 40%, "Habis" label and "Habis, balik lagi besok". SOLD_OUT_MODE "grey" by default, "hide" removes the card.</li>
+      <li><b>Spacing:</b> 16px page padding, 10px between cards, 30px between sections, one column, max width 480px on the real site.</li>
+    </ul>
+    <p style="color:var(--g);font-size:15px;margin-top:6px">Check: the logo size in the header, and whether the smaller text still reads well on your phone.</p>
+  </section>
+</div>
+
+<script>
+const IC={"flame":"<path d=\"M12 10.941c2.333 -3.308 .167 -7.823 -1 -8.941c0 3.395 -2.235 5.299 -3.667 6.706c-1.43 1.408 -2.333 3.294 -2.333 5.588c0 3.704 3.134 6.706 7 6.706c3.866 0 7 -3.002 7 -6.706c0 -1.712 -1.232 -4.403 -2.333 -5.588c-2.084 3.353 -3.257 3.353 -4.667 2.235\" />","flame-f":"<path d=\"M10 2c0 -.88 1.056 -1.331 1.692 -.722c1.958 1.876 3.096 5.995 1.75 9.12l-.08 .174l.012 .003c.625 .133 1.203 -.43 2.303 -2.173l.14 -.224a1 1 0 0 1 1.582 -.153c1.334 1.435 2.601 4.377 2.601 6.27c0 4.265 -3.591 7.705 -8 7.705s-8 -3.44 -8 -7.706c0 -2.252 1.022 -4.716 2.632 -6.301l.605 -.589c.241 -.236 .434 -.43 .618 -.624c1.43 -1.512 2.145 -2.924 2.145 -4.78\" />","search":"<path d=\"M3 10a7 7 0 1 0 14 0a7 7 0 1 0 -14 0\" /> <path d=\"M21 21l-6 -6\" />","language":"<path d=\"M9 6.371c0 4.418 -2.239 6.629 -5 6.629\" /> <path d=\"M4 6.371h7\" /> <path d=\"M5 9c0 2.144 2.252 3.908 6 4\" /> <path d=\"M12 20l4 -9l4 9\" /> <path d=\"M19.1 18h-6.2\" /> <path d=\"M6.694 3l.793 .582\" />","check":"<path d=\"M5 12l5 5l10 -10\" />","x":"<path d=\"M18 6l-12 12\" /> <path d=\"M6 6l12 12\" />","brand-instagram":"<path d=\"M3 7a4 4 0 0 1 4 -4h10a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4h-10a4 4 0 0 1 -4 -4l0 -10\" /> <path d=\"M8.5 12a3.5 3.5 0 1 0 7 0a3.5 3.5 0 0 0 -7 0\" /> <path d=\"M17 7v.01\" />","brand-whatsapp":"<path d=\"M3 21l1.65 -3.8a9 9 0 1 1 3.4 2.9l-5.05 .9\" /> <path d=\"M9 10a.5 .5 0 0 0 1 0v-1a.5 .5 0 0 0 -1 0v1a5 5 0 0 0 5 5h1a.5 .5 0 0 0 0 -1h-1a.5 .5 0 0 0 0 1\" />","clock":"<path d=\"M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0\" /> <path d=\"M12 7v5l3 3\" />","map-pin":"<path d=\"M9 11a3 3 0 1 0 6 0a3 3 0 0 0 -6 0\" /> <path d=\"M17.657 16.657l-4.243 4.243a2 2 0 0 1 -2.827 0l-4.244 -4.243a8 8 0 1 1 11.314 0\" />","lock":"<path d=\"M5 13a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v6a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2v-6\" /> <path d=\"M11 16a1 1 0 1 0 2 0a1 1 0 0 0 -2 0\" /> <path d=\"M8 11v-4a4 4 0 1 1 8 0v4\" />","eye":"<path d=\"M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0\" /> <path d=\"M21 12c-2.4 4 -5.4 6 -9 6c-3.6 0 -6.6 -2 -9 -6c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6\" />","eye-off":"<path d=\"M10.585 10.587a2 2 0 0 0 2.829 2.828\" /> <path d=\"M16.681 16.673a8.717 8.717 0 0 1 -4.681 1.327c-3.6 0 -6.6 -2 -9 -6c1.272 -2.12 2.712 -3.678 4.32 -4.674m2.86 -1.146a9.055 9.055 0 0 1 1.82 -.18c3.6 0 6.6 2 9 6c-.666 1.11 -1.379 2.067 -2.138 2.87\" /> <path d=\"M3 3l18 18\" />","pencil":"<path d=\"M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4\" /> <path d=\"M13.5 6.5l4 4\" />","copy":"<path d=\"M7 9.667a2.667 2.667 0 0 1 2.667 -2.667h8.666a2.667 2.667 0 0 1 2.667 2.667v8.666a2.667 2.667 0 0 1 -2.667 2.667h-8.666a2.667 2.667 0 0 1 -2.667 -2.667l0 -8.666\" /> <path d=\"M4.012 16.737a2.005 2.005 0 0 1 -1.012 -1.737v-10c0 -1.1 .9 -2 2 -2h10c.75 0 1.158 .385 1.5 1\" />","trash":"<path d=\"M4 7l16 0\" /> <path d=\"M10 11l0 6\" /> <path d=\"M14 11l0 6\" /> <path d=\"M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2 -2l1 -12\" /> <path d=\"M9 7v-3a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v3\" />","arrow-up":"<path d=\"M12 5l0 14\" /> <path d=\"M18 11l-6 -6\" /> <path d=\"M6 11l6 -6\" />","arrow-down":"<path d=\"M12 5l0 14\" /> <path d=\"M18 13l-6 6\" /> <path d=\"M6 13l6 6\" />","camera":"<path d=\"M5 7h1a2 2 0 0 0 2 -2a1 1 0 0 1 1 -1h6a1 1 0 0 1 1 1a2 2 0 0 0 2 2h1a2 2 0 0 1 2 2v9a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-9a2 2 0 0 1 2 -2\" /> <path d=\"M9 13a3 3 0 1 0 6 0a3 3 0 0 0 -6 0\" />","photo":"<path d=\"M15 8h.01\" /> <path d=\"M3 6a3 3 0 0 1 3 -3h12a3 3 0 0 1 3 3v12a3 3 0 0 1 -3 3h-12a3 3 0 0 1 -3 -3v-12\" /> <path d=\"M3 16l5 -5c.928 -.893 2.072 -.893 3 0l5 5\" /> <path d=\"M14 14l1 -1c.928 -.893 2.072 -.893 3 0l3 3\" />","upload":"<path d=\"M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2 -2v-2\" /> <path d=\"M7 9l5 -5l5 5\" /> <path d=\"M12 4l0 12\" />","history":"<path d=\"M12 8l0 4l2 2\" /> <path d=\"M3.05 11a9 9 0 1 1 .5 4m-.5 5v-5h5\" />","arrow-back-up":"<path d=\"M9 14l-4 -4l4 -4\" /> <path d=\"M5 10h11a4 4 0 1 1 0 8h-1\" />","logout":"<path d=\"M14 8v-2a2 2 0 0 0 -2 -2h-7a2 2 0 0 0 -2 2v12a2 2 0 0 0 2 2h7a2 2 0 0 0 2 -2v-2\" /> <path d=\"M9 12h12l-3 -3\" /> <path d=\"M18 15l3 -3\" />","help":"<path d=\"M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0\" /> <path d=\"M12 17l0 .01\" /> <path d=\"M12 13.5a1.5 1.5 0 0 1 1 -1.5a2.6 2.6 0 1 0 -3 -4\" />","plus":"<path d=\"M12 5l0 14\" /> <path d=\"M5 12l14 0\" />","qrcode":"<path d=\"M4 5a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -4\" /> <path d=\"M7 17l0 .01\" /> <path d=\"M14 5a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -4\" /> <path d=\"M7 7l0 .01\" /> <path d=\"M4 15a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -4\" /> <path d=\"M17 7l0 .01\" /> <path d=\"M14 14l3 0\" /> <path d=\"M20 14l0 .01\" /> <path d=\"M14 14l0 3\" /> <path d=\"M14 20l3 0\" /> <path d=\"M17 17l3 0\" /> <path d=\"M20 17l0 3\" />","gift":"<path d=\"M3 9a1 1 0 0 1 1 -1h16a1 1 0 0 1 1 1v2a1 1 0 0 1 -1 1h-16a1 1 0 0 1 -1 -1l0 -2\" /> <path d=\"M12 8l0 13\" /> <path d=\"M19 12v7a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2v-7\" /> <path d=\"M7.5 8a2.5 2.5 0 0 1 0 -5a4.8 8 0 0 1 4.5 5a4.8 8 0 0 1 4.5 -5a2.5 2.5 0 0 1 0 5\" />","shirt":"<path d=\"M15 4l6 2v5h-3v8a1 1 0 0 1 -1 1h-10a1 1 0 0 1 -1 -1v-8h-3v-5l6 -2a3 3 0 0 0 6 0\" />","cloud-off":"<path d=\"M9.58 5.548c.24 -.11 .492 -.207 .752 -.286c1.88 -.572 3.956 -.193 5.444 1c1.488 1.19 2.162 3.007 1.77 4.769h.99c1.913 0 3.464 1.56 3.464 3.486c0 .957 -.383 1.824 -1.003 2.454m-2.997 1.033h-11.343c-2.572 -.004 -4.657 -2.011 -4.657 -4.487c0 -2.475 2.085 -4.482 4.657 -4.482c.13 -.582 .37 -1.128 .7 -1.62\" /> <path d=\"M3 3l18 18\" />","chevron-right":"<path d=\"M9 6l6 6l-6 6\" />","user-shield":"<path d=\"M6 21v-2a4 4 0 0 1 4 -4h2\" /> <path d=\"M22 16c0 4 -2.5 6 -3.5 6s-3.5 -2 -3.5 -6c1 0 2.5 -.5 3.5 -1.5c1 1 2.5 1.5 3.5 1.5\" /> <path d=\"M8 7a4 4 0 1 0 8 0a4 4 0 0 0 -8 0\" />","users":"<path d=\"M5 7a4 4 0 1 0 8 0a4 4 0 1 0 -8 0\" /> <path d=\"M3 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2\" /> <path d=\"M16 3.13a4 4 0 0 1 0 7.75\" /> <path d=\"M21 21v-2a4 4 0 0 0 -3 -3.85\" />","alert-triangle":"<path d=\"M12 9v4\" /> <path d=\"M10.363 3.591l-8.106 13.534a1.914 1.914 0 0 0 1.636 2.871h16.214a1.914 1.914 0 0 0 1.636 -2.87l-8.106 -13.536a1.914 1.914 0 0 0 -3.274 0\" /> <path d=\"M12 16h.01\" />","calendar-time":"<path d=\"M11.795 21h-6.795a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v4\" /> <path d=\"M14 18a4 4 0 1 0 8 0a4 4 0 1 0 -8 0\" /> <path d=\"M15 3v4\" /> <path d=\"M7 3v4\" /> <path d=\"M3 11h16\" /> <path d=\"M18 16.496v1.504l1 1\" />","wifi-off":"<path d=\"M12 18l.01 0\" /> <path d=\"M9.172 15.172a4 4 0 0 1 5.656 0\" /> <path d=\"M6.343 12.343a7.963 7.963 0 0 1 3.864 -2.14m4.163 .155a7.965 7.965 0 0 1 3.287 2\" /> <path d=\"M3.515 9.515a12 12 0 0 1 3.544 -2.455m3.101 -.92a12 12 0 0 1 10.325 3.374\" /> <path d=\"M3 3l18 18\" />","sparkles":"<path d=\"M16 18a2 2 0 0 1 2 2a2 2 0 0 1 2 -2a2 2 0 0 1 -2 -2a2 2 0 0 1 -2 2m0 -12a2 2 0 0 1 2 2a2 2 0 0 1 2 -2a2 2 0 0 1 -2 -2a2 2 0 0 1 -2 2m-7 12a6 6 0 0 1 6 -6a6 6 0 0 1 -6 -6a6 6 0 0 1 -6 6a6 6 0 0 1 6 6\" />","star":"<path d=\"M12 17.75l-6.172 3.245l1.179 -6.873l-5 -4.867l6.9 -1l3.086 -6.253l3.086 6.253l6.9 1l-5 4.867l1.179 6.873l-6.158 -3.245\" />","discount":"<path d=\"M9 15l6 -6\" /> <path d=\"M9 9.5a.5 .5 0 1 0 1 0a.5 .5 0 1 0 -1 0\" fill=\"currentColor\" /> <path d=\"M14 14.5a.5 .5 0 1 0 1 0a.5 .5 0 1 0 -1 0\" fill=\"currentColor\" /> <path d=\"M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0\" />","building-store":"<path d=\"M3 21l18 0\" /> <path d=\"M3 7v1a3 3 0 0 0 6 0v-1m0 1a3 3 0 0 0 6 0v-1m0 1a3 3 0 0 0 6 0v-1h-18l2 -4h14l2 4\" /> <path d=\"M5 21l0 -10.15\" /> <path d=\"M19 21l0 -10.15\" /> <path d=\"M9 21v-4a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v4\" />","printer":"<path d=\"M17 17h2a2 2 0 0 0 2 -2v-4a2 2 0 0 0 -2 -2h-14a2 2 0 0 0 -2 2v4a2 2 0 0 0 2 2h2\" /> <path d=\"M17 9v-4a2 2 0 0 0 -2 -2h-6a2 2 0 0 0 -2 2v4\" /> <path d=\"M7 15a2 2 0 0 1 2 -2h6a2 2 0 0 1 2 2v4a2 2 0 0 1 -2 2h-6a2 2 0 0 1 -2 -2l0 -4\" />","mail":"<path d=\"M3 7a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v10a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-10\" /> <path d=\"M3 7l9 6l9 -6\" />","key":"<path d=\"M16.555 3.843l3.602 3.602a2.877 2.877 0 0 1 0 4.069l-2.643 2.643a2.877 2.877 0 0 1 -4.069 0l-.301 -.301l-6.558 6.558a2 2 0 0 1 -1.239 .578l-.175 .008h-1.172a1 1 0 0 1 -.993 -.883l-.007 -.117v-1.172a2 2 0 0 1 .467 -1.284l.119 -.13l.414 -.414h2v-2h2v-2l2.144 -2.144l-.301 -.301a2.877 2.877 0 0 1 0 -4.069l2.643 -2.643a2.877 2.877 0 0 1 4.069 0\" /> <path d=\"M15 9h.01\" />","list":"<path d=\"M9 6l11 0\" /> <path d=\"M9 12l11 0\" /> <path d=\"M9 18l11 0\" /> <path d=\"M5 6l0 .01\" /> <path d=\"M5 12l0 .01\" /> <path d=\"M5 18l0 .01\" />","refresh":"<path d=\"M20 11a8.1 8.1 0 0 0 -15.5 -2m-.5 -4v4h4\" /> <path d=\"M4 13a8.1 8.1 0 0 0 15.5 2m.5 4v-4h-4\" />"};
+function ic(n,s,cls){s=s||20;const f=n.endsWith('-f');return '<svg class="ic '+(cls||'')+'" width="'+s+'" height="'+s+'" viewBox="0 0 24 24" '+(f?'fill="currentColor"':'fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"')+' aria-hidden="true">'+IC[n]+'</svg>'}
+
+/* ---------- Seed data (copied from the brief, prices in thousands of rupiah) ---------- */
+const CATS=[
+ {k:'sig',n:'Signature Packages',s_id:'Mulai dari sini',s_en:'Start here'},
+ {k:'combo',n:'Nashty Combos',s_id:'Satu porsi lengkap',s_en:'One complete meal'},
+ {k:'squad',n:'Squad Platters',s_id:'Untuk berbagi',s_en:'For sharing'},
+ {k:'piece',n:'Pick Your Piece',s_id:'Ayam satuan',s_en:'Chicken by the piece'},
+ {k:'buns',n:'Between the Buns',s_id:'Burger dan sandwich',s_en:'Burgers and sandwiches'},
+ {k:'side',n:'Side Hustle',s_id:'Camilan dan pendamping',s_en:'Snacks and sides'},
+ {k:'dip',n:'Dip It',s_id:'Saus tambahan',s_en:'Extra sauces'},
+ {k:'sweet',n:'Sweet Finish',s_id:'Penutup manis',s_en:'Something sweet'},
+ {k:'brew',n:'Brew & Beans',s_id:'Kopi',s_en:'Coffee',drink:1},
+ {k:'shake',n:'Shake It',s_id:'Milkshake khas Nashty',s_en:'Nashty signature milkshakes',drink:1},
+ {k:'citrus',n:'Citrus Fire',s_id:'Nashty Orange',s_en:'Nashty Orange',drink:1},
+ {k:'tea',n:'Tea Time',s_id:'Es teh',s_en:'Iced tea',drink:1},
+ {k:'fizz',n:'Fizz & Chill',s_id:'Minuman dingin',s_en:'Soft drinks and water',drink:1}
+];
+const CHIPS=[
+ {id:'Signature Packages',en:'Signature Packages',t:'sig',m:['sig']},
+ {id:'Nashty Combos',en:'Nashty Combos',t:'combo',m:['combo']},
+ {id:'Squad Platters',en:'Squad Platters',t:'squad',m:['squad']},
+ {id:'Pick Your Piece',en:'Pick Your Piece',t:'piece',m:['piece']},
+ {id:'Between the Buns',en:'Between the Buns',t:'buns',m:['buns']},
+ {id:'Side Hustle',en:'Side Hustle',t:'side',m:['side','dip']},
+ {id:'Sweet Finish',en:'Sweet Finish',t:'sweet',m:['sweet']},
+ {id:'Minuman',en:'Drinks',t:'drinks',m:['brew','shake','citrus','tea','fizz']}
+];
+const I=[
+ // 1 Signature Packages
+ {k:'nasi',c:'sig',n:'Paket Nasi',p:38,pw:35,hero:1,tags:['Favorit'],opt_id:'Pilih: Sayap / Paha / Dada',opt_en:'Choose: Wings / Thigh / Breast',d_id:'Mint coleslaw, saus cocol, nasi aromatic atau cajun.',d_en:'Mint coleslaw, dipping sauce, aromatic or cajun rice.'},
+ {k:'kentang',c:'sig',n:'Paket Kentang',p:47,pw:44,hero:1,tags:['Favorit'],opt_id:'Pilih: Sayap / Paha / Dada',opt_en:'Choose: Wings / Thigh / Breast',d_id:'Mint coleslaw, saus cocol, basic atau majestical fries.',d_en:'Mint coleslaw, dipping sauce, basic or majestical fries.'},
+ // 2 Nashty Combos
+ {k:'bowl',c:'combo',n:'Nashville Bowl',p:27,time:'15.00-17.00',d_id:'Ayam Nashville, mint coleslaw, saus gravy / BBQ / tartar, nasi aromatic.',d_en:'Nashville chicken, mint coleslaw, gravy / BBQ / tartar sauce, aromatic rice.'},
+ {k:'kiddo',c:'combo',n:'Chicken Kiddo',p:37,d_id:'Drumstick + paha atau dada, basic fries atau nasi aromatic, saus gravy.',d_en:'Drumstick + thigh or breast, basic fries or aromatic rice, gravy sauce.'},
+ {k:'mamba',c:'combo',n:'Hot Chicken Mamba',p:45,d_id:'Paha dan tender gaya Mamba, pickles, saus Mamba hot, mint coleslaw.',d_en:'Thigh and tender Mamba style, pickles, Mamba hot sauce, mint coleslaw.'},
+ {k:'chill',c:'combo',n:'Nashty N Chill',p:55,d_id:'Paha atau dada, majestical fries, mint coleslaw, saus sambal, Tebs.',d_en:'Thigh or breast, majestical fries, mint coleslaw, chili sauce, Tebs.'},
+ {k:'mush',c:'combo',n:'Nashville Creamy Mushroom',p:62,d_id:'Paha ayam, nasi aromatic, saus creamy mushroom spesial.',d_en:'Chicken thigh, aromatic rice, special creamy mushroom sauce.'},
+ // 3 Squad Platters
+ {k:'plate',c:'squad',n:'Mighty Plate',p:115,d_id:'Tender, paha dan sayap. Mint coleslaw, 2 saus cocol, majestical atau basic fries.',d_en:'Tender, thigh and wings. Mint coleslaw, 2 dipping sauces, majestical or basic fries.'},
+ {k:'box',c:'squad',n:'Mighty Box',p:220,d_id:'Tender, paha, mint coleslaw, 2 saus cocol, majestical atau basic fries, potato chips. Opsional: Chicken Sandwich / Nashville Burger / sayap.',d_en:'Tender, thigh, mint coleslaw, 2 dipping sauces, majestical or basic fries, potato chips. Optional: Chicken Sandwich / Nashville Burger / wings.'},
+ // 4 Pick Your Piece
+ {k:'tender',c:'piece',n:'Tender',p:35,d_id:'Dada boneless, saus sambal.',d_en:'Boneless breast, chili sauce.'},
+ {k:'thigh',c:'piece',n:'Thigh',p:35,d_id:'Paha boneless, saus sambal.',d_en:'Boneless thigh, chili sauce.'},
+ {k:'wings',c:'piece',n:'Wings',p:55,d_id:'Sayap ayam crispy, irisan pickles, saus cocol.',d_en:'Crispy chicken wings, sliced pickles, dipping sauce.'},
+ // 5 Between the Buns
+ {k:'sand',c:'buns',n:'Chicken Sandwich',p:38,d_id:'Roti sandwich, chicken tender, mint coleslaw, saus keju, saus gravy.',d_en:'Sandwich bun, chicken tender, mint coleslaw, cheese sauce, gravy sauce.'},
+ {k:'nburger',c:'buns',n:'Nashville Burger',p:55,d_id:'Roti burger, paha boneless Nashville, irisan pickles, mint coleslaw, saus BBQ.',d_en:'Burger bun, boneless Nashville thigh, sliced pickles, mint coleslaw, BBQ sauce.'},
+ {k:'venom',c:'buns',n:'Venom Burger',p:65,d_id:'Roti burger, mayones, bawang karamel, ayam Mamba, irisan beef BBQ, mayo chimichurri.',d_en:'Burger bun, mayonnaise, caramelized onion, Mamba chicken, beef BBQ slice, chimichurri mayo.'},
+ {k:'protein',c:'buns',n:'Protein Stack',p:65,d_id:'Roti burger, mayones, fillet ayam pan-fried, irisan beef BBQ, selada, tomat, bawang.',d_en:'Burger bun, mayonnaise, pan-fried chicken fillet, beef BBQ slice, lettuce, tomato, onion.'},
+ {k:'parm',c:'buns',n:'Parmigiana Chicken Burger',p:69,d_id:'Roti burger, saus tomat, ayam tepung roti, mozzarella, parmigiano, chimichurri.',d_en:'Burger bun, tomato ketchup, breaded chicken, mozzarella, parmigiano, chimichurri.'},
+ {k:'dirty',c:'buns',n:'Dirtymelt Burger',featured:1,sizes:[['Single',75],['Prime',85]],d_id:'[Deskripsi menyusul]',d_en:'[Description to come]',ph:1},
+ // 6 Side Hustle
+ {k:'mozza',c:'side',n:'Nashville Hot Mozza',sizes:[['1 pcs',33],['3 pcs',90]]},
+ {k:'lava',c:'side',n:'Lava Fries',p:32,d_id:'Majestical fries, irisan chicken tender, saus keju, saus gravy.',d_en:'Majestical fries, sliced chicken tender, cheese sauce, gravy sauce.'},
+ {k:'tujuh',c:'side',n:'Tujuh 11 Chips',p:37,d_id:'Chitato, kulit ayam, majestical fries, aioli garlic dan saus keju.',d_en:'Chitato chips, chicken skin, majestical fries, garlic aioli and cheese sauce.'},
+ {k:'fries',c:'side',n:'French Fries',p:19,d_id:'Basic atau majestical fries, saus sambal.',d_en:'Basic or majestical fries, chili sauce.'},
+ {k:'arice',c:'side',n:'Aromatic Rice',p:6},
+ {k:'crice',c:'side',n:'Cajun Rice',p:8},
+ // 7 Dip It
+ {k:'d1',c:'dip',n:'Cheez Sauce',p:8},{k:'d2',c:'dip',n:'Aioli Garlic',p:8},{k:'d3',c:'dip',n:'Dabomb Mayo',p:8},{k:'d4',c:'dip',n:'Gravy Sauce',p:8},{k:'d5',c:'dip',n:'Smokey BBQ',p:8},{k:'d6',c:'dip',n:'Tartar Sauce',p:8},{k:'d7',c:'dip',n:'Mint Coleslaw',p:8},
+ // 8 Sweet Finish
+ {k:'caram',c:'sweet',n:'Caramball',p:32,d_id:'Es krim vanila, donut caramball atau ubi caramball, saus karamel, remahan biskuit.',d_en:'Vanilla ice cream, donut or sweet potato caramball, caramel sauce, biscuit crumb.'},
+ {k:'dua',c:'sweet',n:'Dua Lipa Ice Cream',p:35},
+ // 9 Brew & Beans
+ {k:'b1',c:'brew',n:'Black Coffee',p:18},{k:'b2',c:'brew',n:'Aren Coffee',p:20,verify:1},{k:'b3',c:'brew',n:'Ice Cap',p:20,verify:1},{k:'b4',c:'brew',n:'Coffee Milk',p:21,verify:1},{k:'b5',c:'brew',n:'Coffee Baileys',p:25},
+ // 10 Shake It
+ {k:'s1',c:'shake',n:'Strawberry Milkshake',p:29},{k:'s2',c:'shake',n:'Choco Milkshake',p:32},{k:'s3',c:'shake',n:'Strawberry Yogurt Milkshake',p:32},{k:'s4',c:'shake',n:'Ice Chocolate',p:29},
+ // 11 Citrus Fire
+ {k:'o1',c:'citrus',n:'Orange Berry',p:23},{k:'o2',c:'citrus',n:'Honey Lemon',p:25},{k:'o3',c:'citrus',n:'Black Orange',p:25},
+ // 12 Tea Time
+ {k:'t1',c:'tea',n:'Ice Tea',p:10},{k:'t2',c:'tea',n:'Sweet (Ice Tea)',p:12},{k:'t3',c:'tea',n:'Strawberry Tea',p:18},{k:'t4',c:'tea',n:'Lychee Tea',p:19},{k:'t5',c:'tea',n:'Lemon Tea',p:19},
+ // 13 Fizz & Chill
+ {k:'f1',c:'fizz',n:'Mineral Water',p:10},{k:'f2',c:'fizz',n:'Tebs',p:17},{k:'f3',c:'fizz',n:'Badak Sarsaparilla',p:23},{k:'f4',c:'fizz',n:'Badak Float',p:28},{k:'f5',c:'fizz',n:'Ice Cube',p:2}
+];
+const MERCH=[
+ {k:'m1',n_id:'3D Printed Toy',n_en:'3D Printed Toy',note_id:'Edisi terbatas',note_en:'Limited edition'},
+ {k:'m2',n_id:'Toy',n_en:'Toy',note_id:'',note_en:''},
+ {k:'m3',n_id:'Nashty People T-shirt',n_en:'Nashty People T-shirt',note_id:'Segera hadir',note_en:'Coming soon',soon:1}
+];
+const T={
+ id:{search:'Cari menu',start:'Mulai dari sini',heat:'Pilih panasmu',heatSub:'Sebut levelnya ke kasir saat pesan.',upsize:'Upsize +Rp20K',time:'Hanya jam',drinksH:'Minuman',drinksS:'Kopi, milkshake, jeruk, teh dan minuman dingin',merchT:'Nashty Merch',merchS:'Bawa pulang gayanya',merchNote:'Tanya kasir untuk beli merch',ask:'Tanya kasir',hours:'Jam buka',hoursPh:'Senin - Kamis 11.00 - 22.00<br>Jumat - Sabtu 11.00 - 23.00<br>Minggu 12.00 - 22.00',ig:'Instagram',wa:'WhatsApp',poin:'Cek poin member',foot:'Nashty Hot Chicken, Galaxy, Bekasi Selatan',none:'Tidak ketemu. Coba kata lain.',sold:'Habis',soldLine:'Habis, balik lagi besok',hlTitle:'Pilihan hari ini',save:'Hemat',offline:'Offline. Menu tersimpan, 13 Des 15.20.',lv:['Tidak pedas','Sedang','Pedas','Nashty']},
+ en:{search:'Search the menu',start:'Start here',heat:'Pick your heat',heatSub:'Tell the cashier your level when you order.',upsize:'Upsize +Rp20K',time:'Only',drinksH:'Drinks',drinksS:'Coffee, milkshakes, orange, tea and cold drinks',merchT:'Nashty Merch',merchS:'Take the style home',merchNote:'Ask the cashier to buy merch',ask:'Ask the cashier',hours:'Opening hours',hoursPh:'Mon - Thu 11.00 - 22.00<br>Fri - Sat 11.00 - 23.00<br>Sun 12.00 - 22.00',ig:'Instagram',wa:'WhatsApp',poin:'Check member points',foot:'Nashty Hot Chicken, Galaxy, Bekasi Selatan',none:'Nothing found. Try another word.',sold:'Sold out',soldLine:'Sold out, back tomorrow',hlTitle:"Today's picks",save:'Save',offline:'Offline. Saved menu, 13 Dec 15.20.',lv:['Not spicy','Medium','Spicy','Nashty']}
+};
+const SOLD=new Set();
+const TAG_EN={Favorit:'Favorite',Baru:'New',Pedas:'Spicy',Promo:'Promo',Terlaris:'Best seller',Terbatas:'Limited'};
+function tagT(t,lang){return lang==='en'&&TAG_EN[t]?TAG_EN[t]:t}
+const rp=function(k){return 'Rp'+k+'K'};
+function flames(n){let s='';for(let i=1;i<=3;i++)s+=i<n?ic('flame-f',17):ic('flame',17,'off');return '<span class="heat">'+s+'</span>'}
+function tile(sz){return '<div class="thumb" role="img">'+ic('flame',sz||26)+'</div>'}
+
+function priceRow(it,L,promo){
+  if(it.sizes)return '<div class="pr">'+it.sizes.map(function(s){return '<span class="sz"><span class="pn">'+s[0]+'</span><span class="price">'+rp(s[1])+'</span></span>'}).join('')+'</div>';
+  if(promo)return '<div class="pr"><span class="old">'+rp(it.p)+'</span><span class="promo">'+rp(promo)+'</span><span class="save">'+L.save+' '+Math.round((1-promo/it.p)*100)+'%</span></div>';
+  return '<div class="pr"><span class="price">'+rp(it.p)+'</span>'+(it.note?'<span class="pn">'+it.note+'</span>':'')+'</div>';
+}
+function card(it,lang,o){
+  o=o||{};const L=T[lang];const so=SOLD.has(it.k)||o.so;
+  const d=lang==='id'?it.d_id:it.d_en;
+  let tags=(it.tags||[]).slice(0,2);if(o.tags)tags=o.tags;
+  if(so)tags=[L.sold];
+  const tg=tags.length?'<div class="tags">'+tags.map(function(t){return '<span class="tag'+(so?' so':'')+'">'+(so?t:tagT(t,lang))+'</span>'}).join('')+'</div>':'';
+  let meta='';
+  if(it.time)meta+='<div class="meta">'+ic('clock',18)+L.time+' '+it.time+'</div>';
+  if(o.heat)meta+='<div class="meta">'+flames(o.heat[0])+'<span style="color:var(--mu)">Level '+o.heat[0]+'-'+o.heat[1]+'</span></div>';
+  return '<article class="card'+(it.featured?' featured':'')+(so?' so':'')+'" data-k="'+it.k+'" data-s="'+(it.n+' '+(it.d_id||'')+' '+(it.d_en||'')).toLowerCase()+'">'+
+    tile(it.featured?40:26)+'<div class="cb">'+tg+'<h3 class="dn">'+it.n+'</h3>'+priceRow(it,L,o.promo)+'</div>'+
+    (d?'<p class="dd"'+(it.ph?' style="color:var(--g);font-family:DM Mono,monospace;font-size:14px"':'')+'>'+d+'</p>':'')+meta+
+    (so?'<div class="so-line">'+ic('x',16)+L.soldLine+'</div>':'')+'</article>';
+}
+function hero(it,lang){
+  const L=T[lang];const so=SOLD.has(it.k);
+  return '<article class="hero'+(so?' so':'')+'" data-k="'+it.k+'" data-s="'+(it.n+' '+it.d_id+' '+it.d_en).toLowerCase()+'">'+tile(44)+
+   '<div class="hb"><div class="tags">'+(so?'<span class="tag so">'+L.sold+'</span>':'<span class="badge">'+ic('star',13)+tagT('Favorit',lang)+'</span>')+'</div><h3 class="dn">'+it.n+'</h3><p class="opt">'+(lang==='id'?it.opt_id:it.opt_en)+'</p><p class="dd">'+(lang==='id'?it.d_id:it.d_en)+'</p></div>'+
+   '<div class="hpr"><span class="price">'+rp(it.p)+'</span><span class="up">'+(so?L.soldLine:L.upsize)+'</span></div></article>';
+}
+function heatGuide(L){
+  return '<section class="sec"><div class="sh"><h2 class="st">'+L.heat+'</h2><p class="ss">'+L.heatSub+'</p></div><div class="heat-guide">'+
+  L.lv.map(function(l,i){return '<div class="hg-row'+(i===0?' safe':'')+'"><span class="hg-lv">'+(i+1)+'</span>'+flames(i+1)+'<span class="hg-t">'+l+(i===3?'<span style="color:var(--o);display:inline-flex">'+ic('flame-f',18)+'</span>':'')+'</span></div>'}).join('')+'</div></section>';
+}
+function guest(el,lang,demo){
+  const L=T[lang];const P=el.id;let h='';
+  h+='<div class="g-top"><div class="g-hd"><div class="logo"><img src="assets/logo-96.webp" alt="Nashty" width="40" height="40"><div class="brand">NASHTY<small>Galaxy, Bekasi Selatan</small></div></div><div class="lang">'+ic('language',18)+'<button data-l="id" class="'+(lang==='id'?'on':'')+'">ID</button><button data-l="en" class="'+(lang==='en'?'on':'')+'">EN</button></div></div>';
+  h+='<nav class="chips">'+CHIPS.map(function(c,i){return '<button class="chip'+(i===0?' on':'')+'" data-t="'+c.t+'">'+c[lang]+'</button>'}).join('')+'</nav></div>';
+  h+='<div class="g-body"><label class="search">'+ic('search',20)+'<input type="search" placeholder="'+L.search+'" aria-label="'+L.search+'"></label>';
+  if(demo){
+    h+='<div class="offline">'+ic('wifi-off',18)+L.offline+'</div>';
+    h+='<section class="sec" style="padding-top:22px"><div class="sh"><div class="s-label">Highlight</div><h2 class="st">'+L.hlTitle+'</h2></div><div class="hl-grid">';
+    const hl=[['nasi','Promo',25],['venom','Chef Special'],['lava','Terlaris'],['caram','Baru']];
+    hl.forEach(function(x){const it=I.find(function(i){return i.k===x[0]});h+='<div class="hl">'+tile(30)+'<span class="badge">'+tagT(x[1],lang)+'</span><h3 class="dn">'+it.n+'</h3>'+priceRow(it,L,x[2])+'</div>'});
+    h+='</div><div class="cat-hl"><div class="s-label">Promo 2 Hari</div><h3 class="dn">Jumat - Minggu</h3><p>'+(lang==='id'?'Kategori promo dengan jadwal sendiri. Hilang otomatis Minggu malam.':'A promo category with its own schedule. Disappears Sunday night.')+'</p></div></section>';
+    h+='<section class="sec"><div class="sh"><h2 class="st">Signature Packages</h2><p class="ss">'+L.start+'</p></div><div class="list">';
+    h+=card(I.find(function(i){return i.k==='nasi'}),lang,{promo:25,tags:['Promo','Favorit']});
+    h+='</div></section><section class="sec"><div class="sh"><h2 class="st">Side Hustle</h2><p class="ss">Camilan dan pendamping</p></div><div class="list">';
+    h+=card(I.find(function(i){return i.k==='mozza'}),lang,{so:1});
+    h+=card(I.find(function(i){return i.k==='lava'}),lang,{tags:['Pedas'],heat:[2,3]});
+    h+='</div></section><div style="height:40px"></div></div>';
+    el.innerHTML=h;wireGuest(el,lang,demo);return;
+  }
+  CATS.forEach(function(c){
+    const items=I.filter(function(i){return i.c===c.k});
+    if(c.k==='brew')h+='<section class="sec" id="'+P+'-drinks" data-c="drinks"><div class="sh"><h2 class="st">'+L.drinksH+'</h2><p class="ss">'+L.drinksS+'</p></div></section>';
+    if(c.k==='sig'){
+      h+='<section class="sec" id="'+P+'-sig" data-c="sig"><div class="sh"><h2 class="st">'+c.n+'</h2><p class="ss">'+(lang==='id'?c.s_id:c.s_en)+'</p></div>'+items.map(function(i){return hero(i,lang)}).join('')+'</section>';
+      h+=heatGuide(L);return;
+    }
+    if(c.drink){
+      h+='<section class="sec drinksub" id="'+P+'-'+c.k+'" data-c="'+c.k+'" style="padding-top:0"><div class="sub-sh"><h3>'+c.n+'</h3><span>'+(lang==='id'?c.s_id:c.s_en)+'</span></div><div class="list">'+items.map(function(i){return card(i,lang)}).join('')+'</div></section>';
+      return;
+    }
+    h+='<section class="sec" id="'+P+'-'+c.k+'" data-c="'+c.k+'"><div class="sh"><h2 class="st">'+c.n+'</h2><p class="ss">'+(lang==='id'?c.s_id:c.s_en)+'</p></div><div class="list">'+items.map(function(i){return card(i,lang)}).join('')+'</div></section>';
+  });
+  h+='<div class="empty">'+L.none+'</div>';
+  h+='<section class="sec" id="'+P+'-merch"><div class="sh"><h2 class="st">'+L.merchT+'</h2><p class="ss">'+L.merchS+'</p></div><div class="merch-grid">'+
+    MERCH.map(function(m){return '<div class="mc">'+tile(26)+(m.soon?'<div class="tags"><span class="tag">'+(lang==='id'?'Segera hadir':'Coming soon')+'</span></div>':'')+'<h3 class="dn">'+(lang==='id'?m.n_id:m.n_en)+'</h3><span class="pn">'+L.ask+'</span>'+((lang==='id'?m.note_id:m.note_en)&&!m.soon?'<span class="pn">'+(lang==='id'?m.note_id:m.note_en)+'</span>':'')+'</div>'}).join('')+
+    '</div><div class="merch-note">'+ic('building-store',20)+L.merchNote+'</div></section>';
+  h+='<div class="info" style="margin-top:34px">'+ic('clock',22)+'<div><b>'+L.hours+'</b><span>'+L.hoursPh+'</span></div></div>';
+  h+='<div class="info">'+ic('map-pin',22)+'<div><b>Nashty Galaxy</b><span>Jl. Lotus Tim., Jaka Setia, Bekasi Selatan</span></div></div>';
+  h+='<div class="btns"><div class="btns2"><a class="btn-ghost" href="https://www.instagram.com/nashty.hotchicken/">'+ic('brand-instagram',20)+L.ig+'</a><a class="btn-ghost" href="https://wa.me/62895326088413">'+ic('brand-whatsapp',20)+L.wa+'</a></div><a class="btn-fire" href="https://nashtypeople.pages.dev/cek-poin">'+ic('gift',20)+L.poin+'</a></div>';
+  h+='<div class="gfoot">'+L.foot+'<br>'+(lang==='id'?'Menu diperbarui 13 Des 2026':'Menu updated 13 Dec 2026')+'</div></div>';
+  el.innerHTML=h;wireGuest(el,lang,demo);
+}
+function wireGuest(el,lang,demo){
+  el.querySelectorAll('.lang button').forEach(function(b){b.onclick=function(){const top=el.scrollTop;guest(el,b.dataset.l,demo);el.scrollTop=top;}});
+  const chips=el.querySelector('.chips');
+  el.querySelectorAll('.chip').forEach(function(b){b.onclick=function(){const s=el.querySelector('#'+el.id+'-'+b.dataset.t);if(!s)return;const off=el.querySelector('.g-top').offsetHeight;el.scrollTo({top:s.offsetTop-off-4,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});}});
+  const inp=el.querySelector('.search input');
+  inp.oninput=function(){
+    const q=inp.value.trim().toLowerCase();let any=false;
+    el.querySelectorAll('.card,.hero').forEach(function(c){const m=!q||c.dataset.s.indexOf(q)>-1;c.style.display=m?'':'none';if(m)any=true});
+    el.querySelectorAll('.sec[data-c]').forEach(function(s){const cs=s.querySelectorAll('.card,.hero');if(!cs.length){s.style.display=q?'none':'';return}let v=false;cs.forEach(function(c){if(c.style.display!=='none')v=true});s.style.display=v?'':'none'});
+    el.querySelectorAll('.sec:not([data-c])').forEach(function(s){if(!s.querySelector('.hl-grid'))s.style.display=q?'none':''});
+    const e=el.querySelector('.empty');if(e)e.style.display=any?'none':'block';
+  };
+  if(demo)return;
+  el.onscroll=function(){
+    const off=el.querySelector('.g-top').offsetHeight+30;let cur='sig';
+    el.querySelectorAll('.sec[data-c]').forEach(function(s){if(s.offsetTop-off<=el.scrollTop)cur=s.dataset.c});
+    const chip=CHIPS.find(function(c){return c.t===cur||c.m.indexOf(cur)>-1});
+    el.querySelectorAll('.chip').forEach(function(b){const on=b.dataset.t===chip.t;if(on&&!b.classList.contains('on')){chips.scrollLeft=b.offsetLeft-16}b.classList.toggle('on',on)});
+  };
+}
+function refreshGuests(){['gA','gB'].forEach(function(id){const el=document.getElementById(id);const lang=el.querySelector('.lang .on').dataset.l;const top=el.scrollTop;guest(el,lang);el.scrollTop=top})}
+
+/* ---------- Admin screens ---------- */
+function pin(el){const ph=el.parentElement;ph.querySelectorAll(':scope>.nav,:scope>.toast,:scope>.sticky-save').forEach(function(x){x.remove()});el.querySelectorAll('.nav,.toast,.sticky-save').forEach(function(x){ph.appendChild(x)})}
+function nav(on,op){
+  const t=[['Menu','list'],['Highlight','star'],['Kategori','pencil'],['Merch','shirt'],['Lainnya','history']];
+  return '<nav class="nav">'+t.map(function(x){const lock=op&&x[0]==='Kategori';return '<a class="'+(x[0]===on?'on':'')+(lock?' lock':'')+'">'+ic(lock?'lock':x[1],22)+x[0]+'</a>'}).join('')+'</nav>';
+}
+function topbar(title,sub,role){return '<div class="a-top"><img src="assets/logo-96.webp" alt="Nashty" width="36" height="36" style="border-radius:9px;border:1px solid rgba(255,107,0,.2)"><h2>'+title+(sub?'<small>'+sub+'</small>':'')+'</h2>'+(role?'<span class="role'+(role==='Owner'?' own':'')+'">'+role+'</span>':'')+'<button class="ib" aria-label="Bantuan">'+ic('help',22)+'</button></div>'}
+function sw(k){const off=SOLD.has(k);return '<button class="sw'+(off?' off':'')+'" data-k="'+k+'" aria-pressed="'+!off+'"><span class="sw-t"></span><span class="sw-l">'+(off?'Habis':'Tersedia')+'</span></button>'}
+function dashboard(el,op){
+  let h=topbar('Dashboard',op?'Masuk sebagai Kasir 1':'Masuk sebagai Owner 1',op?'Operator':'Owner');
+  h+='<div class="a-body"><div class="kpis"><div class="kpi'+(SOLD.size?' hot':'')+'"><b class="k-sold">'+SOLD.size+'</b><span>menu habis</span></div><div class="kpi"><b>0</b><span>promo aktif</span></div><div class="kpi"><b>55</b><span>menu tanpa foto</span></div></div>';
+  h+='<div class="kpi-sub">Belum ada promo berjalan.</div>';
+  h+='<div class="a-actions"><button class="btn-ghost">'+ic('eye',18)+'Preview</button><button class="btn-ghost">'+ic('refresh',18)+'Semua tersedia</button>'+(op?'<button class="btn-ghost" disabled title="Hanya owner">'+ic('lock',18)+'Tambah menu</button>':'<button class="btn-ghost">'+ic('plus',18)+'Tambah menu</button>')+'<button class="btn-ghost">'+ic('logout',18)+'Logout</button></div>';
+  if(op)h+='<div class="lockline">'+ic('lock',16)+'Tambah, hapus dan ubah harga normal hanya untuk Owner.</div>';
+  h+='<label class="search" style="margin-top:14px">'+ic('search',20)+'<input type="search" placeholder="Cari menu"></label>';
+  const groups=op?CATS.slice(0,2):CATS;
+  groups.forEach(function(c){
+    const items=I.filter(function(i){return i.c===c.k});
+    h+='<div class="grp-h">'+c.n+'<span>'+items.length+' menu</span></div>';
+    items.forEach(function(it){
+      const pr=it.sizes?it.sizes.map(function(s){return rp(s[1])}).join(' / '):rp(it.p);
+      h+='<div class="ai'+(SOLD.has(it.k)?' so':'')+'">'+tile(18)+'<div><div class="ai-n">'+it.n+'</div><div class="ai-p">'+pr+(it.verify?' <span class="ai-w">'+ic('alert-triangle',13)+'cek harga</span>':'')+'</div></div>'+sw(it.k)+'</div>';
+    });
+  });
+  if(op)h+='<div class="box"><h4>Owner vs Operator</h4><table class="cmp"><tr><th></th><th>Owner</th><th>Operator</th></tr>'+
+    [['Saklar Tersedia / Habis',1,1],['Upload / ganti foto',1,1],['Pilih Highlight',1,1],['Nyalakan / matikan promo',1,1],['Ubah harga & tanggal promo (dalam batas)',1,1],['Ubah harga normal',1,0],['Tambah / hapus menu',1,0],['Buat / hapus kategori',1,0],['Kelola akun',1,0],['Lihat riwayat perubahan',1,0]].map(function(r){return '<tr><td>'+r[0]+'</td><td class="yes">'+ic('check',18)+'</td><td class="'+(r[2]?'yes':'no')+'">'+ic(r[2]?'check':'x',18)+'</td></tr>'}).join('')+'</table></div>';
+  h+='</div>'+nav('Menu',op);
+  el.innerHTML=h;pin(el);
+  el.querySelectorAll('.sw').forEach(function(b){b.onclick=function(){const k=b.dataset.k;if(SOLD.has(k))SOLD.delete(k);else SOLD.add(k);refreshAll(el)}});
+}
+function refreshAll(){const a=document.getElementById('aF'),k=document.getElementById('aK');const ta=a.scrollTop,tk=k.scrollTop;dashboard(a,false);dashboard(k,true);a.scrollTop=ta;k.scrollTop=tk;refreshGuests()}
+
+function editDish(el){
+  const it=I[0];
+  let h=topbar('Edit menu','Signature Packages','Owner');
+  h+='<div class="a-body" style="padding-bottom:110px"><div class="pv"><div class="pv-l">'+ic('eye',14)+'Tampilan untuk tamu</div>'+card(it,'id')+'</div>';
+  h+='<div class="lastby">'+ic('history',16)+'Terakhir diubah Owner 1, hari ini 14.02</div>';
+  h+='<div class="fld"><label>Foto</label><div class="crop">'+ic('flame',48)+'<small>Geser untuk atur potongan</small></div><div class="two" style="margin-top:8px"><button class="btn-ghost">'+ic('camera',18)+'Kamera</button><button class="btn-ghost">'+ic('photo',18)+'Galeri</button></div><button class="btn-ghost btn-block" style="margin-top:8px" disabled>'+ic('trash',18)+'Hapus foto</button><div class="hint">Foto otomatis dipotong persegi dan dikecilkan (WebP, maks 120 KB). Foto lama disimpan.</div></div>';
+  h+='<div class="fld"><label>Nama (Indonesia)</label><input class="inp" value="Paket Nasi"><div class="hint">Nama seperti di menu cetak.</div></div>';
+  h+='<div class="fld"><label>Nama (English)</label><input class="inp" value="Paket Nasi"></div>';
+  h+='<div class="fld"><label>Deskripsi (Indonesia)</label><textarea class="inp ta" rows="2">Mint coleslaw, saus cocol, nasi aromatic atau cajun.</textarea><div class="hint">Satu baris saja. Tamu membaca sambil antre.</div></div>';
+  h+='<div class="fld"><label>Deskripsi (English)</label><textarea class="inp ta" rows="2">Mint coleslaw, dipping sauce, aromatic or cajun rice.</textarea></div>';
+  h+='<div class="fld two"><div><label>Harga normal</label><input class="inp mono" value="38000" inputmode="numeric"></div><div><label>Catatan porsi</label><input class="inp" placeholder="misal 3 pcs"></div></div><div class="hint">Harga dalam rupiah, tanpa titik.</div>';
+  h+='<div class="fld"><label>Harga pilihan sayap (tidak tampil)</label><input class="inp mono" value="35000"><div class="hint">Disimpan untuk keputusan nanti. Tamu tidak melihat ini.</div></div>';
+  h+='<div class="fld"><label>Kategori</label><select class="inp"><option>Signature Packages</option></select><div class="hint">Pindah kategori di sini.</div></div>';
+  h+='<div class="fld"><label>Tag (maks 2)</label><div class="seg"><button class="on">Favorit</button><button>Baru</button><button>Pedas</button></div><div class="hint">"Habis" diatur dengan saklar, bukan tag.</div></div>';
+  h+='<div class="fld"><label>Level pedas (dari - sampai)</label><div class="seg"><button class="on">Kosong</button><button>1</button><button>2</button><button>3</button><button>4</button></div><div class="hint">Biarkan kosong kalau belum ditentukan. Tidak ada api di kartu.</div></div>';
+  h+='<div class="box"><h4>Tampil di menu</h4><p>Menu ini sedang tayang. Menu baru selalu mulai tersembunyi sampai kamu tekan "Tayangkan".</p><div class="two" style="margin-top:10px"><button class="btn-ghost">'+ic('copy',18)+'Duplikat</button><button class="btn-ghost">'+ic('eye-off',18)+'Sembunyikan</button></div><button class="btn-ghost btn-block" style="margin-top:8px">'+ic('trash',18)+'Pindah ke tempat sampah</button></div>';
+  h+='</div><div class="sticky-save"><span class="status ok"><span class="dot"></span>Tersimpan</span><button class="btn-fire">'+ic('check',20)+'Simpan</button></div>';
+  el.innerHTML=h;pin(el);
+}
+function highlightPromo(el){
+  const it=I[0];
+  let h=topbar('Highlight','Pilihan di atas menu','Owner');
+  h+='<div class="a-body"><div class="fld" style="margin-top:0"><label>Judul area Highlight</label><input class="inp" value="Pilihan hari ini"><div class="hint">Contoh: "Promo minggu ini", "Chef Special".</div></div>';
+  h+='<div class="grp-h">Menu di Highlight<span>4 dari 6</span></div>';
+  [['Paket Nasi','Promo'],['Venom Burger','Chef Special'],['Lava Fries','Terlaris'],['Caramball','Baru']].forEach(function(x,i){
+    h+='<div class="ai" style="grid-template-columns:44px 1fr auto">'+tile(18)+'<div><div class="ai-n">'+x[0]+'</div><span class="badge" style="margin-top:4px">'+x[1]+'</span></div><div style="display:flex;gap:6px"><button class="ib" '+(i===0?'disabled':'')+' aria-label="Naik">'+ic('arrow-up',20)+'</button><button class="ib" '+(i===3?'disabled':'')+' aria-label="Turun">'+ic('arrow-down',20)+'</button></div></div>';
+  });
+  h+='<button class="btn-ghost btn-block">'+ic('plus',18)+'Tambah menu ke Highlight</button>';
+  h+='<div class="fld"><label>Jenis badge</label><div class="seg"><button class="on">Promo</button><button>Baru</button><button>Chef Special</button><button>Terlaris</button><button>Terbatas</button><button>Teks sendiri</button></div></div>';
+  h+='<div class="grp-h" style="margin-top:30px">Harga promo<span>Paket Nasi</span></div>';
+  h+='<div class="pv"><div class="pv-l">'+ic('eye',14)+'Tampilan untuk tamu</div><div id="promoCard">'+card(it,'id',{promo:25,tags:['Promo','Favorit']})+'</div></div>';
+  h+='<div class="fld two"><div><label>Harga normal</label><div class="inp ro mono">38000 '+ic('lock',16)+'</div></div><div><label>Harga promo</label><input class="inp mono" id="promoIn" value="25000" inputmode="numeric"></div></div>';
+  h+='<div class="hint" id="promoHint" style="font-size:13px;color:var(--mu);margin-top:6px">Harga normal diambil dari data menu, tidak bisa diketik di sini.</div><div id="promoErr"></div>';
+  h+='<div class="fld two"><div><label>Mulai</label><input class="inp" value="Sab 13 Des, 11.00"></div><div><label>Berakhir</label><input class="inp" value="Sen 15 Des, 20.00"></div></div><div class="hint">Kosongkan jika tanpa batas. Setelah berakhir, harga kembali normal sendiri.</div>';
+  h+='<div class="box" id="promoConfirm"></div>';
+  h+='<div class="two" style="margin-top:12px"><button class="btn-ghost">Simpan draft</button><button class="btn-fire" id="promoGo" style="font-size:16px;padding:0 12px">Tayangkan promo</button></div><div style="height:30px"></div>';
+  h+='</div>'+nav('Highlight');
+  el.innerHTML=h;pin(el);
+  const inp=el.querySelector('#promoIn');
+  function upd(){
+    const v=parseInt((inp.value||'').replace(/\D/g,''),10);const n=38000;
+    let err='',warn='';
+    if(!v)err='Harga promo harus lebih dari 0.';
+    else if(v>=n)err='Harga promo harus lebih murah dari harga normal (Rp38K).';
+    else if(v<n*0.2)warn='Harga promo di bawah 20% dari harga normal. Yakin? Kamu akan diminta konfirmasi.';
+    el.querySelector('#promoErr').innerHTML=err?'<div class="err">'+ic('alert-triangle',16)+err+'</div>':(warn?'<div class="err" style="color:var(--g)">'+ic('alert-triangle',16)+warn+'</div>':'');
+    el.querySelector('#promoGo').disabled=!!err;
+    const k=v&&!err?Math.round(v/100)/10:null;
+    el.querySelector('#promoCard').innerHTML=card(it,'id',k?{promo:k,tags:['Promo','Favorit']}:{});
+    el.querySelector('#promoConfirm').innerHTML=err?'<h4>Belum bisa ditayangkan</h4><p>Perbaiki harga promo dulu. Tombol "Tayangkan promo" dimatikan.</p>':'<h4>'+ic('calendar-time',18)+' Berakhir 2 hari lagi</h4><p style="color:var(--tx2);font-size:15px">Harga Paket Nasi akan tampil '+rp(k)+', dicoret dari Rp38K, sampai Senin 20.00. Lanjut?</p>';
+  }
+  inp.oninput=upd;upd();
+}
+function categories(el){
+  let h=topbar('Kategori','Urutan sama dengan menu tamu','Owner');
+  h+='<div class="a-body"><button class="btn-fire btn-block">'+ic('plus',20)+'Kategori baru</button><div style="height:14px"></div>';
+  CATS.forEach(function(c,i){
+    const n=I.filter(function(x){return x.c===c.k}).length;
+    if(i===1){
+      h+='<div class="cat-row exp"><div style="display:flex;justify-content:space-between;align-items:center"><div><b>Nashty Combos</b><span>5 menu, tampil</span></div><button class="ib" aria-label="Tutup">'+ic('x',20)+'</button></div>'+
+      '<div class="two"><div class="fld" style="margin-top:4px"><label>Nama (ID)</label><input class="inp" value="Nashty Combos"></div><div class="fld" style="margin-top:4px"><label>Nama (EN)</label><input class="inp" value="Nashty Combos"></div></div>'+
+      '<div class="fld" style="margin-top:4px"><label>Subjudul (ID)</label><input class="inp" value="Satu porsi lengkap"></div><div class="fld" style="margin-top:4px"><label>Subjudul (EN)</label><input class="inp" value="One complete meal"></div>'+
+      '<div class="two"><div class="fld" style="margin-top:4px"><label>Tampil mulai</label><input class="inp" placeholder="Kapan saja"></div><div class="fld" style="margin-top:4px"><label>Sampai</label><input class="inp" placeholder="Tanpa batas"></div></div><div class="hint" style="font-size:13px;color:var(--mu)">Waktu Jakarta (WIB). Contoh: tampil Jumat 11.00, hilang Minggu 22.00.</div>'+
+      '<div class="ai" style="grid-template-columns:1fr auto;margin:10px 0 0"><div><div class="ai-n">Jadikan kategori Highlight</div><div class="ai-p" style="font-family:DM Sans">Dipasang di atas menu dengan gaya promo</div></div><button class="sw off"><span class="sw-t"></span><span class="sw-l">Tidak</span></button></div>'+
+      '<button class="btn-ghost btn-block" disabled>'+ic('trash',18)+'Hapus kategori</button><div class="lockline" style="margin-top:4px">'+ic('lock',16)+'Masih ada 5 menu. Pindahkan dulu menunya.</div></div>';
+      return;
+    }
+    const hid=c.k==='dip'&&false;
+    h+='<div class="cat-row'+(hid?' hid':'')+'"><div><b>'+c.n+'</b><span>'+(c.drink?'Minuman, ':'')+n+' menu, tampil</span></div><div class="acts"><button class="ib" '+(i===0?'disabled':'')+' aria-label="Naik">'+ic('arrow-up',20)+'</button><button class="ib" '+(i===CATS.length-1?'disabled':'')+' aria-label="Turun">'+ic('arrow-down',20)+'</button><button class="ib" aria-label="Sembunyikan">'+ic('eye',20)+'</button></div></div>';
+  });
+  h+='</div>'+nav('Kategori');
+  el.innerHTML=h;pin(el);
+}
+function trash(el){
+  let h=topbar('Lainnya','Tempat sampah dan riwayat','Owner');
+  h+='<div class="a-body"><div class="grp-h" style="margin-top:0">Tempat sampah<span>disimpan 30 hari</span></div>';
+  [['Contoh: Ramadan Specials','Kategori, dihapus Owner 1, 2 hari lalu','28 hari lagi'],['Contoh: menu duplikat','Menu, dihapus Owner 1, kemarin','29 hari lagi']].forEach(function(x){
+    h+='<div class="hist"><div><b>'+x[0]+'</b><span>'+x[1]+'. Hilang permanen '+x[2]+'.</span></div><button class="btn-ghost">'+ic('arrow-back-up',16)+'Pulihkan</button></div>';
+  });
+  h+='<div class="grp-h" style="margin-top:28px">Riwayat perubahan<span>50 terakhir</span></div>';
+  [['Lava Fries: Habis','Kasir 1, 12.41'],['Paket Nasi: promo Rp25K dijadwalkan','Owner 1, 11.20'],['Nashty Combos: subjudul diubah','Owner 1, 10.05'],['Venom Burger: foto diganti','Kasir 1, kemarin 18.30'],['Highlight: judul jadi "Pilihan hari ini"','Owner 1, kemarin 09.12']].forEach(function(x){
+    h+='<div class="hist"><div><b>'+x[0]+'</b><span>'+x[1]+'</span></div><button class="btn-ghost">'+ic('arrow-back-up',16)+'Kembalikan</button></div>';
+  });
+  h+='<div class="grp-h" style="margin-top:28px">Akun staf<span>khusus Owner</span></div><div class="hist"><div><b>Owner 1</b><span>Owner</span></div></div><div class="hist"><div><b>Kasir 1</b><span>Operator</span></div></div><div style="height:60px"></div>';
+  h+='</div><div class="toast">'+ic('check',18)+'<span>Lava Fries ditandai Habis.</span><button>Batalkan</button></div>'+nav('Lainnya');
+  el.innerHTML=h;pin(el);
+}
+function merch(el){
+  let h=topbar('Merch','Bagian bawah menu tamu','Owner');
+  h+='<div class="a-body"><div class="two"><div class="fld" style="margin-top:0"><label>Judul (ID)</label><input class="inp" value="Nashty Merch"></div><div class="fld" style="margin-top:0"><label>Judul (EN)</label><input class="inp" value="Nashty Merch"></div></div>';
+  h+='<div class="two"><div class="fld"><label>Subjudul (ID)</label><input class="inp" value="Bawa pulang gayanya"></div><div class="fld"><label>Subjudul (EN)</label><input class="inp" value="Take the style home"></div></div>';
+  h+='<div class="hint" style="font-size:13px;color:var(--mu);margin-top:6px">Kalau tidak ada merch yang tampil, bagian ini otomatis disembunyikan dari tamu.</div>';
+  h+='<div class="grp-h">Barang<span>1 barang, 0 tampil</span></div>';
+  h+='<div class="ai">'+tile(18)+'<div><div class="ai-n">3D Printed Toy</div><div class="ai-p">Tanya kasir</div><span class="ai-w">'+ic('eye-off',13)+'tersembunyi</span></div>'+sw('merch1')+'</div>';
+  h+='<button class="btn-fire btn-block" style="margin-top:6px">'+ic('plus',20)+'Tambah merch</button><div class="lockline">'+ic('lock',16)+'Tambah dan hapus merch hanya untuk Owner.</div>';
+  h+='<div class="box"><h4>Contoh di menu tamu</h4><p>Mockup menu tamu (frame A) memakai 3 kartu contoh: 3D printed toy, toy, Nashty People T-shirt "Segera hadir". Data awal hanya 1 barang tersembunyi.</p></div>';
+  h+='</div>'+nav('Merch');
+  el.innerHTML=h;pin(el);
+}
+function help(el){
+  let h='<div class="a-top"><button class="ib" aria-label="Kembali">'+ic('x',22)+'</button><h2>Bantuan<small>Layar: Dashboard</small></h2></div><div class="a-body">';
+  [['Cari menunya','Ketik nama menu di kotak cari, atau gulir ke kategorinya.'],['Geser saklar','Tersedia = bisa dipesan. Habis = abu-abu di menu tamu. Langsung tersimpan.'],['Salah tekan?','Tekan "Batalkan" di bawah layar dalam 10 detik, atau buka Lainnya, Riwayat, lalu "Kembalikan".']].forEach(function(s,i){
+    h+='<div class="help-step"><span class="n">'+(i+1)+'</span><div><b>'+s[0]+'</b><p>'+s[1]+'</p><div class="shot">'+ic('photo',18)+'Screenshot langkah '+(i+1)+'</div></div></div>';
+  });
+  h+='<button class="btn-fire btn-block" style="margin-top:26px">Mengerti</button></div>';
+  el.innerHTML=h;
+}
+const WALK=[
+ ['Scan the QR code','The menu opens straight in the browser. No app, no login, no popup, no language question. Indonesian first.','Frame A opens on the menu itself; ID / EN is a small switch.'],
+ ['See the answer first','"Mulai dari sini" with Paket Nasi and Paket Kentang is the first content under the search box.','The first hero card is visible without scrolling at 390 x 844.'],
+ ['Choose heat','"Pilih panasmu" right after the two Paket: levels 1 to 4, level 1 is not spicy.','Inline, no tooltip; guests tell the cashier their level.'],
+ ['Browse','8 sticky chips, one tap jumps to a section, the active chip follows scrolling. Search filters while typing.','Max 2 levels: chip, then section. Back button unaffected (no page changes).'],
+ ['Understand each dish','Photo slot, name, price (DM Mono), portion or size, one ingredient line. Same place on every card.','Time limit for Nashville Bowl shown on the card.'],
+ ['Know what is unavailable','Sold-out cards are dimmed with "Habis" and "Habis, balik lagi besok".','Try a switch in frame F: the card in frame A greys out.'],
+ ['Order at the counter','View only: no cart and no order button anywhere. Guests order at the counter as usual.','Later stage: integration with the Nashty POS.'],
+ ['Come back easily','Instagram, WhatsApp and "Cek poin member" (nashtypeople.pages.dev/cek-poin) buttons at the bottom.','Instagram: instagram.com/nashty.hotchicken.']
+];
+document.getElementById('walk').innerHTML=WALK.map(function(w,i){return '<div class="wk"><span class="n">Step '+(i+1)+'</span><b>'+w[0]+'</b><p>'+w[1]+'</p><div class="ok">'+ic('check',16)+w[2]+'</div></div>'}).join('');
+
+guest(document.getElementById('gA'),'id');
+guest(document.getElementById('gB'),'en');
+guest(document.getElementById('gC'),'id',true);
+dashboard(document.getElementById('aF'),false);
+editDish(document.getElementById('aG'));
+highlightPromo(document.getElementById('aH'));
+categories(document.getElementById('aI'));
+trash(document.getElementById('aJ'));
+dashboard(document.getElementById('aK'),true);
+merch(document.getElementById('aL'));
+help(document.getElementById('aM'));
+</script>
+</body>
+</html>

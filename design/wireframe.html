@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nashty Menu - Wireframe v2</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#f2f2f2;color:#111;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:14px}
+.board{max-width:1700px;margin:0 auto;padding:36px 24px 80px}
+h1{font-size:34px;font-weight:800;letter-spacing:-.01em}
+.intro{color:#555;max-width:820px;margin-top:8px;line-height:1.55;font-size:15px}
+.row{display:flex;flex-wrap:wrap;gap:32px;margin-top:32px;align-items:flex-start}
+.fw{width:390px;max-width:100%}
+.ft{font-weight:700;font-size:13px;margin-bottom:8px;color:#333}
+.ph{width:390px;max-width:100%;min-height:780px;background:#fff;border:2px solid #111;border-radius:24px;overflow:hidden;position:relative;padding-bottom:70px}
+.notes{margin-top:12px;padding-left:22px;color:#333;line-height:1.5;font-size:14px}
+.notes li{margin-bottom:5px}
+.n{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;border-radius:50%;background:#111;color:#fff;font-size:11px;font-weight:700;margin-right:6px;flex-shrink:0}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 14px;border-bottom:1px solid #ccc;background:#fafafa}
+.logo{font-weight:900;font-size:20px;letter-spacing:.04em}
+.sm{font-size:11px;color:#777}
+.pill{display:inline-flex;align-items:center;justify-content:center;border:1.5px solid #111;border-radius:100px;padding:0 12px;height:34px;font-size:12px;font-weight:600;white-space:nowrap;background:#fff}
+.pill.f{background:#111;color:#fff}
+.pill.dis{border-color:#bbb;color:#aaa}
+.chips{display:flex;gap:6px;padding:8px 14px;border-bottom:1px solid #ccc;overflow:hidden;background:#fafafa}
+.pad{padding:12px 14px}
+.box{background:#e3e3e3;border:1px dashed #999;border-radius:10px;display:flex;align-items:center;justify-content:center;color:#666;font-size:11px;text-align:center}
+.sq{aspect-ratio:1/1}
+.r43{aspect-ratio:4/3}
+.line{height:10px;background:#cfcfcf;border-radius:4px;margin:6px 0}
+.line.d{background:#111;height:14px}
+.line.s{width:40%}.line.m{width:65%}.line.l{width:90%}
+.inp{border:1.5px solid #999;border-radius:8px;height:38px;display:flex;align-items:center;padding:0 10px;color:#888;font-size:12px;margin:4px 0 2px;background:#fff}
+.lbl{font-size:12px;font-weight:700;margin-top:10px}
+.hint{font-size:11px;color:#777}
+.card{display:grid;grid-template-columns:70px 1fr;gap:6px 10px;border:1.5px solid #999;border-radius:12px;padding:8px;margin:8px 0;background:#fff}
+.card.so{opacity:.45}
+.card .full{grid-column:1/-1}
+.tag{display:inline-block;border:1px solid #111;border-radius:100px;font-size:10px;font-weight:700;padding:1px 7px;margin-right:4px}
+.mark{position:absolute;right:8px;width:20px;height:20px;border-radius:50%;background:#111;color:#fff;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.sec{position:relative}
+.sec .mark{top:4px}
+.h{font-weight:900;font-size:18px;text-transform:uppercase;margin-top:10px}
+.sw{width:46px;height:26px;border-radius:100px;background:#111;position:relative;flex-shrink:0}
+.sw::after{content:'';position:absolute;right:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#fff}
+.sw.off{background:#ccc}.sw.off::after{right:auto;left:3px}
+.li{display:flex;align-items:center;gap:10px;border:1.5px solid #bbb;border-radius:10px;padding:8px;margin:6px 0}
+.li .box{width:40px;height:40px;flex-shrink:0}
+.li .grow{flex:1}
+.nav{position:absolute;left:0;right:0;bottom:0;height:58px;border-top:1.5px solid #111;display:grid;grid-template-columns:repeat(5,1fr);font-size:10px;font-weight:700;text-align:center;align-items:center;background:#fafafa}
+.nav span.on{text-decoration:underline}
+.nav span.lock{color:#bbb}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.kpi{border:1.5px solid #999;border-radius:10px;padding:8px;font-size:11px}
+.kpi b{display:block;font-size:20px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.toast{position:absolute;left:10px;right:10px;bottom:68px;border:1.5px solid #111;border-radius:10px;background:#fff;padding:8px 10px;display:flex;justify-content:space-between;align-items:center;font-size:12px}
+.heat{display:grid;grid-template-columns:20px 70px 1fr;gap:6px;align-items:center;font-size:11px;border-bottom:1px solid #ddd;padding:5px 0}
+.fl{letter-spacing:2px;font-weight:700}
+.cmp{width:100%;border-collapse:collapse;font-size:11px;margin-top:6px}
+.cmp td,.cmp th{border-bottom:1px solid #ddd;padding:5px 2px;text-align:left}
+.cmp td+td,.cmp th+th{text-align:center;width:56px}
+.walk{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px;margin-top:14px}
+.wk{background:#fff;border:1.5px solid #111;border-radius:12px;padding:12px;font-size:14px;line-height:1.5}
+.wk b{display:block}
+h2{font-size:24px;font-weight:800;margin-top:56px;border-top:2px solid #111;padding-top:18px}
+.dn li{margin:0 0 8px 18px;line-height:1.55;font-size:15px}
+@media (max-width:440px){.board{padding:20px 0 60px}h1,.intro,h2,.dn,.walk,.ft,.notes{margin-left:12px;margin-right:12px}.ph{border-radius:0;border-left:none;border-right:none}}
+</style>
+</head>
+<body>
+<div class="board">
+<h1>Nashty Menu, wireframe v2</h1>
+<p class="intro">Low-detail layout in grey boxes only. Each frame is 390px wide (phone). Black circles with numbers match the notes under each frame. Visual design is in mockup.html.</p>
+
+<div class="row">
+
+<!-- 1 Guest top -->
+<div class="fw"><div class="ft">1. Guest menu, top of page</div>
+<div class="ph">
+  <div class="bar sec"><div style="display:flex;gap:8px;align-items:center"><div class="box" style="width:36px;height:36px">logo</div><div><div class="logo">NASHTY</div><div class="sm">Galaxy, Bekasi Selatan</div></div></div><div style="display:flex;gap:4px"><span class="pill f">ID</span><span class="pill">EN</span></div><span class="mark" style="right:120px">1</span></div>
+  <div class="chips sec"><span class="pill f">Signature Packages</span><span class="pill">Nashty Combos</span><span class="pill">Squad Platters</span><span class="mark" style="top:12px">2</span></div>
+  <div class="pad">
+    <div class="sec"><div class="inp">Cari menu</div><span class="mark" style="top:12px">3</span></div>
+    <div class="sec" style="margin-top:12px"><div class="sm">MULAI DARI SINI</div><div class="h">Signature Packages</div><span class="mark">4</span></div>
+    <div style="border:2px solid #111;border-radius:14px;overflow:hidden;margin-top:8px">
+      <div class="box r43" style="border-radius:0;border:none;border-bottom:1px dashed #999">Foto 4:3 (lebih besar)</div>
+      <div class="pad"><span class="tag">Favorit</span><div class="line d m"></div><div class="line l"></div><div class="line m"></div></div>
+      <div style="background:#111;color:#fff;padding:8px 14px;display:flex;justify-content:space-between;font-weight:700"><span>Rp38K</span><span>Upsize +Rp20K</span></div>
+    </div>
+    <div class="box" style="height:60px;margin-top:8px">Paket Kentang (kartu yang sama)</div>
+    <div class="sec" style="margin-top:12px"><div class="h">Pilih panasmu</div><span class="mark">5</span>
+      <div class="heat"><b>1</b><span class="fl">---</span><span>Tidak pedas</span></div><div class="heat"><b>2</b><span class="fl">X--</span><span>Sedang</span></div><div class="heat"><b>3</b><span class="fl">XX-</span><span>Pedas</span></div><div class="heat"><b>4</b><span class="fl">XXX</span><span>Nashty + ikon api</span></div>
+    </div>
+  </div>
+</div>
+<ol class="notes"><li>Header: Nashty logo + wordmark, outlet, ID / EN switch. No popup or language question.</li><li>Sticky category chips, 8 chips, horizontal scroll, active chip follows scroll.</li><li>Search filters as you type.</li><li>Hero block: the two Paket meals, biggest cards, Favorit tag.</li><li>Heat guide once, levels 1 to 4 (X = flame icon): Tidak pedas, Sedang, Pedas, Nashty.</li></ol>
+</div>
+
+<!-- 2 Guest scrolled -->
+<div class="fw"><div class="ft">2. Guest menu, scrolled (card types)</div>
+<div class="ph">
+  <div class="bar"><div class="logo">NASHTY</div><div style="display:flex;gap:4px"><span class="pill f">ID</span><span class="pill">EN</span></div></div>
+  <div class="chips"><span class="pill">Squad Platters</span><span class="pill f">Pick Your Piece</span><span class="pill">Between the Buns</span></div>
+  <div class="pad">
+    <div class="sec"><div class="h">Pick Your Piece</div><div class="sm">Ayam satuan</div><span class="mark">1</span></div>
+    <div class="card sec"><div class="box sq">Foto ada</div><div><div class="line d m"></div><b>Rp35K</b></div><div class="full line l"></div><span class="mark" style="top:8px">2</span></div>
+    <div class="card sec"><div class="box sq">Ikon api<br>(belum ada foto)</div><div><div class="line d m"></div><b>Rp35K</b></div><div class="full line l"></div><span class="mark" style="top:8px">3</span></div>
+    <div class="card sec"><div class="box sq">Foto</div><div><span class="tag">Baru</span><span class="tag">Pedas</span><div class="line d m"></div><b>Rp55K</b> <span class="sm">3 pcs</span></div><div class="full line l"></div><div class="full sm">X X X - level 1-3 (setelah diisi owner)</div><span class="mark" style="top:8px">4</span></div>
+    <div class="sec"><div class="h">Minuman</div><span class="mark">5</span></div>
+    <div class="sm" style="border-top:1px solid #ccc;padding-top:6px;margin-top:6px"><b>BREW &amp; BEANS</b> Kopi</div>
+    <div class="card"><div class="box sq">Foto</div><div><div class="line d m"></div><b>Rp18K</b></div></div>
+  </div>
+</div>
+<ol class="notes"><li>Section title (bold) with a plain subtitle.</li><li>Card with photo: square slot, name, price, portion note, one-line description.</li><li>No photo yet: same slot with a flame icon, no text. Layout never jumps.</li><li>Tags (max 2) above the name; heat flames only when filled in.</li><li>Drinks: one chip, five sub-headers.</li></ol>
+</div>
+
+<!-- 3 Sold out -->
+<div class="fw"><div class="ft">3. A sold-out dish</div>
+<div class="ph">
+  <div class="bar"><div class="logo">NASHTY</div><div style="display:flex;gap:4px"><span class="pill f">ID</span><span class="pill">EN</span></div></div>
+  <div class="pad">
+    <div class="h">Side Hustle</div><div class="sm">Camilan dan pendamping</div>
+    <div class="card so sec"><div class="box sq">Foto</div><div><span class="tag">Habis</span><div class="line d m"></div><b>1 pcs Rp33K  3 pcs Rp90K</b></div><div class="full sm">X  Habis, balik lagi besok</div><span class="mark" style="top:8px;opacity:1">1</span></div>
+    <div class="card"><div class="box sq">Foto</div><div><div class="line d m"></div><b>Rp32K</b></div><div class="full line l"></div></div>
+    <div class="sec" style="margin-top:14px;border:1.5px dashed #999;border-radius:10px;padding:10px"><b>SOLD_OUT_MODE = "grey"</b><br><span class="sm">"hide" = kartu hilang dari menu tamu</span><span class="mark" style="top:8px">2</span></div>
+  </div>
+</div>
+<ol class="notes"><li>Greyed out, "Habis" tag replaces other tags, short line under it.</li><li>One config flag chooses grey (default) or hide.</li></ol>
+</div>
+
+<!-- 4 Highlight + promo guest -->
+<div class="fw"><div class="ft">4. Guest menu with Highlight and a promo</div>
+<div class="ph">
+  <div class="bar"><div class="logo">NASHTY</div><div style="display:flex;gap:4px"><span class="pill f">ID</span><span class="pill">EN</span></div></div>
+  <div class="chips"><span class="pill f">Signature Packages</span><span class="pill">Nashty Combos</span></div>
+  <div class="pad">
+    <div class="inp">Cari menu</div>
+    <div class="sec" style="margin-top:8px"><div class="sm">HIGHLIGHT</div><div class="h">Pilihan hari ini</div><span class="mark">1</span></div>
+    <div class="two" style="margin-top:6px">
+      <div class="card" style="grid-template-columns:1fr;margin:0"><div class="box sq">Foto</div><span class="tag" style="width:fit-content">Promo</span><div class="line d m"></div><div><s>Rp38K</s> <b>Rp25K</b></div><span class="tag" style="width:fit-content">Hemat 34%</span></div>
+      <div class="card" style="grid-template-columns:1fr;margin:0"><div class="box sq">Foto</div><span class="tag" style="width:fit-content">Chef Special</span><div class="line d m"></div><b>Rp65K</b></div>
+    </div>
+    <div class="sec" style="border:2px solid #111;border-radius:10px;padding:8px;margin-top:8px"><b>PROMO 2 HARI</b><div class="sm">Kategori highlight, Jumat sampai Minggu malam</div><span class="mark" style="top:6px">2</span></div>
+    <div class="card sec"><div class="box sq">Foto</div><div><span class="tag">Promo</span><div class="line d m"></div><s>Rp38K</s> <b style="font-size:16px">Rp25K</b> <span class="tag">Hemat 34%</span></div><div class="full line l"></div><span class="mark" style="top:8px">3</span></div>
+  </div>
+</div>
+<ol class="notes"><li>Highlight area under the header, above categories. Up to 6 dishes, editable title, one badge each.</li><li>A whole category can be a scheduled promotion.</li><li>Promo: real normal price struck through, promo price bigger, savings % calculated.</li></ol>
+</div>
+
+<!-- 5 Login -->
+<div class="fw"><div class="ft">5. Admin login</div>
+<div class="ph"><div class="pad" style="padding-top:60px">
+  <div class="logo" style="text-align:center;font-size:30px">NASHTY</div>
+  <div class="h" style="text-align:center">Masuk dashboard</div>
+  <div class="sec"><div class="lbl">Email</div><div class="inp">nama@email.com</div><span class="mark" style="top:10px">1</span></div>
+  <div class="lbl">Password</div><div class="inp">********</div>
+  <div class="pill f" style="width:100%;margin-top:14px;height:44px">Masuk</div>
+  <div class="sec"><div class="pill" style="width:100%;margin-top:8px;height:44px">Lupa password?</div><span class="mark" style="top:20px">2</span></div>
+  <div class="sm" style="margin-top:8px">Tetap masuk 30 hari di HP ini.</div>
+  <div class="sec" style="border:1.5px dashed #999;border-radius:10px;padding:10px;margin-top:40px;font-size:12px">Tips: tambahkan ke layar utama<span class="mark" style="top:8px">3</span></div>
+</div></div>
+<ol class="notes"><li>One account per person (Supabase Auth), role Owner or Operator.</li><li>Password reset by email.</li><li>Inline PWA install tip (the only install hint).</li></ol>
+</div>
+
+<!-- 6 Dashboard home -->
+<div class="fw"><div class="ft">6. Dashboard home</div>
+<div class="ph">
+  <div class="bar"><b>DASHBOARD</b><span class="pill">Owner</span><span class="pill">?</span></div>
+  <div class="pad">
+    <div class="kpis sec"><div class="kpi"><b>0</b>menu habis</div><div class="kpi"><b>0</b>promo aktif</div><div class="kpi"><b>55</b>tanpa foto</div><span class="mark" style="top:-8px">1</span></div>
+    <div class="two sec" style="margin-top:8px"><span class="pill">Preview</span><span class="pill">Semua tersedia</span><span class="pill">Tambah menu</span><span class="pill">Logout</span><span class="mark" style="top:-8px">2</span></div>
+    <div class="inp" style="margin-top:8px">Cari menu</div>
+    <div class="h" style="font-size:14px">Signature Packages</div>
+    <div class="li sec"><div class="box">foto</div><div class="grow"><b>Paket Nasi</b><div class="sm">Rp38K</div></div><div style="text-align:center"><div class="sw"></div><div class="sm">Tersedia</div></div><span class="mark" style="top:-8px">3</span></div>
+    <div class="li"><div class="box">foto</div><div class="grow"><b>Paket Kentang</b><div class="sm">Rp47K</div></div><div style="text-align:center"><div class="sw off"></div><div class="sm">Habis</div></div></div>
+    <div class="h" style="font-size:14px">Nashty Combos</div>
+    <div class="li"><div class="box">foto</div><div class="grow"><b>Nashville Bowl</b><div class="sm">Rp27K</div></div><div style="text-align:center"><div class="sw"></div><div class="sm">Tersedia</div></div></div>
+  </div>
+  <div class="nav sec"><span class="on">Menu</span><span>Highlight</span><span>Kategori</span><span>Merch</span><span>Lainnya</span><span class="mark" style="top:-10px">4</span></div>
+</div>
+<ol class="notes"><li>Summary: sold out, live promos (and when they end), dishes without photo.</li><li>Preview, reset all sold out (confirm), add dish, logout.</li><li>Dish list grouped by category, big Tersedia / Habis switch, saves instantly. Tap the row to edit.</li><li>Bottom tabs; every core task within 3 taps.</li></ol>
+</div>
+
+<!-- 7 Edit dish -->
+<div class="fw"><div class="ft">7. Edit dish</div>
+<div class="ph">
+  <div class="bar"><b>EDIT MENU</b><span class="pill">?</span></div>
+  <div class="pad">
+    <div class="sec" style="border:1.5px dashed #999;border-radius:12px;padding:6px"><div class="sm">Tampilan untuk tamu</div><div class="card" style="margin:4px 0"><div class="box sq">foto</div><div><div class="line d m"></div><b>Rp38K</b></div></div><span class="mark" style="top:4px">1</span></div>
+    <div class="sec"><div class="lbl">Foto</div><div class="box sq" style="width:60%;margin:4px auto;border:2px solid #111">Pratinjau potong (persegi)</div><div class="two"><span class="pill">Kamera</span><span class="pill">Galeri</span></div><span class="mark" style="top:10px">2</span></div>
+    <div class="two"><div><div class="lbl">Nama (ID)</div><div class="inp"></div></div><div><div class="lbl">Nama (EN)</div><div class="inp"></div></div></div>
+    <div class="two"><div><div class="lbl">Deskripsi (ID)</div><div class="inp"></div></div><div><div class="lbl">Deskripsi (EN)</div><div class="inp"></div></div></div>
+    <div class="two sec"><div><div class="lbl">Harga normal</div><div class="inp">38000</div></div><div><div class="lbl">Catatan porsi</div><div class="inp">3 pcs</div></div><span class="mark" style="top:6px">3</span></div>
+    <div class="hint">Satu baris petunjuk di bawah setiap kolom.</div>
+    <div class="two"><div><div class="lbl">Kategori</div><div class="inp">pilih</div></div><div><div class="lbl">Level pedas</div><div class="inp">kosong / 0-4</div></div></div>
+    <div class="lbl">Tag (maks 2)</div><div style="display:flex;gap:4px"><span class="pill f">Favorit</span><span class="pill">Baru</span><span class="pill">Pedas</span></div>
+    <div class="two" style="margin-top:8px"><span class="pill">Duplikat</span><span class="pill">Sembunyikan</span></div>
+  </div>
+  <div class="nav sec" style="grid-template-columns:1fr 2fr;padding:0 10px;gap:10px"><span>Tersimpan</span><span class="pill f" style="height:40px">Simpan</span><span class="mark" style="top:-10px">4</span></div>
+</div>
+<ol class="notes"><li>Live preview of the guest card.</li><li>Photo from camera or gallery, crop preview in the fixed ratio, compressed to WebP.</li><li>All fields with hints; validation before save.</li><li>One main action, save status, hide before delete, delete goes to trash.</li></ol>
+</div>
+
+<!-- 8 Trash and history -->
+<div class="fw"><div class="ft">8. Trash and change history</div>
+<div class="ph">
+  <div class="bar"><b>LAINNYA</b><span class="pill">?</span></div>
+  <div class="pad">
+    <div class="sec"><div class="h" style="font-size:14px">Tempat sampah (30 hari)</div><span class="mark">1</span></div>
+    <div class="li"><div class="grow"><b>Nama menu</b><div class="sm">dihapus oleh, kapan, sisa hari</div></div><span class="pill">Pulihkan</span></div>
+    <div class="li"><div class="grow"><b>Nama kategori</b><div class="sm">dihapus oleh, kapan, sisa hari</div></div><span class="pill">Pulihkan</span></div>
+    <div class="sec"><div class="h" style="font-size:14px">Riwayat perubahan (50 terakhir)</div><span class="mark">2</span></div>
+    <div class="li"><div class="grow"><b>Apa yang berubah</b><div class="sm">siapa, kapan</div></div><span class="pill">Kembalikan</span></div>
+    <div class="li"><div class="grow"><b>Apa yang berubah</b><div class="sm">siapa, kapan</div></div><span class="pill">Kembalikan</span></div>
+    <div class="li"><div class="grow"><b>Apa yang berubah</b><div class="sm">siapa, kapan</div></div><span class="pill">Kembalikan</span></div>
+  </div>
+  <div class="toast sec">Perubahan disimpan. <span class="pill">Batalkan</span><span class="mark" style="top:-10px">3</span></div>
+  <div class="nav"><span>Menu</span><span>Highlight</span><span>Kategori</span><span>Merch</span><span class="on">Lainnya</span></div>
+</div>
+<ol class="notes"><li>Nothing is deleted for real for 30 days. One tap to restore.</li><li>Change log: who, what, when, with restore per change.</li><li>Undo toast for 10 seconds after every change.</li></ol>
+</div>
+
+<!-- 9 Owner vs operator -->
+<div class="fw"><div class="ft">9. Owner view vs Operator view</div>
+<div class="ph">
+  <div class="bar"><b>DASHBOARD</b><span class="pill">Operator</span><span class="pill">?</span></div>
+  <div class="pad">
+    <div class="two sec"><span class="pill">Preview</span><span class="pill">Semua tersedia</span><span class="pill dis">Tambah menu (kunci)</span><span class="pill">Logout</span><span class="mark" style="top:-8px">1</span></div>
+    <div class="li"><div class="box">foto</div><div class="grow"><b>Paket Nasi</b><div class="sm">Rp38K (harga dikunci)</div></div><div class="sw"></div></div>
+    <table class="cmp sec"><tr><th></th><th>Owner</th><th>Operator</th></tr>
+      <tr><td>Saklar Habis</td><td>ya</td><td>ya</td></tr><tr><td>Foto</td><td>ya</td><td>ya</td></tr><tr><td>Highlight</td><td>ya</td><td>ya</td></tr><tr><td>Promo on/off, harga dalam batas</td><td>ya</td><td>ya</td></tr><tr><td>Harga normal</td><td>ya</td><td>-</td></tr><tr><td>Tambah / hapus menu</td><td>ya</td><td>-</td></tr><tr><td>Kategori</td><td>ya</td><td>-</td></tr><tr><td>Akun, riwayat</td><td>ya</td><td>-</td></tr>
+    </table>
+    <div class="sec" style="border:1.5px dashed #999;border-radius:10px;padding:8px;margin-top:10px;font-size:12px">Aturan juga dipaksa di database (RLS), bukan cuma di layar.<span class="mark" style="top:6px">2</span></div>
+  </div>
+  <div class="nav"><span class="on">Menu</span><span>Highlight</span><span class="lock">Kategori (kunci)</span><span>Merch</span><span>Lainnya</span></div>
+</div>
+<ol class="notes"><li>Operator sees owner actions greyed out with a lock, not hidden.</li><li>Roles are enforced by the database too.</li></ol>
+</div>
+
+<!-- 10 Categories -->
+<div class="fw"><div class="ft">10. Edit categories</div>
+<div class="ph">
+  <div class="bar"><b>KATEGORI</b><span class="pill">?</span></div>
+  <div class="pad">
+    <div class="pill f" style="width:100%;height:42px">+ Kategori baru</div>
+    <div class="li sec"><div class="grow"><b>Signature Packages</b><div class="sm">2 menu, tampil</div></div><span class="pill">naik</span><span class="pill">turun</span><span class="pill">mata</span><span class="mark" style="top:-8px">1</span></div>
+    <div class="sec" style="border:2px solid #111;border-radius:10px;padding:8px;margin:6px 0">
+      <b>Nashty Combos</b>
+      <div class="two"><div><div class="lbl">Nama (ID)</div><div class="inp"></div></div><div><div class="lbl">Nama (EN)</div><div class="inp"></div></div></div>
+      <div class="lbl">Subjudul (ID / EN)</div><div class="inp"></div><div class="inp"></div>
+      <div class="two"><div><div class="lbl">Tampil mulai</div><div class="inp">opsional</div></div><div><div class="lbl">Sampai</div><div class="inp">opsional</div></div></div>
+      <div class="li"><div class="grow">Jadikan Highlight</div><div class="sw off"></div></div>
+      <span class="pill dis" style="width:100%">Hapus (hanya jika kosong)</span>
+      <span class="mark" style="top:6px">2</span>
+    </div>
+    <div class="li"><div class="grow"><b>Squad Platters</b><div class="sm">2 menu, tampil</div></div><span class="pill">naik</span><span class="pill">turun</span></div>
+  </div>
+  <div class="nav"><span>Menu</span><span>Highlight</span><span class="on">Kategori</span><span>Merch</span><span>Lainnya</span></div>
+</div>
+<ol class="notes"><li>Up / down buttons to reorder, eye to show or hide.</li><li>Rename ID / EN, subtitles, schedule (Asia/Jakarta), highlight. Delete only when empty.</li></ol>
+</div>
+
+<!-- 11 Highlight picker and promo -->
+<div class="fw"><div class="ft">11. Highlight picker and promo price</div>
+<div class="ph">
+  <div class="bar"><b>HIGHLIGHT</b><span class="pill">?</span></div>
+  <div class="pad">
+    <div class="sec"><div class="lbl">Judul area</div><div class="inp">Pilihan hari ini</div><span class="mark" style="top:10px">1</span></div>
+    <div class="li"><div class="box">foto</div><div class="grow"><b>Dish 1</b> <span class="tag">Promo</span></div><span class="pill">naik</span><span class="pill">turun</span></div>
+    <div class="li"><div class="box">foto</div><div class="grow"><b>Dish 2</b> <span class="tag">Baru</span></div><span class="pill">naik</span><span class="pill">turun</span></div>
+    <div class="pill" style="width:100%">+ Tambah (maks 6)</div>
+    <div class="sec"><div class="h" style="font-size:14px">Harga promo</div><span class="mark">2</span></div>
+    <div class="card"><div class="box sq">foto</div><div><div class="line d m"></div><s>Rp38K</s> <b>Rp25K</b> <span class="tag">Hemat 34%</span></div></div>
+    <div class="two"><div><div class="lbl">Harga normal</div><div class="inp">38000 (kunci)</div></div><div><div class="lbl">Harga promo</div><div class="inp">25000</div></div></div>
+    <div class="two sec"><div><div class="lbl">Mulai</div><div class="inp">opsional</div></div><div><div class="lbl">Berakhir</div><div class="inp">opsional</div></div><span class="mark" style="top:6px">3</span></div>
+    <div class="hint">"Harga Paket Nasi akan tampil Rp25K, dicoret dari Rp38K, sampai Senin 20.00. Lanjut?"</div>
+  </div>
+  <div class="nav"><span>Menu</span><span class="on">Highlight</span><span>Kategori</span><span>Merch</span><span>Lainnya</span></div>
+</div>
+<ol class="notes"><li>Editable title, up to 6 dishes, order, one badge each.</li><li>Only the promo price is typed; the struck price comes from the database.</li><li>Optional dates; promo ends by itself. Confirm says exactly what happens.</li></ol>
+</div>
+
+<!-- 12 QR -->
+<div class="fw"><div class="ft">12. QR page (/qr)</div>
+<div class="ph"><div class="pad" style="padding-top:110px;text-align:center">
+  <div class="logo">NASHTY</div>
+  <div class="box sq sec" style="width:260px;margin:20px auto;border:2px solid #111">QR code besar<span class="mark" style="top:6px">1</span></div>
+  <div class="h">Scan untuk lihat menu</div>
+  <div class="sm">URL menu</div>
+  <div class="pill sec" style="margin-top:16px">Cetak<span class="mark" style="top:-14px;right:-20px">2</span></div>
+</div></div>
+<ol class="notes"><li>QR generated in the browser from the menu URL.</li><li>Print button; page is print-friendly.</li></ol>
+</div>
+
+<!-- 13 Merch -->
+<div class="fw"><div class="ft">13. Merch: guest section and dashboard tab</div>
+<div class="ph">
+  <div class="pad">
+    <div class="sec"><div class="h">Nashty Merch</div><div class="sm">Bawa pulang gayanya</div><span class="mark">1</span></div>
+    <div class="two" style="margin-top:6px">
+      <div class="card" style="grid-template-columns:1fr;margin:0"><div class="box sq">foto</div><b>3D printed toy</b><span class="sm">Tanya kasir</span></div>
+      <div class="card" style="grid-template-columns:1fr;margin:0"><div class="box sq">foto</div><b>Toy</b><span class="sm">Tanya kasir</span></div>
+      <div class="card" style="grid-template-columns:1fr;margin:0"><div class="box sq">foto</div><span class="tag" style="width:fit-content">Segera hadir</span><b>Nashty People T-shirt</b></div>
+    </div>
+    <div class="sm" style="margin-top:6px">Tanya kasir untuk beli merch</div>
+    <div class="sec" style="border-top:2px solid #111;margin-top:14px;padding-top:8px"><b>Dashboard, tab Merch</b><span class="mark" style="top:8px">2</span></div>
+    <div class="lbl">Judul / subjudul (ID / EN)</div><div class="inp"></div>
+    <div class="li"><div class="box">foto</div><div class="grow"><b>3D Printed Toy</b><div class="sm">Tanya kasir, tersembunyi</div></div><div class="sw"></div></div>
+    <span class="pill" style="width:100%">+ Tambah merch (Owner)</span>
+  </div>
+  <div class="nav"><span>Menu</span><span>Highlight</span><span>Kategori</span><span class="on">Merch</span><span>Lainnya</span></div>
+</div>
+<ol class="notes"><li>Calmer cards, 2-column grid, view only. Hidden when no visible items.</li><li>Same edit tools as dishes; add / delete for Owner only.</li></ol>
+</div>
+
+</div>
+
+<h2>Walkthrough: guest journey (8 steps)</h2>
+<div class="walk">
+  <div class="wk"><b>1. Scan</b>Opens frame 1 directly in the browser. No app, login, popup or language question.</div>
+  <div class="wk"><b>2. See the answer first</b>The two Paket meals are the first content (frame 1, note 4).</div>
+  <div class="wk"><b>3. Choose heat</b>"Pilih panasmu" right after the Paket meals, levels 1 to 4.</div>
+  <div class="wk"><b>4. Browse</b>Sticky chips jump to sections; active chip follows scroll; search filters instantly.</div>
+  <div class="wk"><b>5. Understand each dish</b>Name, price, portion, one line, heat: same place on every card (frame 2).</div>
+  <div class="wk"><b>6. Know what is unavailable</b>Greyed out with "Habis" (frame 3).</div>
+  <div class="wk"><b>7. Order at the counter</b>View only: no cart and no order button anywhere. POS integration comes later.</div>
+  <div class="wk"><b>8. Come back</b>Instagram, WhatsApp and "Cek poin member" buttons in the footer.</div>
+</div>
+
+<h2>Design notes</h2>
+<ul class="dn" style="margin-top:12px">
+  <li><b>One column, phone first:</b> max width about 480px, 16px side padding, tap targets 44px or more.</li>
+  <li><b>Hero block:</b> only the two Paket meals get the large 4:3 photo slot; every other card uses the same square slot.</li>
+  <li><b>Fixed card anatomy:</b> photo, tags, name, price + portion, one line of description, optional heat. Always in this order.</li>
+  <li><b>Heat guide once (levels 1 to 4):</b> at the top, inline, no tooltips. Dish flames only after heat levels are filled in.</li>
+  <li><b>Sold out:</b> grey with "Habis" by default; one flag switches to hide.</li>
+  <li><b>Dashboard:</b> five bottom tabs, one main action per screen, preview next to every edit, trash and undo instead of hard deletes.</li>
+  <li><b>Roles:</b> Operator sees the same screens with owner actions locked; the database enforces it.</li>
+</ul>
+<p style="margin-top:8px;font-size:15px"><b>Check / decide:</b> is the order of the top of the page right (search, Paket, heat guide, then categories)?</p>
+</div>
+</body>
+</html>

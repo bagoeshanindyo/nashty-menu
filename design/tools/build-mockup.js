@@ -1,0 +1,10 @@
+const fs=require('fs');const [,,src,out,icons,qr]=process.argv;
+const IC=JSON.parse(fs.readFileSync(icons,'utf8'));
+let s=fs.readFileSync(src,'utf8');
+const svg=(n,sz)=>`<svg class="ic" width="${sz}" height="${sz}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[n]}</svg>`;
+s=s.replace(/__I_([a-z0-9-]+)__/g,(_,n)=>{if(!IC[n])throw new Error('icon '+n);return svg(n,20)});
+s=s.replace('__ICONS__',JSON.stringify(IC));
+if(qr)s=s.replace('__QR__',fs.readFileSync(qr,'utf8').replace(/<\?xml[^>]*>/,''));
+const used=[...s.matchAll(/ic\('([a-z0-9-]+)'/g)].map(m=>m[1]).filter(n=>!IC[n]);
+if(used.length)throw new Error('missing icons: '+used);
+fs.writeFileSync(out,s);console.log('ok',s.length);
