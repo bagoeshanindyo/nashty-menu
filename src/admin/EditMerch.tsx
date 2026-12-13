@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { IconCheck, IconEye, IconTrash } from '@tabler/icons-react'
 import type { Merch } from '../lib/types'
 import { MerchCard } from '../guest/cards'
@@ -38,6 +38,9 @@ export default function EditMerch({ id }: { id: string }) {
   const [err, setErr] = useState('')
   const [askDel, setAskDel] = useState(false)
   const saving = useRef(false)
+  useEffect(() => {
+    if (err) window.scrollTo({ top: 0 })
+  }, [err])
 
   if (!base || !form)
     return (
@@ -91,6 +94,7 @@ export default function EditMerch({ id }: { id: string }) {
     } catch (e) {
       setState('bad')
       setErr(e instanceof ConflictError ? e.message : errText(e))
+      if (e instanceof ConflictError) ctx.reload()
     } finally {
       saving.current = false
     }
@@ -121,9 +125,14 @@ export default function EditMerch({ id }: { id: string }) {
           <div className="box confirm" style={{ marginTop: 0, marginBottom: 14 }}>
             <h4>Baru diubah orang lain</h4>
             <p>{found?.updated_by_name ?? 'Staf lain'} baru saja menyimpan barang ini. Muat versi terbaru dulu.</p>
-            <button className="btn-fire btn-block" style={{ marginTop: 10 }} onClick={() => { if (found) { setBase(found); setForm(toForm(found)) } }}>
+            <button className="btn-fire btn-block" style={{ marginTop: 10 }} onClick={() => { setErr(''); if (found) { setBase(found); setForm(toForm(found)) } }}>
               Muat versi terbaru
             </button>
+          </div>
+        )}
+        {err && !remote && (
+          <div className="box confirm" role="alert" style={{ marginTop: 0, marginBottom: 14 }}>
+            <Err>{err}</Err>
           </div>
         )}
         <div className="pv">
@@ -188,7 +197,6 @@ export default function EditMerch({ id }: { id: string }) {
       <div className="sticky-save">
         <div className="ss-col">
           <Status state={dirty && state !== 'saving' && state !== 'bad' ? 'dirty' : state} />
-          <Err>{err}</Err>
         </div>
         <button className="btn-fire" onClick={save} disabled={state === 'saving' || !dirty}>
           <IconCheck size={20} stroke={1.6} aria-hidden="true" />

@@ -65,6 +65,8 @@ select pg_temp.t('operator cannot rename a dish', 'authenticated', :OPR, format(
 select pg_temp.t('operator cannot hide a dish', 'authenticated', :OPR, format('update public.menu_items set is_visible = false where id = %L', :'nasi'), false);
 select pg_temp.t('operator cannot move to trash', 'authenticated', :OPR, format('update public.menu_items set deleted_at = now() where id = %L', :'nasi'), false);
 select pg_temp.t('operator cannot hard delete', 'authenticated', :OPR, format('delete from public.menu_items where id = %L', :'nasi'), false);
+select pg_temp.t('operator cannot rename the merch section', 'authenticated', :OPR, 'update public.merch_settings set title_id = ''X'' where id = 1', false);
+select pg_temp.t('operator edits the Highlight title', 'authenticated', :OPR, 'update public.app_settings set highlight_title_id = ''Promo minggu ini'' where id = 1', true);
 select pg_temp.t('operator cannot add a dish', 'authenticated', :OPR, format('insert into public.menu_items(category_id, name_id, name_en, price) values (%L, ''X'', ''X'', 1000)', :'cat'), false);
 select pg_temp.t('operator cannot rename a category', 'authenticated', :OPR, format('update public.menu_categories set name_id = ''X'' where id = %L', :'cat'), false);
 select pg_temp.t('operator cannot add a category', 'authenticated', :OPR, 'insert into public.menu_categories(name_id, name_en) values (''X'', ''X'')', false);

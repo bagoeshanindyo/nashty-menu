@@ -140,3 +140,6 @@ fieldset.plain:disabled .inp,fieldset.plain:disabled .seg button,fieldset.plain:
 .status.dirty .dot{background:var(--g)}
 .login{min-height:100vh}
 .a-body .search{margin-top:14px}
+.two > *{min-width:0}
+.inp[type="datetime-local"]{min-width:0;font-size:15px;padding:0 10px}
+.sticky-save{align-items:center}

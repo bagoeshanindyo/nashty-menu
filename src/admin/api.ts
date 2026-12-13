@@ -125,7 +125,7 @@ export async function uploadPhoto(folder: string, blob: Blob): Promise<string> {
   const c = await db()
   const ext = blob.type === 'image/webp' ? 'webp' : 'jpg'
   const path = `${folder}/${Date.now()}.${ext}`
-  const { error } = await c.storage.from(PHOTO_BUCKET).upload(path, blob, { contentType: blob.type, cacheControl: '31536000' })
+  const { error } = await c.storage.from(PHOTO_BUCKET).upload(path, await blob.arrayBuffer(), { contentType: blob.type, cacheControl: '31536000' })
   if (error) throw error
   return c.storage.from(PHOTO_BUCKET).getPublicUrl(path).data.publicUrl
 }

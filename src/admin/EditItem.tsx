@@ -94,6 +94,9 @@ export default function EditItem({ id }: { id: string }) {
   })
   const [more, setMore] = useState(false)
   const saving = useRef(false)
+  useEffect(() => {
+    if (err) window.scrollTo({ top: 0 })
+  }, [err])
 
   // Someone else changed this dish while the form is open: keep the form, but tell the user.
   // Only counts when the fields in this form changed; a Habis switch elsewhere does not block saving.
@@ -260,6 +263,7 @@ export default function EditItem({ id }: { id: string }) {
     } catch (e) {
       setState('bad')
       setErr(e instanceof ConflictError ? e.message : errText(e))
+      if (e instanceof ConflictError) ctx.reload()
     } finally {
       saving.current = false
     }
@@ -362,12 +366,17 @@ export default function EditItem({ id }: { id: string }) {
               {found?.updated_by_name ?? 'Staf lain'} baru saja menyimpan menu ini. Muat versi terbaru supaya perubahan mereka tidak tertimpa. Isian
               kamu tetap disimpan sebagai draft.
             </p>
-            <button className="btn-fire btn-block" style={{ marginTop: 10 }} onClick={() => { if (found) { setBase(found); setForm(toForm(found)); setState('idle') } }}>
+            <button className="btn-fire btn-block" style={{ marginTop: 10 }} onClick={() => { setErr(''); if (found) { setBase(found); setForm(toForm(found)); setState('idle') } }}>
               Muat versi terbaru
             </button>
           </div>
         )}
 
+        {err && !remoteChanged && (
+          <div className="box confirm" role="alert" style={{ marginTop: 0, marginBottom: 14 }}>
+            <Err>{err}</Err>
+          </div>
+        )}
         <div className="pv" style={{ marginTop: draft || remoteChanged ? 14 : 0 }}>
           <div className="pv-l">
             <IconEye size={14} stroke={1.6} aria-hidden="true" />
@@ -587,7 +596,6 @@ export default function EditItem({ id }: { id: string }) {
       <div className="sticky-save">
         <div className="ss-col">
           <Status state={!dirty && state === 'dirty' ? 'idle' : state} />
-          {err && <Err>{err}</Err>}
         </div>
         <button className="btn-fire" onClick={() => save()} disabled={state === 'saving' || (!dirty && !isNew)}>
           <IconCheck size={20} stroke={1.6} aria-hidden="true" />

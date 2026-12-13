@@ -134,7 +134,7 @@ export default function More() {
         </div>
         {trash.length === 0 && <p className="hint">Kosong.</p>}
         {trash.map((t) => {
-          const left = Math.max(0, 30 - Math.floor((now - new Date(t.at).getTime()) / DAY))
+          const left = Math.min(30, Math.max(0, 30 - Math.floor((now - new Date(t.at).getTime()) / DAY)))
           return (
             <div className="hist" key={t.id}>
               <div>

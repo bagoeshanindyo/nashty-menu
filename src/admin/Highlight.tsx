@@ -19,7 +19,12 @@ function promoState(i: Item, now: number): string {
 export default function Highlight() {
   const ctx = useAdmin()
   const { data, isOwner, now, toast, online } = ctx
-  const live = useMemo(() => data.items.filter((i) => !i.deleted_at).sort((a, b) => a.name_id.localeCompare(b.name_id)), [data.items])
+  const live = useMemo(() => {
+    const order = new Map(data.categories.map((c) => [c.id, c.sort_order]))
+    return data.items
+      .filter((i) => !i.deleted_at)
+      .sort((a, b) => (order.get(a.category_id) ?? 0) - (order.get(b.category_id) ?? 0) || a.sort_order - b.sort_order)
+  }, [data.items, data.categories])
   const hl = useMemo(() => live.filter((i) => i.is_highlight).sort((a, b) => a.highlight_order - b.highlight_order), [live])
 
   const [title, setTitle] = useState({ id: data.settings.highlight_title_id, en: data.settings.highlight_title_en })
