@@ -272,7 +272,7 @@ begin
     execute format('drop trigger if exists log_changes on public.%I', t);
     execute format('create trigger log_changes after insert or update or delete on public.%I for each row execute function public.log_change()', t);
   end loop;
-  foreach t in array array['menu_items', 'merch_items', 'app_settings'] loop
+  foreach t in array array['menu_items', 'merch_items', 'app_settings', 'merch_settings'] loop
     execute format('drop trigger if exists guard_operator on public.%I', t);
     execute format('create trigger guard_operator before update on public.%I for each row execute function public.guard_operator()', t);
   end loop;
