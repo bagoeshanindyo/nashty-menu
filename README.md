@@ -21,7 +21,7 @@ Digital menu for Nashty Hot Chicken (Galaxy, Bekasi Selatan): a guest menu opene
 | `src/admin` | Dashboard staf: saklar Habis, edit menu, foto, Highlight, promo, kategori, merch, tempat sampah, riwayat, akun. |
 | `src/qr` | Halaman QR "Scan untuk lihat menu". |
 | `src/config.ts` | Pengaturan yang mungkin kamu ubah: mode menu habis, jam buka, alamat, link, alamat QR. |
-| `supabase/migrations` | SQL database: `001_schema.sql` (tabel dan keamanan), `002_seed.sql` (55 menu), `003_storage.sql` (tempat foto). |
+| `supabase/migrations` | SQL database: `001_schema.sql` (tabel dan keamanan), `002_seed.sql` (55 menu), `003_storage.sql` (tempat foto), `004_lock_functions.sql` (mengunci fungsi internal). |
 | `tests/local` | Tes keamanan database dan tes "staf ceroboh" di browser. |
 | `design` | Wireframe dan mockup yang sudah disetujui. |
 
@@ -34,6 +34,7 @@ Teknologi: React, TypeScript, Vite, Supabase (database, login, foto), Cloudflare
    1. `supabase/migrations/001_schema.sql`
    2. `supabase/migrations/002_seed.sql`
    3. `supabase/migrations/003_storage.sql`
+   4. `supabase/migrations/004_lock_functions.sql`
 3. Buka **Authentication, Sign In / Providers**. Matikan **Allow new users to sign up** (hanya Owner yang menambah staf).
 4. Buka **Authentication, URL Configuration**. Isi **Site URL** dengan `https://nashty-menu.pages.dev` dan tambahkan `https://nashty-menu.pages.dev/admin` ke **Redirect URLs** (untuk link "Lupa password").
 5. Hapus isi tempat sampah otomatis setelah 30 hari: buka **Database, Extensions**, aktifkan `pg_cron`, lalu jalankan di SQL Editor:
@@ -159,7 +160,7 @@ Tes "staf ceroboh" di browser memakai pengganti Supabase lokal (Postgres + [Post
 | `src/admin` | Staff dashboard: sold-out switch, dish editing, photos, Highlight, promos, categories, merch, trash, change history, accounts. |
 | `src/qr` | "Scan to see the menu" QR page. |
 | `src/config.ts` | Settings you may change: sold-out mode, opening hours, address, links, QR address. |
-| `supabase/migrations` | Database SQL: `001_schema.sql` (tables and security), `002_seed.sql` (55 dishes), `003_storage.sql` (photo storage). |
+| `supabase/migrations` | Database SQL: `001_schema.sql` (tables and security), `002_seed.sql` (55 dishes), `003_storage.sql` (photo storage), `004_lock_functions.sql` (locks internal functions). |
 | `tests/local` | Database security tests and in-browser "careless staff" tests. |
 | `design` | The approved wireframe and mockup. |
 
@@ -172,6 +173,7 @@ Stack: React, TypeScript, Vite, Supabase (database, login, photos), Cloudflare P
    1. `supabase/migrations/001_schema.sql`
    2. `supabase/migrations/002_seed.sql`
    3. `supabase/migrations/003_storage.sql`
+   4. `supabase/migrations/004_lock_functions.sql`
 3. Open **Authentication, Sign In / Providers** and turn off **Allow new users to sign up** (only the Owner adds staff).
 4. Open **Authentication, URL Configuration**. Set **Site URL** to `https://nashty-menu.pages.dev` and add `https://nashty-menu.pages.dev/admin` to **Redirect URLs** (for "forgot password" links).
 5. Empty the trash automatically after 30 days: in **Database, Extensions** enable `pg_cron`, then run in the SQL Editor:
