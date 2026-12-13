@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Nashty Menu - Mockup v2</title>
+<title>Nashty Menu - Mockup v4</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=DM+Sans:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -86,16 +86,24 @@ button,input,select,textarea{font:inherit;color:inherit}
 .offline .ic{color:var(--g)}
 .sec{padding-top:30px;scroll-margin-top:120px}
 .sh{margin-bottom:14px}
-.st{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:30px;line-height:.95;text-transform:uppercase;letter-spacing:-.005em}
+.st{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:25px;line-height:.95;text-transform:uppercase;letter-spacing:-.005em}
 .ss{font-size:14px;color:var(--mu);margin-top:4px}
 .sh .s-label{margin-bottom:8px}
 .sub-sh{margin:22px 0 12px;display:flex;align-items:baseline;gap:10px;border-top:1px solid var(--bw);padding-top:16px}
-.sub-sh h3{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:21px;text-transform:uppercase;line-height:1}
+.sub-sh h3{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:18px;text-transform:uppercase;line-height:1}
 .sub-sh span{font-size:13px;color:var(--mu)}
 .list{display:flex;flex-direction:column;gap:10px}
 
 .card{display:grid;grid-template-columns:84px 1fr;column-gap:14px;row-gap:8px;background:var(--s2);border:1px solid var(--bw);border-radius:var(--r-card);padding:12px}
 .card .thumb{width:84px}
+.card{position:relative;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.card .more{position:absolute;top:10px;right:10px;color:var(--mu);transition:transform .2s}
+.card .dd{display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+.card.open{grid-template-columns:1fr;border-color:var(--bo)}
+.card.open .thumb{width:100%;aspect-ratio:4/3}
+.card.open .dd{display:block;font-size:15px}
+.card.open .more{transform:rotate(180deg);top:auto;bottom:12px}
+.card.open .thumb .ic{width:44px;height:44px}
 .cb{display:flex;flex-direction:column;justify-content:center;gap:5px;min-width:0}
 .tags{display:flex;gap:6px;flex-wrap:wrap}
 .dn{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:20px;line-height:1;text-transform:uppercase;letter-spacing:.005em}
@@ -130,13 +138,14 @@ button,input,select,textarea{font:inherit;color:inherit}
 .hero.so .hpr .price{color:var(--mu);text-decoration:line-through}
 .hero.so .thumb,.hero.so .hb{opacity:.45}
 
-.heat-guide{background:var(--s2);border:1px solid var(--bw);border-radius:var(--r-card);padding:6px 14px}
-.hg-row{display:grid;grid-template-columns:26px 72px 1fr;align-items:center;gap:8px;min-height:48px;border-bottom:1px solid var(--bw)}
-.hg-row:last-child{border-bottom:none}
-.hg-lv{font-family:'DM Mono',monospace;font-size:15px;color:var(--mu)}
-.hg-t{font-size:15px;font-weight:600;display:flex;align-items:center;gap:6px}
-.hg-t small{display:block;font-size:14px;font-weight:400;color:var(--mu)}
-.hg-row.safe .hg-lv{color:var(--g)}
+.heat-guide{background:var(--s2);border:1px solid var(--bw);border-radius:var(--r-card);padding:10px 6px;display:grid;grid-template-columns:repeat(4,1fr)}
+.hg-row{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;padding:0 2px;border-left:1px solid var(--bw)}
+.hg-row:first-child{border-left:none}
+.hg-lv{font-family:'DM Mono',monospace;font-size:13px;color:var(--mu)}
+.hg-t{font-size:13px;font-weight:600;line-height:1.2;display:flex;align-items:center;gap:2px}
+.hg-row .heat .ic{width:14px;height:14px}
+.heat-sh{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:10px}
+.heat-sh .ss{margin:0;font-size:13px;text-align:right}
 
 .hl-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .hl{background:var(--s2);border:1px solid var(--bw);border-radius:var(--r-card);padding:10px;display:flex;flex-direction:column;gap:6px;position:relative}
@@ -282,7 +291,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 <body>
 <div class="board">
   <header class="bh">
-    <div class="s-label">Stage 1 - Mockup v2</div>
+    <div class="s-label">Stage 1 - Mockup v4</div>
     <h1>Nashty <em>Menu</em></h1>
     <p>Full visual mockup. Every phone frame is 390px wide and scrolls on its own. Colors, fonts, pill buttons and card radius are copied from the landing page. Photos are plain dark tiles until real photos are added. Interactive: category chips, search, ID / EN, the Tersedia / Habis switches (they change the guest menu on the left), and the promo price field.</p>
   </header>
@@ -298,7 +307,7 @@ button,input,select,textarea{font:inherit;color:inherit}
         <li>Search filters as you type (try "mozza" or "kopi").</li>
         <li>"Mulai dari sini": the two Paket meals as hero cards, larger 4:3 photo slot, Favorit tag, Upsize note.</li>
         <li>"Pilih panasmu" heat guide, shown once. Levels 1 to 4: Tidak pedas, Sedang, Pedas, Nashty.</li>
-        <li>Every card: square photo slot, name, price in DM Mono, then the ingredient line. Same order on every card.</li>
+        <li>Every card: square photo slot, name, price in DM Mono, then one line of description. Tap a card to open it in place: full-width photo and full description. Tap again to close. No popup.</li>
         <li>Drinks: one chip, five sub-headers. Merch, hours, address and buttons at the bottom.</li>
       </ol>
     </div>
@@ -565,10 +574,10 @@ function card(it,lang,o){
   let meta='';
   if(it.time)meta+='<div class="meta">'+ic('clock',18)+L.time+' '+it.time+'</div>';
   if(o.heat)meta+='<div class="meta">'+flames(o.heat[0])+'<span style="color:var(--mu)">Level '+o.heat[0]+'-'+o.heat[1]+'</span></div>';
-  return '<article class="card'+(it.featured?' featured':'')+(so?' so':'')+'" data-k="'+it.k+'" data-s="'+(it.n+' '+(it.d_id||'')+' '+(it.d_en||'')).toLowerCase()+'">'+
+  return '<article class="card'+(it.featured?' featured':'')+(so?' so':'')+'" role="button" tabindex="0" aria-expanded="false" data-k="'+it.k+'" data-s="'+(it.n+' '+(it.d_id||'')+' '+(it.d_en||'')).toLowerCase()+'">'+
     tile(it.featured?40:26)+'<div class="cb">'+tg+'<h3 class="dn">'+it.n+'</h3>'+priceRow(it,L,o.promo)+'</div>'+
     (d?'<p class="dd"'+(it.ph?' style="color:var(--g);font-family:DM Mono,monospace;font-size:14px"':'')+'>'+d+'</p>':'')+meta+
-    (so?'<div class="so-line">'+ic('x',16)+L.soldLine+'</div>':'')+'</article>';
+    (so?'<div class="so-line">'+ic('x',16)+L.soldLine+'</div>':'')+'<span class="more">'+ic('chevron-down',18)+'</span></article>';
 }
 function hero(it,lang){
   const L=T[lang];const so=SOLD.has(it.k);
@@ -577,8 +586,8 @@ function hero(it,lang){
    '<div class="hpr"><span class="price">'+rp(it.p)+'</span><span class="up">'+(so?L.soldLine:L.upsize)+'</span></div></article>';
 }
 function heatGuide(L){
-  return '<section class="sec"><div class="sh"><h2 class="st">'+L.heat+'</h2><p class="ss">'+L.heatSub+'</p></div><div class="heat-guide">'+
-  L.lv.map(function(l,i){return '<div class="hg-row'+(i===0?' safe':'')+'"><span class="hg-lv">'+(i+1)+'</span>'+flames(i+1)+'<span class="hg-t">'+l+(i===3?'<span style="color:var(--o);display:inline-flex">'+ic('flame-f',18)+'</span>':'')+'</span></div>'}).join('')+'</div></section>';
+  return '<section class="sec" style="padding-top:24px"><div class="heat-sh"><h2 class="st">'+L.heat+'</h2><p class="ss">'+L.heatSub+'</p></div><div class="heat-guide">'+
+  L.lv.map(function(l,i){return '<div class="hg-row'+(i===0?' safe':'')+'"><span class="hg-lv">'+(i+1)+'</span>'+flames(i+1)+'<span class="hg-t">'+l+(i===3?'<span style="color:var(--o);display:inline-flex">'+ic('flame-f',14)+'</span>':'')+'</span></div>'}).join('')+'</div></section>';
 }
 function guest(el,lang,demo){
   const L=T[lang];const P=el.id;let h='';
@@ -625,6 +634,7 @@ function guest(el,lang,demo){
 function wireGuest(el,lang,demo){
   el.querySelectorAll('.lang button').forEach(function(b){b.onclick=function(){const top=el.scrollTop;guest(el,b.dataset.l,demo);el.scrollTop=top;}});
   const chips=el.querySelector('.chips');
+  el.querySelectorAll('.list .card').forEach(function(c){c.onclick=function(){const o=c.classList.toggle('open');c.setAttribute('aria-expanded',o)};c.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();c.click()}}});
   el.querySelectorAll('.chip').forEach(function(b){b.onclick=function(){const s=el.querySelector('#'+el.id+'-'+b.dataset.t);if(!s)return;const off=el.querySelector('.g-top').offsetHeight;el.scrollTo({top:s.offsetTop-off-4,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});}});
   const inp=el.querySelector('.search input');
   inp.oninput=function(){
