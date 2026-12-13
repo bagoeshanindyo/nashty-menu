@@ -1,0 +1,54 @@
+// Guest reads use plain fetch against the Supabase REST API (anon key, read only), so the guest page
+// stays small. supabase-js is only loaded later for the realtime subscription.
+import { hasBackend, SUPABASE_KEY, SUPABASE_URL } from './env'
+import type { Category, Item, MenuData, Merch, MerchSettings, Settings } from './types'
+
+export const GUEST_ITEM_COLS = 'id,category_id,sort_order,name_id,name_en,desc_id,desc_en,price,sizes,price_note,options_id,options_en,addon_note_id,addon_note_en,time_note_id,time_note_en,featured,promo_price,promo_label,promo_active,promo_starts_at,promo_ends_at,is_highlight,highlight_order,highlight_badge,heat_min,heat_max,tags,image_url,available,is_visible,deleted_at,updated_at'
+export const GUEST_MERCH_COLS = 'id,name_id,name_en,desc_id,desc_en,price,price_note,sizes,image_url,available,is_visible,sort_order,promo_price,promo_label,promo_active,promo_starts_at,promo_ends_at,deleted_at,updated_at'
+
+async function rest<T>(path: string, signal?: AbortSignal): Promise<T> {
+  const res = await fetch(`${SUPABASE_URL}/rest/v1/${path}`, {
+    headers: { apikey: SUPABASE_KEY, Authorization: `Bearer ${SUPABASE_KEY}` },
+    signal,
+    cache: 'no-store',
+  })
+  if (!res.ok) throw new Error(`HTTP ${res.status}`)
+  return (await res.json()) as T
+}
+
+export async function fetchVersion(signal?: AbortSignal): Promise<string | null> {
+  if (!hasBackend) return null
+  const rows = await rest<{ changed_at: string }[]>('menu_version?select=changed_at', signal)
+  return rows[0]?.changed_at ?? null
+}
+
+export async function fetchMenu(signal?: AbortSignal): Promise<MenuData> {
+  const [categories, items, merch, settings, merchSettings, version] = await Promise.all([
+    rest<Category[]>('menu_categories?select=*&order=sort_order', signal),
+    rest<Item[]>(`menu_items?select=${GUEST_ITEM_COLS}&order=sort_order`, signal),
+    rest<Merch[]>(`merch_items?select=${GUEST_MERCH_COLS}&order=sort_order`, signal),
+    rest<Settings[]>('app_settings?select=highlight_title_id,highlight_title_en', signal),
+    rest<MerchSettings[]>('merch_settings?select=title_id,title_en,subtitle_id,subtitle_en', signal),
+    fetchVersion(signal),
+  ])
+  return {
+    categories, items, merch,
+    settings: settings[0] ?? { highlight_title_id: 'Pilihan hari ini', highlight_title_en: "Today's picks" },
+    merchSettings: merchSettings[0] ?? { title_id: 'Nashty Merch', title_en: 'Nashty Merch', subtitle_id: 'Bawa pulang gayanya', subtitle_en: 'Take the style home' },
+    version,
+  }
+}
+
+// Realtime: watch the single menu_version row. Returns an unsubscribe function.
+export async function watchVersion(onChange: () => void): Promise<() => void> {
+  if (!hasBackend) return () => {}
+  const { getClient } = await import('./supabase')
+  const client = await getClient()
+  const channel = client
+    .channel('menu-version')
+    .on('postgres_changes', { event: '*', schema: 'public', table: 'menu_version' }, onChange)
+    .subscribe()
+  return () => {
+    client.removeChannel(channel)
+  }
+}
