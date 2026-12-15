@@ -494,7 +494,7 @@ export default function EditItem({ id }: { id: string }) {
               <button type="button" className={form.heat_min === null ? 'on' : ''} onClick={() => setHeat(null)}>
                 Kosong
               </button>
-              {[1, 2, 3, 4].map((v) => {
+              {[1, 2, 3].map((v) => {
                 const on = form.heat_min !== null && form.heat_max !== null && v >= form.heat_min && v <= form.heat_max
                 return (
                   <button type="button" key={v} className={on ? 'on' : ''} aria-pressed={on} onClick={() => setHeat(v)}>
@@ -503,7 +503,7 @@ export default function EditItem({ id }: { id: string }) {
                 )
               })}
             </div>
-            <div className="hint">Tekan satu angka, lalu angka kedua untuk rentang (misal 1 sampai 4). Biarkan kosong kalau belum ditentukan.</div>
+            <div className="hint">Tekan satu angka, lalu angka kedua untuk rentang (misal 1 sampai 3). Biarkan kosong kalau belum ditentukan.</div>
           </div>
 
           <button type="button" className="btn-ghost btn-block" style={{ marginTop: 16 }} onClick={() => setMore(!more)} aria-expanded={more}>

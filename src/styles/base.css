@@ -114,7 +114,7 @@ img{display:block;max-width:100%}
 .hero.so .hpr .price{color:var(--mu);text-decoration:line-through}
 .hero.so .thumb,.hero.so .hb{opacity:.45}
 
-.heat-guide{background:var(--s2);border:1px solid var(--bw);border-radius:var(--r-card);padding:10px 6px;display:grid;grid-template-columns:repeat(4,1fr)}
+.heat-guide{background:var(--s2);border:1px solid var(--bw);border-radius:var(--r-card);padding:10px 6px;display:grid;grid-template-columns:repeat(3,1fr)}
 .hg-row{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;padding:0 2px;border-left:1px solid var(--bw)}
 .hg-row:first-child{border-left:none}
 .hg-lv{font-family:'DM Mono',monospace;font-size:13px;color:var(--mu)}

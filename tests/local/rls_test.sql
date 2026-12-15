@@ -87,7 +87,7 @@ select pg_temp.t('owner cannot set negative price', 'authenticated', :OWN, forma
 select pg_temp.t('owner cannot save empty name', 'authenticated', :OWN, format('update public.menu_items set name_id = ''  '' where id = %L', :'nasi'), false);
 select pg_temp.t('owner cannot set promo above normal', 'authenticated', :OWN, format('update public.menu_items set promo_price = 38000 where id = %L', :'nasi'), false);
 select pg_temp.t('owner cannot set 3 tags', 'authenticated', :OWN, format('update public.menu_items set tags = array[''Baru'',''Pedas'',''Favorit''] where id = %L', :'nasi'), false);
-select pg_temp.t('owner cannot set heat 5', 'authenticated', :OWN, format('update public.menu_items set heat_max = 5 where id = %L', :'nasi'), false);
+select pg_temp.t('owner cannot set heat 4', 'authenticated', :OWN, format('update public.menu_items set heat_max = 4 where id = %L', :'nasi'), false);
 select pg_temp.t('owner adds a dish', 'authenticated', :OWN, format('insert into public.menu_items(category_id, name_id, name_en, price) values (%L, ''Tes'', ''Test'', 10000)', :'cat'), true);
 select pg_temp.t('owner adds a category', 'authenticated', :OWN, 'insert into public.menu_categories(name_id, name_en) values (''Promo 2 Hari'', ''2-Day Promo'')', true);
 select pg_temp.t('owner moves dish to trash', 'authenticated', :OWN, format('update public.menu_items set deleted_at = now() where id = %L', :'nasi'), true);

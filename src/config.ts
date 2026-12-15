@@ -12,8 +12,8 @@ export const LINKS = {
   points: 'https://nashtypeople.pages.dev/cek-poin',
 }
 export const HOURS = {
-  id: ['Senin - Kamis 11.00 - 22.00', 'Jumat - Sabtu 11.00 - 23.00', 'Minggu 12.00 - 22.00'],
-  en: ['Mon - Thu 11.00 - 22.00', 'Fri - Sat 11.00 - 23.00', 'Sun 12.00 - 22.00'],
+  id: ['Senin - Kamis 11.30 - 22.00', 'Jumat - Sabtu 11.30 - 23.00', 'Minggu 11.30 - 22.00'],
+  en: ['Mon - Thu 11.30 - 22.00', 'Fri - Sat 11.30 - 23.00', 'Sun 11.30 - 22.00'],
 }
 export const POLL_MS = 30_000
 export const MAX_HIGHLIGHTS = 6

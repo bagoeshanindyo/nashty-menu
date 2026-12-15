@@ -19,11 +19,11 @@ export function Photo({ url, alt, icon = 26, className = 'thumb' }: { url: strin
   )
 }
 
-// Level 1 = no flames, level 4 = three flames (as in the approved mockup).
+// Level 1 = no flames, level 3 = two flames.
 export function Flames({ level, size = 17 }: { level: number; size?: number }) {
   return (
     <span className="heat" aria-hidden="true">
-      {[1, 2, 3].map((i) =>
+      {[1, 2].map((i) =>
         i < level ? <IconFlameFilled key={i} size={size} /> : <IconFlame key={i} size={size} stroke={1.6} className="off" />,
       )}
     </span>

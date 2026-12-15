@@ -1,6 +1,6 @@
 import { Fragment, useEffect, useMemo, useRef, useState } from 'react'
 import {
-  IconBrandInstagram, IconBrandWhatsapp, IconBuildingStore, IconClock, IconFlameFilled, IconGift, IconLanguage, IconMapPin,
+  IconBrandInstagram, IconBrandWhatsapp, IconBuildingStore, IconClock, IconGift, IconLanguage, IconMapPin,
   IconSearch, IconWifiOff, IconX,
 } from '@tabler/icons-react'
 import { ADDRESS, HOURS, LINKS, OUTLET } from '../config'
@@ -32,14 +32,7 @@ function HeatGuide({ lang }: { lang: Lang }) {
           <div className={`hg-row${i === 0 ? ' safe' : ''}`} key={label}>
             <span className="hg-lv">{i + 1}</span>
             <Flames level={i + 1} size={14} />
-            <span className="hg-t">
-              {label}
-              {i === 3 && (
-                <span style={{ color: 'var(--o)', display: 'inline-flex' }}>
-                  <IconFlameFilled size={14} aria-hidden="true" />
-                </span>
-              )}
-            </span>
+            <span className="hg-t">{label}</span>
           </div>
         ))}
       </div>
