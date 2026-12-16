@@ -30,7 +30,7 @@ end $$;
 \set STR '''00000000-0000-4000-a000-000000000003'''
 
 -- ids from the seed
-select id as nasi from public.menu_items where name_en = 'Paket Nasi' \gset
+select id as nasi from public.menu_items where name_id = 'Paket Nasi' \gset
 select id as cat from public.menu_categories where name_en = 'Nashty Combos' \gset
 select id as merch from public.merch_items limit 1 \gset
 
