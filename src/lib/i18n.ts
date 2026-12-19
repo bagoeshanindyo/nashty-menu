@@ -23,7 +23,7 @@ export const T = {
     qrNoAmount: 'Nominal tidak muncul di aplikasimu?', qrUsePlain: 'Pakai QRIS biasa', qrUseAmount: 'Pakai QRIS dengan nominal',
     iPaid: 'Saya sudah bayar', qrLoading: 'Menyiapkan QR...',
     proof: 'Kirim juga screenshot bukti bayar di chat WhatsApp, ya.',
-    oneMore: 'Satu langkah lagi', oneMoreSub: 'Tekan tombol hijau untuk kirim pesanan ke kasir Nashty lewat WhatsApp.', calledAs: 'Dipanggil sebagai',
+    oneMore: 'Satu langkah lagi', oneMoreSub: 'Tekan tombol hijau untuk kirim pesanan ke kasir Nashty lewat WhatsApp untuk memberi tahu pesananmu.', calledAs: 'Dipanggil sebagai',
     readyAt: 'Siap diambil', asap: 'Secepatnya', paidVia: 'Sudah bayar via QRIS · menunggu dicek kasir', unpaid: 'Bayar di kasir saat ambil pesanan',
     waPreview: 'Isi pesan WhatsApp', sendWa: 'Kirim ke WhatsApp Nashty', sentQ: 'Sudah terkirim di WhatsApp?', newOrder: 'Pesanan baru',
     size: 'Pilih ukuran', required: 'Wajib', optionalTag: 'Opsional', pickOne: 'pilih 1', upTo: 'maks', toCart: 'Tambah',
