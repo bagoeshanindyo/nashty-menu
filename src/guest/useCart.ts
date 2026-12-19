@@ -7,16 +7,19 @@ const CART_KEY = 'nashty-cart'
 function restore(): CartLine[] {
   const raw = readJSON<unknown>(CART_KEY)
   if (!Array.isArray(raw)) return []
-  return raw.filter(
-    (l): l is CartLine =>
-      !!l && typeof l.itemId === 'string' && (l.size === null || typeof l.size === 'string') &&
-      Number.isInteger(l.qty) && l.qty > 0 && l.qty <= MAX_QTY && l.key === lineKey(l.itemId, l.size),
-  )
+  return raw
+    .map((l) => (l && typeof l === 'object' && !Array.isArray(l.mods) ? { ...l, mods: [] } : l))
+    .filter(
+      (l): l is CartLine =>
+        !!l && typeof l.itemId === 'string' && (l.size === null || typeof l.size === 'string') &&
+        l.mods.every((m: unknown) => typeof m === 'string') &&
+        Number.isInteger(l.qty) && l.qty > 0 && l.qty <= MAX_QTY && l.key === lineKey(l.itemId, l.size, l.mods),
+    )
 }
 
 export interface Cart {
   lines: CartLine[]
-  add: (itemId: string, size: string | null) => void
+  add: (itemId: string, size: string | null, mods?: string[], qty?: number) => void
   change: (key: string, delta: number) => void
   clear: () => void
   qtyOf: (itemId: string) => number
@@ -40,12 +43,12 @@ export function useCart(): Cart {
     )
   }, [])
 
-  const add = useCallback((itemId: string, size: string | null) => {
-    const key = lineKey(itemId, size)
+  const add = useCallback((itemId: string, size: string | null, mods: string[] = [], qty = 1) => {
+    const key = lineKey(itemId, size, mods)
     setLines((ls) =>
       ls.some((l) => l.key === key)
-        ? ls.map((l) => (l.key === key ? { ...l, qty: Math.min(MAX_QTY, l.qty + 1) } : l))
-        : [...ls, { key, itemId, size, qty: 1 }],
+        ? ls.map((l) => (l.key === key ? { ...l, qty: Math.min(MAX_QTY, l.qty + qty) } : l))
+        : [...ls, { key, itemId, size, mods, qty: Math.min(MAX_QTY, qty) }],
     )
   }, [])
 

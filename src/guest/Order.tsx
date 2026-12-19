@@ -8,7 +8,7 @@ import { T, type Strings } from '../lib/i18n'
 import { pick } from '../lib/menu'
 import { qrisWithAmount } from '../lib/qris'
 import {
-  canOrder, lineKey, orderCode, PICKUP_MINUTES, priceLines, readyAt, rupiah, waLink, waMessage,
+  canOrder, lineKey, needsChoice, orderCode, PICKUP_MINUTES, priceLines, readyAt, rupiah, waLink, waMessage,
   type Mode, type Pay, type PlacedOrder,
 } from '../lib/order'
 import { readJSON, writeJSON } from '../lib/storage'
@@ -56,7 +56,7 @@ function useQrPng(payload: string | null, caption: string): string | null {
   return url
 }
 
-function Stepper({ qty, label, L, onLess, onMore }: { qty: number; label: string; L: Strings; onLess: () => void; onMore: () => void }) {
+export function Stepper({ qty, label, L, onLess, onMore }: { qty: number; label: string; L: Strings; onLess: () => void; onMore: () => void }) {
   return (
     <div className="step" role="group" aria-label={label}>
       <button type="button" className="step-b" aria-label={`${L.less}: ${label}`} onClick={onLess}>
@@ -70,22 +70,21 @@ function Stepper({ qty, label, L, onLess, onMore }: { qty: number; label: string
   )
 }
 
-// "+ Tambah" under a dish, or a stepper once it is in the cart. Dishes with sizes get one button per size.
-export function AddControl({ item, lang, cart }: { item: Item; lang: Lang; cart: Cart }) {
+// "+ Tambah" under a dish, or a stepper once it is in the cart. Dishes with sizes or options open the
+// options screen instead, and every choice becomes its own cart row.
+export function AddControl({ item, lang, cart, onChoose }: { item: Item; lang: Lang; cart: Cart; onChoose: (item: Item) => void }) {
   const L = T[lang]
   if (!canOrder(item)) return null
   const name = pick(item, 'name', lang) || item.name_id
-  if (item.sizes?.length) {
+  if (needsChoice(item)) {
     const n = cart.qtyOf(item.id)
     return (
       <div className="addc">
         {n > 0 && <span className="addc-n">{n} {L.inCart}</span>}
-        {item.sizes.map((s) => (
-          <button key={s.label} type="button" className="add-btn" aria-label={`${L.add} ${name} ${s.label}`} onClick={() => cart.add(item.id, s.label)}>
-            <IconPlus size={16} stroke={2.2} aria-hidden="true" />
-            {s.label}
-          </button>
-        ))}
+        <button type="button" className="add-btn" aria-label={`${L.add} ${name}`} aria-haspopup="dialog" onClick={() => onChoose(item)}>
+          <IconPlus size={16} stroke={2.2} aria-hidden="true" />
+          {L.add}
+        </button>
       </div>
     )
   }
@@ -221,6 +220,13 @@ export function OrderSheet({ cart, items, lang, now, onClose }: { cart: Cart; it
               <div className="co-line" key={l.key}>
                 <div className="co-ln">
                   <b>{l.name}</b>
+                  {l.extras.length > 0 && (
+                    <ul className="co-ex">
+                      {l.extras.map((e) => (
+                        <li key={e}>{e}</li>
+                      ))}
+                    </ul>
+                  )}
                   <span>{rp(l.unit)} · <em>{rp(l.total)}</em></span>
                 </div>
                 <Stepper qty={l.qty} label={l.name} L={L} onLess={() => cart.change(l.key, -1)} onMore={() => cart.change(l.key, 1)} />

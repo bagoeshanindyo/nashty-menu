@@ -3,7 +3,7 @@
 import { hasBackend, SUPABASE_KEY, SUPABASE_URL } from './env'
 import type { Category, Item, MenuData, Merch, MerchSettings, Settings } from './types'
 
-export const GUEST_ITEM_COLS = 'id,category_id,sort_order,name_id,name_en,desc_id,desc_en,price,sizes,price_note,options_id,options_en,addon_note_id,addon_note_en,time_note_id,time_note_en,featured,promo_price,promo_label,promo_active,promo_starts_at,promo_ends_at,is_highlight,highlight_order,highlight_badge,heat_min,heat_max,tags,image_url,available,is_visible,deleted_at,updated_at'
+export const GUEST_ITEM_COLS = 'id,category_id,sort_order,name_id,name_en,desc_id,desc_en,price,sizes,price_note,options_id,options_en,addon_note_id,addon_note_en,time_note_id,time_note_en,featured,promo_price,promo_label,promo_active,promo_starts_at,promo_ends_at,is_highlight,highlight_order,highlight_badge,heat_min,heat_max,tags,modifiers,image_url,available,is_visible,deleted_at,updated_at'
 export const GUEST_MERCH_COLS = 'id,name_id,name_en,desc_id,desc_en,price,price_note,sizes,image_url,available,is_visible,sort_order,promo_price,promo_label,promo_active,promo_starts_at,promo_ends_at,deleted_at,updated_at'
 
 // New-format keys (sb_publishable_...) go only in the apikey header; older anon keys (JWT) also as Bearer.

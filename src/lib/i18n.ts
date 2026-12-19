@@ -10,7 +10,7 @@ export const T = {
     open: 'Lihat detail', close: 'Tutup detail', clear: 'Hapus pencarian', lang: 'Bahasa',
     add: 'Tambah', viewCart: 'Lihat keranjang', cart: 'Keranjang', addMore: '+ Tambah menu lain', empty: 'Keranjang masih kosong.',
     dropped: 'Menu yang habis tidak dihitung di total.', inCart: 'di keranjang', less: 'Kurangi', more: 'Tambah satu', back: 'Kembali',
-    notes: 'Catatan untuk dapur', optional: '(opsional)', notesPh: 'Contoh: nasi cajun, level pedas 3, tanpa pickles',
+    notes: 'Catatan untuk dapur', optional: '(opsional)', notesPh: 'Contoh: tanpa pickles, saus dipisah',
     next: 'Lanjut', total: 'Total', checkout: 'Checkout', name: 'Nama pemesan', namePh: 'Contoh: Bagus',
     nameHint: 'Kasir akan memanggil nama ini saat pesanan siap di counter.', nameErr: 'Isi nama dulu, ya. Kasir memanggil kamu dengan nama ini.',
     where: 'Makan di mana?', dine: 'Makan di sini', dineSub: 'Dine-in · siap secepatnya', pickup: 'Bawa pulang', pickupSub: 'Pick-up · ambil nanti',
@@ -26,6 +26,8 @@ export const T = {
     oneMore: 'Satu langkah lagi', oneMoreSub: 'Tekan tombol hijau untuk kirim pesanan ke kasir Nashty lewat WhatsApp.', calledAs: 'Dipanggil sebagai',
     readyAt: 'Siap diambil', asap: 'Secepatnya', paidVia: 'Sudah bayar via QRIS · menunggu dicek kasir', unpaid: 'Bayar di kasir saat ambil pesanan',
     waPreview: 'Isi pesan WhatsApp', sendWa: 'Kirim ke WhatsApp Nashty', sentQ: 'Sudah terkirim di WhatsApp?', newOrder: 'Pesanan baru',
+    size: 'Pilih ukuran', required: 'Wajib', optionalTag: 'Opsional', pickOne: 'pilih 1', upTo: 'maks', toCart: 'Tambah',
+    chooseFirst: 'Pilih dulu', notWith: 'Tidak bisa dengan pilihan ini', qty: 'Jumlah',
   },
   en: {
     search: 'Search the menu', start: 'Start here', heat: 'Pick your heat', heatSub: 'Just tell the cashier your level.',
@@ -36,7 +38,7 @@ export const T = {
     open: 'Show details', close: 'Hide details', clear: 'Clear search', lang: 'Language',
     add: 'Add', viewCart: 'View cart', cart: 'Cart', addMore: '+ Add more dishes', empty: 'Your cart is empty.',
     dropped: 'Sold-out dishes are left out of the total.', inCart: 'in cart', less: 'Remove one', more: 'Add one', back: 'Back',
-    notes: 'Notes for the kitchen', optional: '(optional)', notesPh: 'E.g. cajun rice, heat level 3, no pickles',
+    notes: 'Notes for the kitchen', optional: '(optional)', notesPh: 'E.g. no pickles, sauce on the side',
     next: 'Continue', total: 'Total', checkout: 'Checkout', name: 'Your name', namePh: 'E.g. Bagus',
     nameHint: 'The cashier calls this name when your order is ready at the counter.', nameErr: 'Please enter your name. The cashier calls you by it.',
     where: 'Eating here?', dine: 'Eat here', dineSub: 'Dine-in · ready as soon as possible', pickup: 'Take away', pickupSub: 'Pick-up · collect later',
@@ -52,6 +54,8 @@ export const T = {
     oneMore: 'One more step', oneMoreSub: 'Tap the green button to send your order to the Nashty cashier on WhatsApp.', calledAs: 'We will call',
     readyAt: 'Ready at', asap: 'As soon as ready', paidVia: 'Paid with QRIS · the cashier will check it', unpaid: 'Pay at the cashier when you collect',
     waPreview: 'WhatsApp message', sendWa: 'Send to Nashty on WhatsApp', sentQ: 'Sent it on WhatsApp?', newOrder: 'New order',
+    size: 'Choose a size', required: 'Required', optionalTag: 'Optional', pickOne: 'pick 1', upTo: 'up to', toCart: 'Add',
+    chooseFirst: 'Choose first', notWith: 'Not available with this choice', qty: 'Quantity',
   },
 } satisfies Record<Lang, Record<string, string | string[]>>
 

@@ -26,6 +26,30 @@ export interface Category {
 export interface Size {
   label: string
   price: number
+  desc_id?: string
+  desc_en?: string
+}
+
+// One choice inside an order option group. price is added to the dish price. not_with lists "group.option"
+// pairs that cannot be picked together with this one (a Paket with Wings cannot be XL).
+export interface ModOption {
+  id: string
+  name_id: string
+  name_en: string
+  price: number
+  desc_id?: string
+  desc_en?: string
+  not_with?: string[]
+}
+
+// An order option group (heat level, sauce, add fries): the guest picks between min and max options.
+export interface ModGroup {
+  id: string
+  name_id: string
+  name_en: string
+  min: number
+  max: number
+  options: ModOption[]
 }
 
 export interface Item {
@@ -59,6 +83,7 @@ export interface Item {
   heat_min: number | null
   heat_max: number | null
   tags: string[]
+  modifiers?: ModGroup[] | null
   image_url: string | null
   image_prev?: string | null
   include_in_new_menu?: boolean | null

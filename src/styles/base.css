@@ -294,3 +294,19 @@ img{display:block;max-width:100%}
   html.auto-theme .g-row.line span::after{background:rgba(23,19,15,.08)}
   html.auto-theme .g-bg + .page{box-shadow:0 0 120px 30px rgba(23,19,15,.12)}
 }
+
+/* ---------- Options screen: size, heat level, sauce, add-ons ---------- */
+.op-desc{font-size:14px;line-height:1.5;color:var(--tx2)}
+.op-lg{display:flex;align-items:baseline;justify-content:space-between;gap:10px;width:100%;margin-top:10px;padding:0}
+.op-lg b{font-size:16px}
+.op-tag{flex-shrink:0;font-size:12px;color:var(--mu)}
+.op-tag.req{color:var(--o);font-weight:700}
+.op-o{min-height:56px}
+.op-o .co-pt{flex:1;min-width:0}
+.op-p{flex-shrink:0;font-style:normal;font-family:'DM Mono',monospace;font-size:13px}
+.op-multi .co-dot{border-radius:6px}
+.op-o:disabled{cursor:not-allowed;opacity:.45}
+.op-foot{display:flex;align-items:center;gap:12px}
+.op-add{flex:1;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 20px}
+.op-add:disabled{opacity:.45;cursor:not-allowed}
+.co-ex{list-style:none;display:flex;flex-direction:column;gap:1px;font-size:12px;line-height:1.4;color:var(--tx2)}

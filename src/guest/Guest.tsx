@@ -11,6 +11,7 @@ import { canOrder } from '../lib/order'
 import { readJSON, writeJSON } from '../lib/storage'
 import type { Category, Item, Lang, MenuData } from '../lib/types'
 import { DishCard, Flames, HeroCard, HighlightTile, MerchCard } from './cards'
+import { OptionsSheet } from './Options'
 import { AddControl, CartBar, OrderSheet } from './Order'
 import { useCart } from './useCart'
 import { useMenu } from './useMenu'
@@ -67,6 +68,7 @@ export default function Guest() {
   const q = query.trim().toLowerCase()
   const cart = useCart()
   const [sheet, setSheet] = useState(false)
+  const [choosing, setChoosing] = useState<string | null>(null)
 
   useEffect(() => {
     document.documentElement.lang = lang
@@ -97,10 +99,14 @@ export default function Guest() {
   // Only dishes the guest can see right now can be ordered or counted in the cart.
   const orderable = useMemo(() => new Map([...view.byCat.values()].flat().map((i) => [i.id, i])), [view])
 
-  // The order screen is a history entry, so the phone's back button closes it instead of leaving the menu.
+  // The order and options screens are history entries, so the phone's back button closes them instead of
+  // leaving the menu.
   useEffect(() => {
-    if (window.history.state?.sheet) window.history.replaceState(null, '')
-    const onPop = () => setSheet(!!window.history.state?.sheet)
+    if (window.history.state?.sheet || window.history.state?.choose) window.history.replaceState(null, '')
+    const onPop = () => {
+      setSheet(!!window.history.state?.sheet)
+      setChoosing(typeof window.history.state?.choose === 'string' ? window.history.state.choose : null)
+    }
     window.addEventListener('popstate', onPop)
     return () => window.removeEventListener('popstate', onPop)
   }, [])
@@ -112,6 +118,15 @@ export default function Guest() {
     if (window.history.state?.sheet) window.history.back()
     else setSheet(false)
   }, [])
+  const openChoose = useCallback((i: Item) => {
+    window.history.pushState({ choose: i.id }, '')
+    setChoosing(i.id)
+  }, [])
+  const closeChoose = useCallback(() => {
+    if (window.history.state?.choose) window.history.back()
+    else setChoosing(null)
+  }, [])
+  const choosingItem = choosing ? orderable.get(choosing) : undefined
 
   // Status bar colour follows the phone's light or dark setting, like the page itself.
   useEffect(() => {
@@ -178,13 +193,13 @@ export default function Guest() {
   const list = (c: Category) => {
     const items = (view.byCat.get(c.id) ?? []).filter((i) => matches(i, q))
     if (c.layout === 'hero')
-      return items.map((i) => <HeroCard key={i.id} item={i} lang={lang} now={now} action={<AddControl item={i} lang={lang} cart={cart} />} />)
+      return items.map((i) => <HeroCard key={i.id} item={i} lang={lang} now={now} action={<AddControl item={i} lang={lang} cart={cart} onChoose={openChoose} />} />)
     return (
       <div className="list">
         {items.map((i) => (
           <div className="card-wrap" key={i.id}>
             <DishCard item={i} lang={lang} now={now} open={open.has(i.id)} onToggle={() => toggle(i.id)} addable={canOrder(i)} />
-            <AddControl item={i} lang={lang} cart={cart} />
+            <AddControl item={i} lang={lang} cart={cart} onChoose={openChoose} />
           </div>
         ))}
       </div>
@@ -362,6 +377,7 @@ export default function Guest() {
       </main>
       <CartBar cart={cart} items={orderable} lang={lang} now={now} onOpen={openSheet} />
       {sheet && <OrderSheet cart={cart} items={orderable} lang={lang} now={now} onClose={closeSheet} />}
+      {choosingItem && <OptionsSheet key={choosingItem.id} item={choosingItem} lang={lang} now={now} cart={cart} onClose={closeChoose} />}
     </div>
   )
 }
