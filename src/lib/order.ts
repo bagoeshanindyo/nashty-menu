@@ -97,7 +97,7 @@ export function waMessage(o: PlacedOrder): string {
     `No: ${o.code}`,
     `Nama: ${o.name}`,
     `Tipe: ${o.mode === 'pickup' ? `Bawa pulang, siap ± ${o.ready} (${o.minutes} menit)` : 'Makan di sini'}`,
-    `Bayar: ${o.paidVia ? `LUNAS via ${o.paidVia}` : 'Di kasir (belum lunas)'}`,
+    `Bayar: ${o.paidVia ? `Sudah bayar via ${o.paidVia} ${rupiah(o.total)}, mohon dicek (bukti bayar menyusul di chat ini)` : 'Di kasir (belum lunas)'}`,
     '',
     ...o.lines.map((l) => `${l.qty}x ${l.nameId} = ${rupiah(l.total)}`),
   ]

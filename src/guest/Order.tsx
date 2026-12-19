@@ -1,11 +1,12 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import {
-  IconArrowLeft, IconBrandWhatsapp, IconCheck, IconInfoCircle, IconMinus, IconPlus, IconQrcode, IconShoppingBag,
+  IconArrowLeft, IconBrandWhatsapp, IconCheck, IconDownload, IconInfoCircle, IconMinus, IconPlus, IconShoppingBag,
 } from '@tabler/icons-react'
-import { ONLINE_PAYMENT } from '../config'
+import { ONLINE_PAYMENT, QRIS_PAYLOAD } from '../config'
 import { rp } from '../lib/format'
 import { T, type Strings } from '../lib/i18n'
 import { pick } from '../lib/menu'
+import { qrisWithAmount } from '../lib/qris'
 import {
   canOrder, lineKey, orderCode, PICKUP_MINUTES, priceLines, readyAt, rupiah, waLink, waMessage,
   type Mode, type Pay, type PlacedOrder,
@@ -15,7 +16,45 @@ import type { Item, Lang } from '../lib/types'
 import type { Cart } from './useCart'
 
 const NAME_KEY = 'nashty-order-name'
-const METHODS = ['QRIS', 'GoPay', 'OVO', 'DANA', 'Virtual Account'] as const
+
+// Draws the QRIS as a PNG (white margin, amount underneath) so the guest can save it and scan it from their gallery.
+// The QR library is loaded only when someone pays online, to keep the menu itself light.
+function useQrPng(payload: string | null, caption: string): string | null {
+  const [url, setUrl] = useState<string | null>(null)
+  useEffect(() => {
+    let live = true
+    setUrl(null)
+    if (!payload) return
+    import('qrcode-generator')
+      .then(({ default: qrcode }) => {
+        const qr = qrcode(0, 'M')
+        qr.addData(payload)
+        qr.make()
+        const n = qr.getModuleCount()
+        const cell = 8
+        const pad = 32
+        const size = n * cell + pad * 2
+        const canvas = document.createElement('canvas')
+        canvas.width = size
+        canvas.height = size + 40
+        const g = canvas.getContext('2d')
+        if (!g) return
+        g.fillStyle = '#fff'
+        g.fillRect(0, 0, canvas.width, canvas.height)
+        g.fillStyle = '#000'
+        for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (qr.isDark(r, c)) g.fillRect(pad + c * cell, pad + r * cell, cell, cell)
+        g.font = '600 22px "DM Sans", system-ui, sans-serif'
+        g.textAlign = 'center'
+        g.fillText(caption, size / 2, size + 14)
+        if (live) setUrl(canvas.toDataURL('image/png'))
+      })
+      .catch(() => undefined)
+    return () => {
+      live = false
+    }
+  }, [payload, caption])
+  return url
+}
 
 function Stepper({ qty, label, L, onLess, onMore }: { qty: number; label: string; L: Strings; onLess: () => void; onMore: () => void }) {
   return (
@@ -99,7 +138,7 @@ export function OrderSheet({ cart, items, lang, now, onClose }: { cart: Cart; it
   const [mode, setMode] = useState<Mode>('pickup')
   const [minutes, setMinutes] = useState<number>(PICKUP_MINUTES[0])
   const [pay, setPay] = useState<Pay>('cashier')
-  const [method, setMethod] = useState<string>(METHODS[0])
+  const [plainQr, setPlainQr] = useState(false)
   const [order, setOrder] = useState<PlacedOrder | null>(null)
   const [sent, setSent] = useState(false)
   const headRef = useRef<HTMLHeadingElement>(null)
@@ -162,6 +201,8 @@ export function OrderSheet({ cart, items, lang, now, onClose }: { cart: Cart; it
 
   const title = { cart: L.cart, details: L.checkout, pay: L.payOnlineTitle, done: L.oneMore }[step]
   const text = order ? waMessage(order) : ''
+  const qrPayload = step === 'pay' && order ? (plainQr ? QRIS_PAYLOAD : qrisWithAmount(QRIS_PAYLOAD, order.total)) : null
+  const qrUrl = useQrPng(qrPayload, order ? `NASHTY · ${order.code}${plainQr ? '' : ` · ${rupiah(order.total)}`}` : '')
 
   return (
     <div className="co" role="dialog" aria-modal="true" aria-labelledby="co-title">
@@ -277,34 +318,39 @@ export function OrderSheet({ cart, items, lang, now, onClose }: { cart: Cart; it
       {step === 'pay' && order && (
         <>
           <div className="co-body">
-            <p className="co-demo">
-              <IconInfoCircle size={18} stroke={1.8} aria-hidden="true" />
-              {L.demo}
-            </p>
             <div className="co-amt">
               <span>{L.total} · {order.code}</span>
               <b>{rupiah(order.total)}</b>
             </div>
-            <div className="co-methods" role="group" aria-label={L.payTitle}>
-              {METHODS.map((m) => (
-                <button key={m} type="button" className={`co-m${method === m ? ' on' : ''}`} aria-pressed={method === m} onClick={() => setMethod(m)}>
-                  {m}
-                </button>
-              ))}
+            <div className="co-qr">
+              {qrUrl ? (
+                <img src={qrUrl} alt={`QRIS Nashty ${plainQr ? '' : rupiah(order.total)}`} width={240} height={265} />
+              ) : (
+                <span className="co-qrph">{L.qrLoading}</span>
+              )}
+              <span>{plainQr ? `${L.qrPlain} ${rupiah(order.total)}` : L.qrAmount}</span>
             </div>
-            {method === 'QRIS' ? (
-              <div className="co-qr">
-                <IconQrcode size={140} stroke={1.2} aria-hidden="true" />
-                <span>{L.qrisHint}</span>
-              </div>
-            ) : (
-              <p className="co-box">{method === 'Virtual Account' ? L.vaHint : `${L.confirmIn} ${method}.`}</p>
+            {qrUrl && (
+              <a className="btn-ghost btn-block" href={qrUrl} download={`QRIS-Nashty-${order.code}.png`}>
+                <IconDownload size={20} stroke={1.8} aria-hidden="true" />
+                {L.saveQr}
+              </a>
             )}
-            <p className="co-hint">{L.gatewayNote}</p>
+            <ol className="co-steps">
+              {L.qrSteps.map((t) => (
+                <li key={t}>{t}</li>
+              ))}
+            </ol>
+            <p className="co-hint">
+              {L.qrNoAmount}{' '}
+              <button type="button" className="co-link" onClick={() => setPlainQr((v) => !v)}>
+                {plainQr ? L.qrUseAmount : L.qrUsePlain}
+              </button>
+            </p>
           </div>
           <div className="co-foot">
-            <button type="button" className="btn-fire btn-block co-cta" onClick={() => { setOrder({ ...order, paidVia: method }); setStep('done') }}>
-              {L.paidSim}
+            <button type="button" className="btn-fire btn-block co-cta" onClick={() => { setOrder({ ...order, paidVia: 'QRIS' }); setStep('done') }}>
+              {L.iPaid}
             </button>
           </div>
         </>
@@ -322,8 +368,9 @@ export function OrderSheet({ cart, items, lang, now, onClose }: { cart: Cart; it
               <div className="co-kv"><span>{order.mode === 'pickup' ? L.readyAt : L.dine}</span><b className="mono">{order.mode === 'pickup' ? `± ${order.ready}` : L.asap}</b></div>
             </div>
             <p className={`co-paid${order.paidVia ? ' ok' : ''}`}>
-              {order.paidVia ? `${L.paidVia} ${order.paidVia}` : `${L.unpaid} · ${rupiah(order.total)}`}
+              {order.paidVia ? L.paidVia : `${L.unpaid} · ${rupiah(order.total)}`}
             </p>
+            {order.paidVia && <p className="co-hint co-center">{L.proof}</p>}
             <p className="co-lbl">{L.waPreview}</p>
             <div className="co-wa">{text}</div>
           </div>
