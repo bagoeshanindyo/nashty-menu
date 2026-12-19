@@ -116,7 +116,7 @@ Kalau nanti pakai domain sendiri, ubah `SITE_URL` di `src/config.ts` lalu cetak 
 - `SITE_URL`: alamat di QR code.
 - `ORDER_WHATSAPP`: nomor WhatsApp yang menerima pesanan dari keranjang tamu.
 - Semua pesanan online dibayar dulu pakai QRIS outlet (nominal sudah terisi). Dapur baru masak setelah kasir melihat uangnya masuk di aplikasi BCA, bukan dari screenshot.
-- `ORDER_HOURS` dan `LAST_ORDER_MIN`: jam buka per hari dan berapa menit sebelum tutup pesanan online berhenti (sekarang 30). Samakan dengan `HOURS`.
+- `ORDER_HOURS` dan `LAST_ORDER_MIN`: jam buka per hari dan berapa menit sebelum tutup pesanan online berhenti (sekarang 30). Samakan dengan `HOURS`. `ORDER_HOURS_ON`: `true` untuk menyalakan batas jam ini, `false` untuk menundanya (tamu bisa pesan kapan saja).
 - `MAX_QTY` (di `src/lib/order.ts`): paling banyak per menu dalam satu pesanan online (sekarang 10).
 - `QRIS_PAYLOAD`: isi teks QRIS outlet. Ganti kalau outlet dapat QRIS baru.
 
@@ -264,7 +264,7 @@ If you move to your own domain later, change `SITE_URL` in `src/config.ts` and p
 - `SITE_URL`: the address in the QR code.
 - `ORDER_WHATSAPP`: the WhatsApp number that receives guest cart orders.
 - Every online order is paid first with the outlet's QRIS (amount filled in). The kitchen starts only once the cashier sees the money arrive in the BCA app, not from a screenshot.
-- `ORDER_HOURS` and `LAST_ORDER_MIN`: opening hours per day, and how many minutes before closing online orders stop (now 30). Keep in step with `HOURS`.
+- `ORDER_HOURS` and `LAST_ORDER_MIN`: opening hours per day, and how many minutes before closing online orders stop (now 30). Keep in step with `HOURS`. `ORDER_HOURS_ON`: `true` turns this limit on, `false` puts it on hold (guests can order at any time).
 - `MAX_QTY` (in `src/lib/order.ts`): the most of one dish in one online order (now 10).
 - `QRIS_PAYLOAD`: the text inside the outlet's QRIS. Replace it if the outlet gets a new QRIS.
 

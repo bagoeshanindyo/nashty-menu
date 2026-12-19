@@ -1,4 +1,4 @@
-import { LAST_ORDER_MIN, ORDER_HOURS, ORDER_WHATSAPP } from '../config'
+import { LAST_ORDER_MIN, ORDER_HOURS, ORDER_HOURS_ON, ORDER_WHATSAPP } from '../config'
 import { pick, promoLive } from './menu'
 import type { Item, Lang, ModGroup } from './types'
 
@@ -40,13 +40,13 @@ export function orderWindow(now = Date.now()): { open: boolean; from: string; to
   const at = d.getUTCHours() * 60 + d.getUTCMinutes()
   const from = mins(o)
   const last = mins(c) - LAST_ORDER_MIN
-  return { open: at >= from && at <= last, from: hhmm(from), to: hhmm(last), close: mins(c), at }
+  return { open: !ORDER_HOURS_ON || (at >= from && at <= last), from: hhmm(from), to: hhmm(last), close: mins(c), at }
 }
 
 // Pick-up times that are ready before the outlet closes.
 export function pickupSlots(now = Date.now()): number[] {
   const w = orderWindow(now)
-  return PICKUP_MINUTES.filter((m) => w.at + m <= w.close)
+  return PICKUP_MINUTES.filter((m) => !ORDER_HOURS_ON || w.at + m <= w.close)
 }
 
 export const lineKey = (itemId: string, size: string | null, mods: string[] = []) =>
