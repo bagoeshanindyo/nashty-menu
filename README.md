@@ -21,7 +21,7 @@ Digital menu for Nashty Hot Chicken (Galaxy, Bekasi Selatan): a guest menu opene
 | `src/admin` | Dashboard staf: saklar Habis, edit menu, foto, Highlight, promo, kategori, merch, tempat sampah, riwayat, akun. |
 | `src/qr` | Halaman QR "Scan untuk lihat menu". |
 | `src/config.ts` | Pengaturan yang mungkin kamu ubah: mode menu habis, jam buka, alamat, link, alamat QR. |
-| `supabase/migrations` | SQL database: `001_schema.sql` (tabel dan keamanan), `002_seed.sql` (61 menu), `003_storage.sql` (tempat foto), `004_lock_functions.sql` (mengunci fungsi internal), `005_menu_revision.sql` (revisi menu Desember 2026), `006_price_list_sync.sql` (sinkron dengan sheet Price List) , `007_vanilla_milkshake_price.sql` dan `008_modifiers.sql` (pilihan pesanan: level, saus, bagian ayam, tambahan). |
+| `supabase/migrations` | SQL database: `001_schema.sql` (tabel dan keamanan), `002_seed.sql` (61 menu), `003_storage.sql` (tempat foto), `004_lock_functions.sql` (mengunci fungsi internal), `005_menu_revision.sql` (revisi menu Desember 2026), `006_price_list_sync.sql` (sinkron dengan sheet Price List), `007_vanilla_milkshake_price.sql` dan `008_modifiers.sql` (pilihan pesanan: level, saus, bagian ayam, tambahan). |
 | `tests/local` | Tes keamanan database dan tes "staf ceroboh" di browser. |
 | `design` | Wireframe dan mockup yang sudah disetujui. |
 
@@ -164,7 +164,7 @@ Tes "staf ceroboh" di browser memakai pengganti Supabase lokal (Postgres + [Post
 | `src/admin` | Staff dashboard: sold-out switch, dish editing, photos, Highlight, promos, categories, merch, trash, change history, accounts. |
 | `src/qr` | "Scan to see the menu" QR page. |
 | `src/config.ts` | Settings you may change: sold-out mode, opening hours, address, links, QR address. |
-| `supabase/migrations` | Database SQL: `001_schema.sql` (tables and security), `002_seed.sql` (61 dishes), `003_storage.sql` (photo storage), `004_lock_functions.sql` (locks internal functions), `005_menu_revision.sql` (December 2026 menu revision), `006_price_list_sync.sql` (synced with the Price List sheet) , `007_vanilla_milkshake_price.sql` and `008_modifiers.sql` (order options: heat level, sauce, chicken cut, add-ons). |
+| `supabase/migrations` | Database SQL: `001_schema.sql` (tables and security), `002_seed.sql` (61 dishes), `003_storage.sql` (photo storage), `004_lock_functions.sql` (locks internal functions), `005_menu_revision.sql` (December 2026 menu revision), `006_price_list_sync.sql` (synced with the Price List sheet), `007_vanilla_milkshake_price.sql` and `008_modifiers.sql` (order options: heat level, sauce, chicken cut, add-ons). |
 | `tests/local` | Database security tests and in-browser "careless staff" tests. |
 | `design` | The approved wireframe and mockup. |
 
