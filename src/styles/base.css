@@ -191,6 +191,7 @@ img{display:block;max-width:100%}
 .step{display:inline-flex;align-items:center;gap:4px;background:var(--s3);border-radius:var(--r-pill);padding:2px}
 .step-b{width:44px;height:40px;border-radius:var(--r-pill);border:none;background:var(--s4);color:var(--w);display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
 .step-b.on{background:var(--o);color:var(--on-o)}
+.step-b:disabled{opacity:.35;cursor:not-allowed}
 .step-n{min-width:26px;text-align:center;font-weight:700;font-variant-numeric:tabular-nums}
 .cart-space{height:96px}
 .cart-bar{position:fixed;left:0;right:0;bottom:0;z-index:6;max-width:480px;margin:0 auto;padding:12px 16px calc(14px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--bg) 30%)}

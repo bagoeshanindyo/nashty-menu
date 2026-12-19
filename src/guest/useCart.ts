@@ -25,6 +25,9 @@ export interface Cart {
   qtyOf: (itemId: string) => number
 }
 
+// How many more of this dish fit under the limit, counting every option combination of it.
+const room = (ls: CartLine[], itemId: string) => MAX_QTY - ls.reduce((n, l) => (l.itemId === itemId ? n + l.qty : n), 0)
+
 // The guest's cart, kept on this phone so a reload or a closed tab doesn't lose it.
 export function useCart(): Cart {
   const [lines, setLines] = useState<CartLine[]>(restore)
@@ -37,7 +40,7 @@ export function useCart(): Cart {
     setLines((ls) =>
       ls.flatMap((l) => {
         if (l.key !== key) return [l]
-        const qty = Math.min(MAX_QTY, l.qty + delta)
+        const qty = l.qty + Math.min(delta, room(ls, l.itemId))
         return qty > 0 ? [{ ...l, qty }] : []
       }),
     )
@@ -45,11 +48,13 @@ export function useCart(): Cart {
 
   const add = useCallback((itemId: string, size: string | null, mods: string[] = [], qty = 1) => {
     const key = lineKey(itemId, size, mods)
-    setLines((ls) =>
-      ls.some((l) => l.key === key)
-        ? ls.map((l) => (l.key === key ? { ...l, qty: Math.min(MAX_QTY, l.qty + qty) } : l))
-        : [...ls, { key, itemId, size, mods, qty: Math.min(MAX_QTY, qty) }],
-    )
+    setLines((ls) => {
+      const n = Math.min(qty, room(ls, itemId))
+      if (n <= 0) return ls
+      return ls.some((l) => l.key === key)
+        ? ls.map((l) => (l.key === key ? { ...l, qty: l.qty + n } : l))
+        : [...ls, { key, itemId, size, mods, qty: n }]
+    })
   }, [])
 
   const clear = useCallback(() => setLines([]), [])

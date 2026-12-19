@@ -1,4 +1,4 @@
-import { ORDER_WHATSAPP } from '../config'
+import { LAST_ORDER_MIN, ORDER_HOURS, ORDER_WHATSAPP } from '../config'
 import { pick, promoLive } from './menu'
 import type { Item, Lang, ModGroup } from './types'
 
@@ -23,9 +23,31 @@ export interface PricedLine extends CartLine {
 }
 
 export type Mode = 'dine' | 'pickup'
-export type Pay = 'cashier' | 'online'
 export const PICKUP_MINUTES = [30, 60] as const
-export const MAX_QTY = 50
+// The most of one dish a guest can order online, all options together. Bigger orders go through chat.
+export const MAX_QTY = 10
+
+const mins = (hhmm: string) => {
+  const [h, m] = hhmm.split('.').map(Number)
+  return h * 60 + m
+}
+const hhmm = (m: number) => `${String(Math.floor(m / 60)).padStart(2, '0')}.${String(m % 60).padStart(2, '0')}`
+
+// Whether online orders are open now, Jakarta time (UTC+7, no daylight saving), and today's ordering window.
+export function orderWindow(now = Date.now()): { open: boolean; from: string; to: string; close: number; at: number } {
+  const d = new Date(now + 7 * 3600_000)
+  const [o, c] = ORDER_HOURS[d.getUTCDay()]
+  const at = d.getUTCHours() * 60 + d.getUTCMinutes()
+  const from = mins(o)
+  const last = mins(c) - LAST_ORDER_MIN
+  return { open: at >= from && at <= last, from: hhmm(from), to: hhmm(last), close: mins(c), at }
+}
+
+// Pick-up times that are ready before the outlet closes.
+export function pickupSlots(now = Date.now()): number[] {
+  const w = orderWindow(now)
+  return PICKUP_MINUTES.filter((m) => w.at + m <= w.close)
+}
 
 export const lineKey = (itemId: string, size: string | null, mods: string[] = []) =>
   [size ? `${itemId}|${size}` : itemId, ...(mods.length ? [mods.join(',')] : [])].join('#')
@@ -138,8 +160,6 @@ export interface PlacedOrder {
   mode: Mode
   minutes: number
   ready: string
-  pay: Pay
-  paidVia: string | null
   lines: PricedLine[]
   total: number
   notes: string
@@ -152,7 +172,7 @@ export function waMessage(o: PlacedOrder): string {
     `No: ${o.code}`,
     `Nama: ${o.name}`,
     `Tipe: ${o.mode === 'pickup' ? `Bawa pulang, siap ± ${o.ready} (${o.minutes} menit)` : 'Makan di sini'}`,
-    `Bayar: ${o.paidVia ? `Sudah bayar via ${o.paidVia} ${rupiah(o.total)}, mohon dicek (bukti bayar menyusul di chat ini)` : 'Di kasir (belum lunas)'}`,
+    `Bayar: QRIS ${rupiah(o.total)}, kata pelanggan sudah dibayar. Cek mutasi dulu sebelum dimasak (bukti bayar menyusul di chat ini)`,
     '',
     ...o.lines.flatMap((l) => [`${l.qty}x ${l.nameId} = ${rupiah(l.total)}`, ...l.extrasId.map((e) => `   - ${e}`)]),
   ]

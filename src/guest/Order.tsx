@@ -2,14 +2,14 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import {
   IconArrowLeft, IconBrandWhatsapp, IconCheck, IconDownload, IconInfoCircle, IconMinus, IconPlus, IconShoppingBag,
 } from '@tabler/icons-react'
-import { ONLINE_PAYMENT, QRIS_PAYLOAD } from '../config'
+import { LINKS, QRIS_PAYLOAD } from '../config'
 import { rp } from '../lib/format'
 import { T, type Strings } from '../lib/i18n'
 import { pick } from '../lib/menu'
 import { qrisWithAmount } from '../lib/qris'
 import {
-  canOrder, lineKey, needsChoice, orderCode, PICKUP_MINUTES, priceLines, readyAt, rupiah, waLink, waMessage,
-  type Mode, type Pay, type PlacedOrder,
+  canOrder, lineKey, MAX_QTY, needsChoice, orderCode, orderWindow, pickupSlots, priceLines, readyAt, rupiah, waLink, waMessage,
+  type Mode, type PlacedOrder,
 } from '../lib/order'
 import { readJSON, writeJSON } from '../lib/storage'
 import type { Item, Lang } from '../lib/types'
@@ -56,14 +56,16 @@ function useQrPng(payload: string | null, caption: string): string | null {
   return url
 }
 
-export function Stepper({ qty, label, L, onLess, onMore }: { qty: number; label: string; L: Strings; onLess: () => void; onMore: () => void }) {
+export function Stepper({ qty, label, L, full = false, onLess, onMore }: {
+  qty: number; label: string; L: Strings; full?: boolean; onLess: () => void; onMore: () => void
+}) {
   return (
     <div className="step" role="group" aria-label={label}>
       <button type="button" className="step-b" aria-label={`${L.less}: ${label}`} onClick={onLess}>
         <IconMinus size={16} stroke={2.2} aria-hidden="true" />
       </button>
       <span className="step-n" aria-live="polite">{qty}</span>
-      <button type="button" className="step-b on" aria-label={`${L.more}: ${label}`} onClick={onMore}>
+      <button type="button" className="step-b on" aria-label={`${L.more}: ${label}`} disabled={full} onClick={onMore}>
         <IconPlus size={16} stroke={2.2} aria-hidden="true" />
       </button>
     </div>
@@ -98,7 +100,7 @@ export function AddControl({ item, lang, cart, onChoose }: { item: Item; lang: L
           {L.add}
         </button>
       ) : (
-        <Stepper qty={qty} label={name} L={L} onLess={() => cart.change(key, -1)} onMore={() => cart.change(key, 1)} />
+        <Stepper qty={qty} label={name} L={L} full={cart.qtyOf(item.id) >= MAX_QTY} onLess={() => cart.change(key, -1)} onMore={() => cart.change(key, 1)} />
       )}
     </div>
   )
@@ -135,8 +137,7 @@ export function OrderSheet({ cart, items, lang, now, onClose }: { cart: Cart; it
   const [name, setName] = useState(() => readJSON<string>(NAME_KEY) ?? '')
   const [nameErr, setNameErr] = useState(false)
   const [mode, setMode] = useState<Mode>('pickup')
-  const [minutes, setMinutes] = useState<number>(PICKUP_MINUTES[0])
-  const [pay, setPay] = useState<Pay>('cashier')
+  const [minutes, setMinutes] = useState(30)
   const [plainQr, setPlainQr] = useState(false)
   const [order, setOrder] = useState<PlacedOrder | null>(null)
   const [sent, setSent] = useState(false)
@@ -147,7 +148,10 @@ export function OrderSheet({ cart, items, lang, now, onClose }: { cart: Cart; it
   const count = lines.reduce((n, l) => n + l.qty, 0)
   const total = lines.reduce((n, l) => n + l.total, 0)
   const dropped = cart.lines.length > lines.length
-  const onlinePay = ONLINE_PAYMENT !== 'off' ? pay : 'cashier'
+  const win = orderWindow(now)
+  const slots = pickupSlots(now)
+  const pickMin = slots.includes(minutes) ? minutes : slots[0] ?? minutes
+  const atMax = lines.some((l) => cart.qtyOf(l.itemId) >= MAX_QTY)
 
   useEffect(() => {
     const prev = document.body.style.overflow
@@ -183,12 +187,17 @@ export function OrderSheet({ cart, items, lang, now, onClose }: { cart: Cart; it
       return
     }
     writeJSON(NAME_KEY, n)
+    // The page may have stayed open past the last order time.
+    if (!orderWindow().open) {
+      setStep('cart')
+      return
+    }
     setOrder({
-      code: orderCode(), name: n, mode, minutes, ready: readyAt(minutes), pay: onlinePay, paidVia: null,
+      code: orderCode(), name: n, mode, minutes: pickMin, ready: readyAt(pickMin),
       lines, total, notes: notes.trim().slice(0, 300),
     })
     setSent(false)
-    setStep(onlinePay === 'online' ? 'pay' : 'done')
+    setStep('pay')
   }
 
   const startOver = () => {
@@ -229,13 +238,19 @@ export function OrderSheet({ cart, items, lang, now, onClose }: { cart: Cart; it
                   )}
                   <span>{rp(l.unit)} · <em>{rp(l.total)}</em></span>
                 </div>
-                <Stepper qty={l.qty} label={l.name} L={L} onLess={() => cart.change(l.key, -1)} onMore={() => cart.change(l.key, 1)} />
+                <Stepper qty={l.qty} label={l.name} L={L} full={cart.qtyOf(l.itemId) >= MAX_QTY} onLess={() => cart.change(l.key, -1)} onMore={() => cart.change(l.key, 1)} />
               </div>
             ))}
             {dropped && (
               <p className="co-note">
                 <IconInfoCircle size={18} stroke={1.8} aria-hidden="true" />
                 {L.dropped}
+              </p>
+            )}
+            {atMax && (
+              <p className="co-note">
+                <IconInfoCircle size={18} stroke={1.8} aria-hidden="true" />
+                <span>{L.maxQty} <a className="co-link" href={LINKS.whatsapp} target="_blank" rel="noopener noreferrer">{L.chatUs}</a></span>
               </p>
             )}
             <button type="button" className="co-more" onClick={onClose}>{L.addMore}</button>
@@ -249,8 +264,9 @@ export function OrderSheet({ cart, items, lang, now, onClose }: { cart: Cart; it
             )}
           </div>
           <div className="co-foot">
+            {!win.open && <p className="co-hint co-center err">{L.closedNow} {L.orderHours} {win.from} - {win.to}.</p>}
             <div className="co-sum"><span>{L.total} · {count} item</span><b>{rupiah(total)}</b></div>
-            <button type="button" className="btn-fire btn-block co-cta" disabled={count === 0} onClick={() => setStep('details')}>{L.next}</button>
+            <button type="button" className="btn-fire btn-block co-cta" disabled={count === 0 || !win.open} onClick={() => setStep('details')}>{L.next}</button>
           </div>
         </>
       )}
@@ -282,8 +298,8 @@ export function OrderSheet({ cart, items, lang, now, onClose }: { cart: Cart; it
               <fieldset className="co-fs">
                 <legend className="co-lbl">{L.readyIn}</legend>
                 <div className="co-grid">
-                  {PICKUP_MINUTES.map((m) => (
-                    <button key={m} type="button" className={`co-opt${minutes === m ? ' on' : ''}`} aria-pressed={minutes === m} onClick={() => setMinutes(m)}>
+                  {slots.map((m) => (
+                    <button key={m} type="button" className={`co-opt${pickMin === m ? ' on' : ''}`} aria-pressed={pickMin === m} onClick={() => setMinutes(m)}>
                       <b>{m} {L.minutes}</b>
                       <span className="mono">± {readyAt(m)}</span>
                     </button>
@@ -295,37 +311,35 @@ export function OrderSheet({ cart, items, lang, now, onClose }: { cart: Cart; it
             <fieldset className="co-fs">
               <legend className="co-lbl">{L.payTitle}</legend>
               <div className="co-list">
-                {([['cashier', L.payCashier, L.payCashierSub], ['online', L.payOnline, L.payOnlineSub]] as const)
-                  .filter(([v]) => v === 'cashier' || ONLINE_PAYMENT !== 'off')
-                  .map(([v, t, sub]) => (
-                    <button key={v} type="button" className={`co-opt co-pay${onlinePay === v ? ' on' : ''}`} aria-pressed={onlinePay === v} onClick={() => setPay(v)}>
-                      <span className="co-dot" aria-hidden="true" />
-                      <span className="co-pt">
-                        <b>{t}</b>
-                        <span>{sub}</span>
-                      </span>
-                    </button>
-                  ))}
-                {ONLINE_PAYMENT !== 'off' && (
-                  <button type="button" className="co-opt co-pay co-soon" disabled>
-                    <span className="co-dot" aria-hidden="true" />
-                    <span className="co-pt">
-                      <b>{L.payLink}</b>
-                      <span>{L.payLinkSub}</span>
-                    </span>
-                    <em className="co-badge">{L.soon}</em>
-                  </button>
-                )}
+                <button type="button" className="co-opt co-pay on" aria-pressed="true">
+                  <span className="co-dot" aria-hidden="true" />
+                  <span className="co-pt">
+                    <b>{L.payOnline}</b>
+                    <span>{L.payOnlineSub}</span>
+                  </span>
+                </button>
+                <button type="button" className="co-opt co-pay co-soon" disabled>
+                  <span className="co-dot" aria-hidden="true" />
+                  <span className="co-pt">
+                    <b>{L.payLink}</b>
+                    <span>{L.payLinkSub}</span>
+                  </span>
+                  <em className="co-badge">{L.soon}</em>
+                </button>
               </div>
             </fieldset>
+            <p className="co-note">
+              <IconInfoCircle size={18} stroke={1.8} aria-hidden="true" />
+              {L.payFirst}
+            </p>
           </div>
           <div className="co-foot">
             <div className="co-sum">
-              <span>{count} item · {mode === 'pickup' ? `± ${readyAt(minutes)}` : L.dine}</span>
+              <span>{count} item · {mode === 'pickup' ? `± ${readyAt(pickMin)}` : L.dine}</span>
               <b>{rupiah(total)}</b>
             </div>
             <button type="button" className="btn-fire btn-block co-cta" disabled={count === 0} onClick={submit}>
-              {onlinePay === 'online' ? `${L.pay} ${rupiah(total)}` : L.toWa}
+              {L.pay} {rupiah(total)}
             </button>
           </div>
         </>
@@ -365,7 +379,7 @@ export function OrderSheet({ cart, items, lang, now, onClose }: { cart: Cart; it
             </p>
           </div>
           <div className="co-foot">
-            <button type="button" className="btn-fire btn-block co-cta" onClick={() => { setOrder({ ...order, paidVia: 'QRIS' }); setStep('done') }}>
+            <button type="button" className="btn-fire btn-block co-cta" onClick={() => setStep('done')}>
               {L.iPaid}
             </button>
           </div>
@@ -383,10 +397,8 @@ export function OrderSheet({ cart, items, lang, now, onClose }: { cart: Cart; it
               <div className="co-kv"><span>{L.calledAs}</span><b className="co-call">{order.name}</b></div>
               <div className="co-kv"><span>{order.mode === 'pickup' ? L.readyAt : L.dine}</span><b className="mono">{order.mode === 'pickup' ? `± ${order.ready}` : L.asap}</b></div>
             </div>
-            <p className={`co-paid${order.paidVia ? ' ok' : ''}`}>
-              {order.paidVia ? L.paidVia : `${L.unpaid} · ${rupiah(order.total)}`}
-            </p>
-            {order.paidVia && <p className="co-hint co-center">{L.proof}</p>}
+            <p className="co-paid ok">{L.paidVia}</p>
+            <p className="co-hint co-center">{L.proof}</p>
             <p className="co-lbl">{L.waPreview}</p>
             <div className="co-wa">{text}</div>
           </div>

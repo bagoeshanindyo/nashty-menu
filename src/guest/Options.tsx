@@ -3,6 +3,7 @@ import { IconArrowLeft } from '@tabler/icons-react'
 import { rp } from '../lib/format'
 import { T } from '../lib/i18n'
 import { pick } from '../lib/menu'
+import { LINKS } from '../config'
 import { blocked, MAX_QTY, modsPrice, modsValid, unitPrice } from '../lib/order'
 import type { Item, Lang, ModGroup } from '../lib/types'
 import { Stepper } from './Order'
@@ -45,7 +46,8 @@ export function OptionsSheet({ item, lang, now, cart, onClose }: { item: Item; l
     ...(sizes.length && !size ? [L.size] : []),
     ...groups.filter((g) => mods.filter((k) => k.startsWith(`${g.id}.`)).length < g.min).map((g) => txt(g, lang)),
   ]
-  const ready = missing.length === 0 && base != null && modsValid(groups, mods)
+  const left = MAX_QTY - cart.qtyOf(item.id)
+  const ready = left > 0 && qty <= left && missing.length === 0 && base != null && modsValid(groups, mods)
 
   // One choice per group: the new pick replaces the old. Several: stop at the maximum. A pick that clashes
   // with an earlier one (Wings with XL) removes the earlier one.
@@ -134,9 +136,15 @@ export function OptionsSheet({ item, lang, now, cart, onClose }: { item: Item; l
         })}
       </div>
       <div className="co-foot">
-        {!ready && missing.length > 0 && <p className="co-hint co-center">{L.chooseFirst}: {missing.join(', ')}</p>}
+        {left <= 0 ? (
+          <p className="co-hint co-center">
+            {L.maxQty} <a className="co-link" href={LINKS.whatsapp} target="_blank" rel="noopener noreferrer">{L.chatUs}</a>
+          </p>
+        ) : (
+          !ready && missing.length > 0 && <p className="co-hint co-center">{L.chooseFirst}: {missing.join(', ')}</p>
+        )}
         <div className="op-foot">
-          <Stepper qty={qty} label={`${L.qty} ${name}`} L={L} onLess={() => setQty((q) => Math.max(1, q - 1))} onMore={() => setQty((q) => Math.min(MAX_QTY, q + 1))} />
+          <Stepper qty={qty} label={`${L.qty} ${name}`} L={L} full={qty >= left} onLess={() => setQty((q) => Math.max(1, q - 1))} onMore={() => setQty((q) => Math.min(left, q + 1))} />
           <button type="button" className="btn-fire co-cta op-add" disabled={!ready} onClick={add}>
             <span>{L.toCart}</span>
             <span className="mono">{rp(unit * qty)}</span>

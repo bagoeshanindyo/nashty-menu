@@ -17,9 +17,14 @@ export const HOURS = {
 }
 // Guest orders: the cart's "Kirim ke WhatsApp" opens a chat with this number, the order already typed out.
 export const ORDER_WHATSAPP = LINKS.whatsapp
-// Online payment at checkout. 'qris' shows the outlet's QRIS with the order total filled in; the cashier checks the
-// payment arrived before handing over the food. 'off' hides the option so guests can only pay at the cashier.
-export const ONLINE_PAYMENT: 'qris' | 'off' = 'qris'
+// Every online order is paid with QRIS first; the kitchen starts once the cashier sees the money arrive.
+// Opening hours per weekday (0 = Sunday), Jakarta time, as [open, close] in "HH.MM". Keep in step with HOURS above.
+export const ORDER_HOURS: Record<number, [string, string]> = {
+  0: ['11.30', '22.00'], 1: ['11.30', '22.00'], 2: ['11.30', '22.00'], 3: ['11.30', '22.00'],
+  4: ['11.30', '22.00'], 5: ['11.30', '23.00'], 6: ['11.30', '23.00'],
+}
+// Online orders stop this many minutes before closing.
+export const LAST_ORDER_MIN = 30
 // The text inside the outlet's printed QRIS (BCA, NMID ID1022153386050). Replace it if the outlet gets a new QRIS.
 export const QRIS_PAYLOAD =
   '00020101021126650013ID.CO.BCA.WWW011893600014000151861402150008850015186140303UKE51440014ID.CO.QRIS.WWW0215ID10221533860500303UKE5204581453033605802ID5909NASHTY-HO6006BEKASI61051714762070703A016304DC4B'
