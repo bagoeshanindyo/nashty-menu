@@ -40,6 +40,8 @@ select pg_temp.t('guest cannot read include_in_new_menu', 'anon', null, 'select 
 select pg_temp.t('guest cannot insert a dish', 'anon', null, format('insert into public.menu_items(category_id, name_id, name_en, price) values (%L, ''X'', ''X'', 1000)', :'cat'), false);
 select pg_temp.t('guest cannot change a price', 'anon', null, format('update public.menu_items set price = 1000 where id = %L', :'nasi'), false);
 select pg_temp.t('guest cannot mark sold out', 'anon', null, format('update public.menu_items set available = false where id = %L', :'nasi'), false);
+select pg_temp.t('guest reads order options', 'anon', null, 'select modifiers from public.menu_items', true);
+select pg_temp.t('guest cannot change order options', 'anon', null, format('update public.menu_items set modifiers = ''[]'' where id = %L', :'nasi'), false);
 select pg_temp.t('guest cannot delete a dish', 'anon', null, format('delete from public.menu_items where id = %L', :'nasi'), false);
 select pg_temp.t('guest cannot add a category', 'anon', null, 'insert into public.menu_categories(name_id, name_en) values (''X'', ''X'')', false);
 select pg_temp.t('guest cannot rename a category', 'anon', null, format('update public.menu_categories set name_id = ''X'' where id = %L', :'cat'), false);
@@ -64,6 +66,7 @@ select pg_temp.t('operator cannot change normal price', 'authenticated', :OPR, f
 select pg_temp.t('operator cannot rename a dish', 'authenticated', :OPR, format('update public.menu_items set name_id = ''X'' where id = %L', :'nasi'), false);
 select pg_temp.t('operator cannot hide a dish', 'authenticated', :OPR, format('update public.menu_items set is_visible = false where id = %L', :'nasi'), false);
 select pg_temp.t('operator cannot move to trash', 'authenticated', :OPR, format('update public.menu_items set deleted_at = now() where id = %L', :'nasi'), false);
+select pg_temp.t('operator cannot change order options', 'authenticated', :OPR, format('update public.menu_items set modifiers = ''[]'' where id = %L', :'nasi'), false);
 select pg_temp.t('operator cannot hard delete', 'authenticated', :OPR, format('delete from public.menu_items where id = %L', :'nasi'), false);
 select pg_temp.t('operator cannot rename the merch section', 'authenticated', :OPR, 'update public.merch_settings set title_id = ''X'' where id = 1', false);
 select pg_temp.t('operator edits the Highlight title', 'authenticated', :OPR, 'update public.app_settings set highlight_title_id = ''Promo minggu ini'' where id = 1', true);
@@ -82,6 +85,8 @@ select pg_temp.t('operator cannot add merch', 'authenticated', :OPR, 'insert int
 select pg_temp.t('operator cannot restore from log', 'authenticated', :OPR, 'select public.restore_change(1)', false);
 
 select pg_temp.t('owner changes a price', 'authenticated', :OWN, format('update public.menu_items set price = 39000 where id = %L', :'nasi'), true);
+select pg_temp.t('owner sets order options', 'authenticated', :OWN, format('update public.menu_items set modifiers = ''[]'' where id = %L', :'nasi'), true);
+select pg_temp.t('owner cannot set options to a non-list', 'authenticated', :OWN, format('update public.menu_items set modifiers = ''{}'' where id = %L', :'nasi'), false);
 select pg_temp.t('owner cannot set price 0', 'authenticated', :OWN, format('update public.menu_items set price = 0 where id = %L', :'nasi'), false);
 select pg_temp.t('owner cannot set negative price', 'authenticated', :OWN, format('update public.menu_items set price = -5 where id = %L', :'nasi'), false);
 select pg_temp.t('owner cannot save empty name', 'authenticated', :OWN, format('update public.menu_items set name_id = ''  '' where id = %L', :'nasi'), false);
