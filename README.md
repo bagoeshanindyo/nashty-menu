@@ -113,6 +113,8 @@ Kalau nanti pakai domain sendiri, ubah `SITE_URL` di `src/config.ts` lalu cetak 
 - `SOLD_OUT_MODE`: `'grey'` (menu habis tetap tampil abu-abu dengan tulisan Habis) atau `'hide'` (menu habis disembunyikan).
 - `HOURS`, `ADDRESS`, `LINKS`: jam buka, alamat, Instagram, WhatsApp, cek poin.
 - `SITE_URL`: alamat di QR code.
+- `ORDER_WHATSAPP`: nomor WhatsApp yang menerima pesanan dari keranjang tamu.
+- `ONLINE_PAYMENT`: `'demo'` (pilihan bayar online tampil, tombol "bayar berhasil" hanya simulasi, tidak ada uang ditarik) atau `'off'` (tamu hanya bisa bayar di kasir). Payment gateway sungguhan (Midtrans, Xendit) belum terhubung.
 
 ### Ganti logo dan gambar
 
@@ -255,6 +257,8 @@ If you move to your own domain later, change `SITE_URL` in `src/config.ts` and p
 - `SOLD_OUT_MODE`: `'grey'` (sold-out dishes stay visible, greyed, marked Habis) or `'hide'` (sold-out dishes are hidden).
 - `HOURS`, `ADDRESS`, `LINKS`: opening hours, address, Instagram, WhatsApp, points check.
 - `SITE_URL`: the address in the QR code.
+- `ORDER_WHATSAPP`: the WhatsApp number that receives guest cart orders.
+- `ONLINE_PAYMENT`: `'demo'` (the pay-online option shows, and its "payment succeeded" button is only a simulation, no money moves) or `'off'` (guests can only pay at the cashier). A real payment gateway (Midtrans, Xendit) is not connected yet.
 
 ### Replacing the logo and images
 

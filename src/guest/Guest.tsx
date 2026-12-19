@@ -1,4 +1,4 @@
-import { Fragment, useEffect, useMemo, useRef, useState } from 'react'
+import { Fragment, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import {
   IconBrandInstagram, IconBrandWhatsapp, IconBuildingStore, IconClock, IconGift, IconLanguage, IconMapPin,
   IconSearch, IconWifiOff, IconX,
@@ -7,9 +7,12 @@ import { ADDRESS, HOURS, LINKS, OUTLET } from '../config'
 import { fmtDate, fmtShort } from '../lib/format'
 import { T } from '../lib/i18n'
 import { buildGroups, categoryLive, highlights, itemShown, merchShown, pick } from '../lib/menu'
+import { canOrder } from '../lib/order'
 import { readJSON, writeJSON } from '../lib/storage'
 import type { Category, Item, Lang, MenuData } from '../lib/types'
 import { DishCard, Flames, HeroCard, HighlightTile, MerchCard } from './cards'
+import { AddControl, CartBar, OrderSheet } from './Order'
+import { useCart } from './useCart'
 import { useMenu } from './useMenu'
 
 const LANG_KEY = 'nashty-lang'
@@ -62,6 +65,8 @@ export default function Guest() {
   const chipsRef = useRef<HTMLElement>(null)
   const L = T[lang]
   const q = query.trim().toLowerCase()
+  const cart = useCart()
+  const [sheet, setSheet] = useState(false)
 
   useEffect(() => {
     document.documentElement.lang = lang
@@ -88,6 +93,35 @@ export default function Guest() {
       merch: data.merch.filter(merchShown).sort((a, b) => a.sort_order - b.sort_order),
     }
   }, [data, now, lang])
+
+  // Only dishes the guest can see right now can be ordered or counted in the cart.
+  const orderable = useMemo(() => new Map([...view.byCat.values()].flat().map((i) => [i.id, i])), [view])
+
+  // The order screen is a history entry, so the phone's back button closes it instead of leaving the menu.
+  useEffect(() => {
+    if (window.history.state?.sheet) window.history.replaceState(null, '')
+    const onPop = () => setSheet(!!window.history.state?.sheet)
+    window.addEventListener('popstate', onPop)
+    return () => window.removeEventListener('popstate', onPop)
+  }, [])
+  const openSheet = () => {
+    window.history.pushState({ sheet: 1 }, '')
+    setSheet(true)
+  }
+  const closeSheet = useCallback(() => {
+    if (window.history.state?.sheet) window.history.back()
+    else setSheet(false)
+  }, [])
+
+  // Status bar colour follows the phone's light or dark setting, like the page itself.
+  useEffect(() => {
+    const mq = window.matchMedia('(prefers-color-scheme: light)')
+    const meta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]')
+    const apply = () => meta?.setAttribute('content', mq.matches ? '#F6F2EA' : '#1A1A1A')
+    apply()
+    mq.addEventListener('change', apply)
+    return () => mq.removeEventListener('change', apply)
+  }, [])
 
   const visibleGroups = useMemo(
     () =>
@@ -143,11 +177,15 @@ export default function Guest() {
 
   const list = (c: Category) => {
     const items = (view.byCat.get(c.id) ?? []).filter((i) => matches(i, q))
-    if (c.layout === 'hero') return items.map((i) => <HeroCard key={i.id} item={i} lang={lang} now={now} />)
+    if (c.layout === 'hero')
+      return items.map((i) => <HeroCard key={i.id} item={i} lang={lang} now={now} action={<AddControl item={i} lang={lang} cart={cart} />} />)
     return (
       <div className="list">
         {items.map((i) => (
-          <DishCard key={i.id} item={i} lang={lang} now={now} open={open.has(i.id)} onToggle={() => toggle(i.id)} />
+          <div className="card-wrap" key={i.id}>
+            <DishCard item={i} lang={lang} now={now} open={open.has(i.id)} onToggle={() => toggle(i.id)} addable={canOrder(i)} />
+            <AddControl item={i} lang={lang} cart={cart} />
+          </div>
         ))}
       </div>
     )
@@ -322,6 +360,8 @@ export default function Guest() {
           )}
         </footer>
       </main>
+      <CartBar cart={cart} items={orderable} lang={lang} now={now} onOpen={openSheet} />
+      {sheet && <OrderSheet cart={cart} items={orderable} lang={lang} now={now} onClose={closeSheet} />}
     </div>
   )
 }

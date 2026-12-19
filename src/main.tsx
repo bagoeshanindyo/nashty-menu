@@ -10,6 +10,8 @@ const Qr = lazy(() => import('./qr/Qr'))
 const path = window.location.pathname
 const isAdmin = path === '/admin' || path.startsWith('/admin/')
 const isQr = path === '/qr' || path === '/qr/'
+// Only the guest menu follows the phone's light/dark setting; the dashboard and QR page stay as they are.
+if (!isAdmin && !isQr) document.documentElement.classList.add('auto-theme')
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, type ReactNode } from 'react'
 import { IconChevronDown, IconClock, IconFlame, IconFlameFilled, IconStar, IconX } from '@tabler/icons-react'
 import { rp, savePct } from '../lib/format'
 import { T } from '../lib/i18n'
@@ -78,7 +78,7 @@ function heatText(item: Item): { lv: number; text: string } | null {
   return { lv: b, text: a === b ? `Level ${a}` : `Level ${a}-${b}` }
 }
 
-export function DishCard({ item, lang, now, open, onToggle }: { item: Item; lang: Lang; now: number; open?: boolean; onToggle?: () => void }) {
+export function DishCard({ item, lang, now, open, onToggle, addable }: { item: Item; lang: Lang; now: number; open?: boolean; onToggle?: () => void; addable?: boolean }) {
   const L = T[lang]
   const so = !item.available
   const name = pick(item, 'name', lang) || item.name_id
@@ -89,7 +89,7 @@ export function DishCard({ item, lang, now, open, onToggle }: { item: Item; lang
   const placeholder = desc?.startsWith('[')
   return (
     <article
-      className={`card${item.featured ? ' featured' : ''}${so ? ' so' : ''}${open ? ' open' : ''}`}
+      className={`card${item.featured ? ' featured' : ''}${so ? ' so' : ''}${open ? ' open' : ''}${addable ? ' has-add' : ''}`}
       role="button"
       tabIndex={0}
       aria-expanded={!!open}
@@ -142,7 +142,7 @@ export function DishCard({ item, lang, now, open, onToggle }: { item: Item; lang
   )
 }
 
-export function HeroCard({ item, lang, now }: { item: Item; lang: Lang; now: number }) {
+export function HeroCard({ item, lang, now, action }: { item: Item; lang: Lang; now: number; action?: ReactNode }) {
   const L = T[lang]
   const so = !item.available
   const name = pick(item, 'name', lang) || item.name_id
@@ -167,6 +167,7 @@ export function HeroCard({ item, lang, now }: { item: Item; lang: Lang; now: num
         <h3 className="dn">{name}</h3>
         {pick(item, 'options', lang) && <p className="opt">{pick(item, 'options', lang)}</p>}
         {pick(item, 'desc', lang) && <p className="dd">{pick(item, 'desc', lang)}</p>}
+        {action}
       </div>
       <div className="hpr">
         {promo != null ? (
