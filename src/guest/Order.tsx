@@ -261,7 +261,7 @@ export function OrderSheet({ cart, items, lang, now, onClose }: { cart: Cart; it
             <label className="co-lbl" htmlFor="co-name">{L.name}</label>
             <input
               id="co-name" ref={nameRef} className={`co-in${nameErr ? ' err' : ''}`} type="text" autoComplete="given-name" maxLength={40}
-              placeholder={L.namePh} value={name} aria-invalid={nameErr} aria-describedby="co-name-hint"
+              value={name} aria-invalid={nameErr} aria-describedby="co-name-hint"
               onChange={(e) => { setName(e.target.value); setNameErr(false) }}
             />
             <p className={`co-hint${nameErr ? ' err' : ''}`} id="co-name-hint">{nameErr ? L.nameErr : L.nameHint}</p>
