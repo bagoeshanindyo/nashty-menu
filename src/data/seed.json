@@ -278,7 +278,153 @@
    "image_url": null,
    "include_in_new_menu": null,
    "available": true,
-   "is_visible": true
+   "is_visible": true,
+   "modifiers": [
+    {
+     "id": "level",
+     "name_id": "Level pedas",
+     "name_en": "Heat level",
+     "min": 1,
+     "max": 1,
+     "options": [
+      {
+       "id": "chill",
+       "name_id": "Tidak pedas",
+       "name_en": "Not spicy",
+       "price": 0
+      },
+      {
+       "id": "mild",
+       "name_id": "Sedang",
+       "name_en": "Medium",
+       "price": 0
+      },
+      {
+       "id": "hot",
+       "name_id": "Pedas",
+       "name_en": "Spicy",
+       "price": 0
+      }
+     ]
+    },
+    {
+     "id": "sauce",
+     "name_id": "Saus cocol",
+     "name_en": "Dipping sauce",
+     "min": 1,
+     "max": 1,
+     "options": [
+      {
+       "id": "cheez",
+       "name_id": "Cheez Sauce",
+       "name_en": "Cheez Sauce",
+       "price": 0
+      },
+      {
+       "id": "aioli",
+       "name_id": "Aioli Garlic",
+       "name_en": "Aioli Garlic",
+       "price": 0
+      },
+      {
+       "id": "dabomb",
+       "name_id": "Dabomb Mayo",
+       "name_en": "Dabomb Mayo",
+       "price": 0
+      },
+      {
+       "id": "gravy",
+       "name_id": "Gravy Sauce",
+       "name_en": "Gravy Sauce",
+       "price": 0
+      },
+      {
+       "id": "bbq",
+       "name_id": "Smokey BBQ",
+       "name_en": "Smokey BBQ",
+       "price": 0
+      },
+      {
+       "id": "tartar",
+       "name_id": "Tartar Sauce",
+       "name_en": "Tartar Sauce",
+       "price": 0
+      }
+     ]
+    },
+    {
+     "id": "cut",
+     "name_id": "Bagian ayam",
+     "name_en": "Chicken cut",
+     "min": 1,
+     "max": 1,
+     "options": [
+      {
+       "id": "tender",
+       "name_id": "Tender (dada)",
+       "name_en": "Tender (breast)",
+       "price": 0
+      },
+      {
+       "id": "thigh",
+       "name_id": "Thigh (paha)",
+       "name_en": "Thigh",
+       "price": 0
+      },
+      {
+       "id": "wings",
+       "name_id": "Wings (sayap)",
+       "name_en": "Wings",
+       "price": 0
+      }
+     ]
+    },
+    {
+     "id": "rice",
+     "name_id": "Nasi",
+     "name_en": "Rice",
+     "min": 1,
+     "max": 1,
+     "options": [
+      {
+       "id": "aromatic",
+       "name_id": "Aromatic Rice",
+       "name_en": "Aromatic Rice",
+       "price": 0
+      },
+      {
+       "id": "cajun",
+       "name_id": "Cajun Rice",
+       "name_en": "Cajun Rice",
+       "price": 5000
+      }
+     ]
+    },
+    {
+     "id": "size",
+     "name_id": "Ukuran",
+     "name_en": "Size",
+     "min": 1,
+     "max": 1,
+     "options": [
+      {
+       "id": "l",
+       "name_id": "L (150gr)",
+       "name_en": "L (150gr)",
+       "price": 0
+      },
+      {
+       "id": "xl",
+       "name_id": "XL (230gr)",
+       "name_en": "XL (230gr)",
+       "price": 20000,
+       "not_with": [
+        "cut.wings"
+       ]
+      }
+     ]
+    }
+   ]
   },
   {
    "id": "28904411-7715-42f4-a9a0-a586b101d592",
@@ -309,7 +455,153 @@
    "image_url": null,
    "include_in_new_menu": null,
    "available": true,
-   "is_visible": true
+   "is_visible": true,
+   "modifiers": [
+    {
+     "id": "level",
+     "name_id": "Level pedas",
+     "name_en": "Heat level",
+     "min": 1,
+     "max": 1,
+     "options": [
+      {
+       "id": "chill",
+       "name_id": "Tidak pedas",
+       "name_en": "Not spicy",
+       "price": 0
+      },
+      {
+       "id": "mild",
+       "name_id": "Sedang",
+       "name_en": "Medium",
+       "price": 0
+      },
+      {
+       "id": "hot",
+       "name_id": "Pedas",
+       "name_en": "Spicy",
+       "price": 0
+      }
+     ]
+    },
+    {
+     "id": "sauce",
+     "name_id": "Saus cocol",
+     "name_en": "Dipping sauce",
+     "min": 1,
+     "max": 1,
+     "options": [
+      {
+       "id": "cheez",
+       "name_id": "Cheez Sauce",
+       "name_en": "Cheez Sauce",
+       "price": 0
+      },
+      {
+       "id": "aioli",
+       "name_id": "Aioli Garlic",
+       "name_en": "Aioli Garlic",
+       "price": 0
+      },
+      {
+       "id": "dabomb",
+       "name_id": "Dabomb Mayo",
+       "name_en": "Dabomb Mayo",
+       "price": 0
+      },
+      {
+       "id": "gravy",
+       "name_id": "Gravy Sauce",
+       "name_en": "Gravy Sauce",
+       "price": 0
+      },
+      {
+       "id": "bbq",
+       "name_id": "Smokey BBQ",
+       "name_en": "Smokey BBQ",
+       "price": 0
+      },
+      {
+       "id": "tartar",
+       "name_id": "Tartar Sauce",
+       "name_en": "Tartar Sauce",
+       "price": 0
+      }
+     ]
+    },
+    {
+     "id": "cut",
+     "name_id": "Bagian ayam",
+     "name_en": "Chicken cut",
+     "min": 1,
+     "max": 1,
+     "options": [
+      {
+       "id": "tender",
+       "name_id": "Tender (dada)",
+       "name_en": "Tender (breast)",
+       "price": 0
+      },
+      {
+       "id": "thigh",
+       "name_id": "Thigh (paha)",
+       "name_en": "Thigh",
+       "price": 0
+      },
+      {
+       "id": "wings",
+       "name_id": "Wings (sayap)",
+       "name_en": "Wings",
+       "price": 0
+      }
+     ]
+    },
+    {
+     "id": "fries",
+     "name_id": "Kentang",
+     "name_en": "Fries",
+     "min": 1,
+     "max": 1,
+     "options": [
+      {
+       "id": "basic",
+       "name_id": "Basic Fries",
+       "name_en": "Basic Fries",
+       "price": 0
+      },
+      {
+       "id": "majestical",
+       "name_id": "Majestical Fries",
+       "name_en": "Majestical Fries",
+       "price": 0
+      }
+     ]
+    },
+    {
+     "id": "size",
+     "name_id": "Ukuran",
+     "name_en": "Size",
+     "min": 1,
+     "max": 1,
+     "options": [
+      {
+       "id": "l",
+       "name_id": "L (150gr)",
+       "name_en": "L (150gr)",
+       "price": 0
+      },
+      {
+       "id": "xl",
+       "name_id": "XL (230gr)",
+       "name_en": "XL (230gr)",
+       "price": 20000,
+       "not_with": [
+        "cut.wings"
+       ]
+      }
+     ]
+    }
+   ]
   },
   {
    "id": "d21ba069-bca2-473b-aa0f-d1a8b55cdb92",
@@ -338,7 +630,63 @@
    "image_url": null,
    "include_in_new_menu": null,
    "available": true,
-   "is_visible": true
+   "is_visible": true,
+   "modifiers": [
+    {
+     "id": "level",
+     "name_id": "Level pedas",
+     "name_en": "Heat level",
+     "min": 1,
+     "max": 1,
+     "options": [
+      {
+       "id": "chill",
+       "name_id": "Tidak pedas",
+       "name_en": "Not spicy",
+       "price": 0
+      },
+      {
+       "id": "mild",
+       "name_id": "Sedang",
+       "name_en": "Medium",
+       "price": 0
+      },
+      {
+       "id": "hot",
+       "name_id": "Pedas",
+       "name_en": "Spicy",
+       "price": 0
+      }
+     ]
+    },
+    {
+     "id": "sauce",
+     "name_id": "Saus",
+     "name_en": "Sauce",
+     "min": 1,
+     "max": 1,
+     "options": [
+      {
+       "id": "gravy",
+       "name_id": "Gravy Sauce",
+       "name_en": "Gravy Sauce",
+       "price": 0
+      },
+      {
+       "id": "bbq",
+       "name_id": "Smokey BBQ",
+       "name_en": "Smokey BBQ",
+       "price": 0
+      },
+      {
+       "id": "tartar",
+       "name_id": "Tartar Sauce",
+       "name_en": "Tartar Sauce",
+       "price": 0
+      }
+     ]
+    }
+   ]
   },
   {
    "id": "fc25d1de-86c7-476b-a588-dad0380cbfe7",
@@ -367,7 +715,51 @@
    "image_url": null,
    "include_in_new_menu": null,
    "available": true,
-   "is_visible": true
+   "is_visible": true,
+   "modifiers": [
+    {
+     "id": "cut",
+     "name_id": "Bagian ayam",
+     "name_en": "Chicken cut",
+     "min": 1,
+     "max": 1,
+     "options": [
+      {
+       "id": "tender",
+       "name_id": "Tender (dada)",
+       "name_en": "Tender (breast)",
+       "price": 0
+      },
+      {
+       "id": "thigh",
+       "name_id": "Thigh (paha)",
+       "name_en": "Thigh",
+       "price": 0
+      }
+     ]
+    },
+    {
+     "id": "carb",
+     "name_id": "Karbo",
+     "name_en": "Carbs",
+     "min": 1,
+     "max": 1,
+     "options": [
+      {
+       "id": "rice",
+       "name_id": "Aromatic Rice",
+       "name_en": "Aromatic Rice",
+       "price": 0
+      },
+      {
+       "id": "fries",
+       "name_id": "Basic Fries",
+       "name_en": "Basic Fries",
+       "price": 0
+      }
+     ]
+    }
+   ]
   },
   {
    "id": "b4f622d6-5bf9-42ae-a033-4eed902406d2",
@@ -396,7 +788,51 @@
    "image_url": null,
    "include_in_new_menu": null,
    "available": true,
-   "is_visible": true
+   "is_visible": true,
+   "modifiers": [
+    {
+     "id": "cut",
+     "name_id": "Bagian ayam",
+     "name_en": "Chicken cut",
+     "min": 1,
+     "max": 1,
+     "options": [
+      {
+       "id": "tender",
+       "name_id": "Tender (dada)",
+       "name_en": "Tender (breast)",
+       "price": 0
+      },
+      {
+       "id": "thigh",
+       "name_id": "Thigh (paha)",
+       "name_en": "Thigh",
+       "price": 0
+      }
+     ]
+    },
+    {
+     "id": "carb",
+     "name_id": "Karbo",
+     "name_en": "Carbs",
+     "min": 1,
+     "max": 1,
+     "options": [
+      {
+       "id": "rice",
+       "name_id": "Aromatic Rice",
+       "name_en": "Aromatic Rice",
+       "price": 0
+      },
+      {
+       "id": "fries",
+       "name_id": "Basic Fries",
+       "name_en": "Basic Fries",
+       "price": 0
+      }
+     ]
+    }
+   ]
   },
   {
    "id": "47314964-b9e6-427c-a97a-b2f447ffe7ea",
@@ -454,7 +890,57 @@
    "image_url": null,
    "include_in_new_menu": null,
    "available": true,
-   "is_visible": true
+   "is_visible": true,
+   "modifiers": [
+    {
+     "id": "level",
+     "name_id": "Level pedas",
+     "name_en": "Heat level",
+     "min": 1,
+     "max": 1,
+     "options": [
+      {
+       "id": "chill",
+       "name_id": "Tidak pedas",
+       "name_en": "Not spicy",
+       "price": 0
+      },
+      {
+       "id": "mild",
+       "name_id": "Sedang",
+       "name_en": "Medium",
+       "price": 0
+      },
+      {
+       "id": "hot",
+       "name_id": "Pedas",
+       "name_en": "Spicy",
+       "price": 0
+      }
+     ]
+    },
+    {
+     "id": "cut",
+     "name_id": "Bagian ayam",
+     "name_en": "Chicken cut",
+     "min": 1,
+     "max": 1,
+     "options": [
+      {
+       "id": "tender",
+       "name_id": "Tender (dada)",
+       "name_en": "Tender (breast)",
+       "price": 0
+      },
+      {
+       "id": "thigh",
+       "name_id": "Thigh (paha)",
+       "name_en": "Thigh",
+       "price": 0
+      }
+     ]
+    }
+   ]
   },
   {
    "id": "d941fc08-c83e-43d9-a3ef-712c7f835b82",
@@ -483,7 +969,36 @@
    "image_url": null,
    "include_in_new_menu": null,
    "available": true,
-   "is_visible": true
+   "is_visible": true,
+   "modifiers": [
+    {
+     "id": "level",
+     "name_id": "Level pedas",
+     "name_en": "Heat level",
+     "min": 1,
+     "max": 1,
+     "options": [
+      {
+       "id": "chill",
+       "name_id": "Tidak pedas",
+       "name_en": "Not spicy",
+       "price": 0
+      },
+      {
+       "id": "mild",
+       "name_id": "Sedang",
+       "name_en": "Medium",
+       "price": 0
+      },
+      {
+       "id": "hot",
+       "name_id": "Pedas",
+       "name_en": "Spicy",
+       "price": 0
+      }
+     ]
+    }
+   ]
   },
   {
    "id": "da21c5e1-7270-4f60-a13b-e2c3877e2f7d",
@@ -521,7 +1036,147 @@
    "image_url": null,
    "include_in_new_menu": null,
    "available": true,
-   "is_visible": true
+   "is_visible": true,
+   "modifiers": [
+    {
+     "id": "level",
+     "name_id": "Level pedas",
+     "name_en": "Heat level",
+     "min": 1,
+     "max": 1,
+     "options": [
+      {
+       "id": "chill",
+       "name_id": "Tidak pedas",
+       "name_en": "Not spicy",
+       "price": 0
+      },
+      {
+       "id": "mild",
+       "name_id": "Sedang",
+       "name_en": "Medium",
+       "price": 0
+      },
+      {
+       "id": "hot",
+       "name_id": "Pedas",
+       "name_en": "Spicy",
+       "price": 0
+      }
+     ]
+    },
+    {
+     "id": "sauce",
+     "name_id": "Saus cocol 1",
+     "name_en": "Dipping sauce 1",
+     "min": 1,
+     "max": 1,
+     "options": [
+      {
+       "id": "cheez",
+       "name_id": "Cheez Sauce",
+       "name_en": "Cheez Sauce",
+       "price": 0
+      },
+      {
+       "id": "aioli",
+       "name_id": "Aioli Garlic",
+       "name_en": "Aioli Garlic",
+       "price": 0
+      },
+      {
+       "id": "dabomb",
+       "name_id": "Dabomb Mayo",
+       "name_en": "Dabomb Mayo",
+       "price": 0
+      },
+      {
+       "id": "gravy",
+       "name_id": "Gravy Sauce",
+       "name_en": "Gravy Sauce",
+       "price": 0
+      },
+      {
+       "id": "bbq",
+       "name_id": "Smokey BBQ",
+       "name_en": "Smokey BBQ",
+       "price": 0
+      },
+      {
+       "id": "tartar",
+       "name_id": "Tartar Sauce",
+       "name_en": "Tartar Sauce",
+       "price": 0
+      }
+     ]
+    },
+    {
+     "id": "sauce2",
+     "name_id": "Saus cocol 2",
+     "name_en": "Dipping sauce 2",
+     "min": 1,
+     "max": 1,
+     "options": [
+      {
+       "id": "cheez",
+       "name_id": "Cheez Sauce",
+       "name_en": "Cheez Sauce",
+       "price": 0
+      },
+      {
+       "id": "aioli",
+       "name_id": "Aioli Garlic",
+       "name_en": "Aioli Garlic",
+       "price": 0
+      },
+      {
+       "id": "dabomb",
+       "name_id": "Dabomb Mayo",
+       "name_en": "Dabomb Mayo",
+       "price": 0
+      },
+      {
+       "id": "gravy",
+       "name_id": "Gravy Sauce",
+       "name_en": "Gravy Sauce",
+       "price": 0
+      },
+      {
+       "id": "bbq",
+       "name_id": "Smokey BBQ",
+       "name_en": "Smokey BBQ",
+       "price": 0
+      },
+      {
+       "id": "tartar",
+       "name_id": "Tartar Sauce",
+       "name_en": "Tartar Sauce",
+       "price": 0
+      }
+     ]
+    },
+    {
+     "id": "fries",
+     "name_id": "Kentang",
+     "name_en": "Fries",
+     "min": 1,
+     "max": 1,
+     "options": [
+      {
+       "id": "basic",
+       "name_id": "Basic Fries",
+       "name_en": "Basic Fries",
+       "price": 0
+      },
+      {
+       "id": "majestical",
+       "name_id": "Majestical Fries",
+       "name_en": "Majestical Fries",
+       "price": 0
+      }
+     ]
+    }
+   ]
   },
   {
    "id": "ac743f51-f244-4ce2-ab76-fbe8328ba128",
@@ -550,7 +1205,174 @@
    "image_url": null,
    "include_in_new_menu": null,
    "available": true,
-   "is_visible": true
+   "is_visible": true,
+   "modifiers": [
+    {
+     "id": "choice",
+     "name_id": "Pilihan",
+     "name_en": "Choice",
+     "min": 1,
+     "max": 1,
+     "options": [
+      {
+       "id": "burger",
+       "name_id": "Nashville Burger",
+       "name_en": "Nashville Burger",
+       "price": 0
+      },
+      {
+       "id": "sandwich",
+       "name_id": "2 Chicken Sandwich",
+       "name_en": "2 Chicken Sandwich",
+       "price": 0
+      },
+      {
+       "id": "wings",
+       "name_id": "5 pcs Wings",
+       "name_en": "5 pcs wings",
+       "price": 0
+      }
+     ]
+    },
+    {
+     "id": "level",
+     "name_id": "Level pedas",
+     "name_en": "Heat level",
+     "min": 1,
+     "max": 1,
+     "options": [
+      {
+       "id": "chill",
+       "name_id": "Tidak pedas",
+       "name_en": "Not spicy",
+       "price": 0
+      },
+      {
+       "id": "mild",
+       "name_id": "Sedang",
+       "name_en": "Medium",
+       "price": 0
+      },
+      {
+       "id": "hot",
+       "name_id": "Pedas",
+       "name_en": "Spicy",
+       "price": 0
+      }
+     ]
+    },
+    {
+     "id": "sauce",
+     "name_id": "Saus cocol 1",
+     "name_en": "Dipping sauce 1",
+     "min": 1,
+     "max": 1,
+     "options": [
+      {
+       "id": "cheez",
+       "name_id": "Cheez Sauce",
+       "name_en": "Cheez Sauce",
+       "price": 0
+      },
+      {
+       "id": "aioli",
+       "name_id": "Aioli Garlic",
+       "name_en": "Aioli Garlic",
+       "price": 0
+      },
+      {
+       "id": "dabomb",
+       "name_id": "Dabomb Mayo",
+       "name_en": "Dabomb Mayo",
+       "price": 0
+      },
+      {
+       "id": "gravy",
+       "name_id": "Gravy Sauce",
+       "name_en": "Gravy Sauce",
+       "price": 0
+      },
+      {
+       "id": "bbq",
+       "name_id": "Smokey BBQ",
+       "name_en": "Smokey BBQ",
+       "price": 0
+      },
+      {
+       "id": "tartar",
+       "name_id": "Tartar Sauce",
+       "name_en": "Tartar Sauce",
+       "price": 0
+      }
+     ]
+    },
+    {
+     "id": "sauce2",
+     "name_id": "Saus cocol 2",
+     "name_en": "Dipping sauce 2",
+     "min": 1,
+     "max": 1,
+     "options": [
+      {
+       "id": "cheez",
+       "name_id": "Cheez Sauce",
+       "name_en": "Cheez Sauce",
+       "price": 0
+      },
+      {
+       "id": "aioli",
+       "name_id": "Aioli Garlic",
+       "name_en": "Aioli Garlic",
+       "price": 0
+      },
+      {
+       "id": "dabomb",
+       "name_id": "Dabomb Mayo",
+       "name_en": "Dabomb Mayo",
+       "price": 0
+      },
+      {
+       "id": "gravy",
+       "name_id": "Gravy Sauce",
+       "name_en": "Gravy Sauce",
+       "price": 0
+      },
+      {
+       "id": "bbq",
+       "name_id": "Smokey BBQ",
+       "name_en": "Smokey BBQ",
+       "price": 0
+      },
+      {
+       "id": "tartar",
+       "name_id": "Tartar Sauce",
+       "name_en": "Tartar Sauce",
+       "price": 0
+      }
+     ]
+    },
+    {
+     "id": "fries",
+     "name_id": "Kentang",
+     "name_en": "Fries",
+     "min": 1,
+     "max": 1,
+     "options": [
+      {
+       "id": "basic",
+       "name_id": "Basic Fries",
+       "name_en": "Basic Fries",
+       "price": 0
+      },
+      {
+       "id": "majestical",
+       "name_id": "Majestical Fries",
+       "name_en": "Majestical Fries",
+       "price": 0
+      }
+     ]
+    }
+   ]
   },
   {
    "id": "5e1e979e-72bc-4545-a2ad-c430a8462f9a",
@@ -588,7 +1410,36 @@
    "image_url": null,
    "include_in_new_menu": null,
    "available": true,
-   "is_visible": true
+   "is_visible": true,
+   "modifiers": [
+    {
+     "id": "level",
+     "name_id": "Level pedas",
+     "name_en": "Heat level",
+     "min": 1,
+     "max": 1,
+     "options": [
+      {
+       "id": "chill",
+       "name_id": "Tidak pedas",
+       "name_en": "Not spicy",
+       "price": 0
+      },
+      {
+       "id": "mild",
+       "name_id": "Sedang",
+       "name_en": "Medium",
+       "price": 0
+      },
+      {
+       "id": "hot",
+       "name_id": "Pedas",
+       "name_en": "Spicy",
+       "price": 0
+      }
+     ]
+    }
+   ]
   },
   {
    "id": "48035fa4-76f1-40f8-a08e-5f2ec4f8ccc2",
@@ -626,7 +1477,36 @@
    "image_url": null,
    "include_in_new_menu": null,
    "available": true,
-   "is_visible": true
+   "is_visible": true,
+   "modifiers": [
+    {
+     "id": "level",
+     "name_id": "Level pedas",
+     "name_en": "Heat level",
+     "min": 1,
+     "max": 1,
+     "options": [
+      {
+       "id": "chill",
+       "name_id": "Tidak pedas",
+       "name_en": "Not spicy",
+       "price": 0
+      },
+      {
+       "id": "mild",
+       "name_id": "Sedang",
+       "name_en": "Medium",
+       "price": 0
+      },
+      {
+       "id": "hot",
+       "name_id": "Pedas",
+       "name_en": "Spicy",
+       "price": 0
+      }
+     ]
+    }
+   ]
   },
   {
    "id": "1adfc3f2-816d-414f-a066-3822412bbd42",
@@ -655,7 +1535,81 @@
    "image_url": null,
    "include_in_new_menu": null,
    "available": true,
-   "is_visible": true
+   "is_visible": true,
+   "modifiers": [
+    {
+     "id": "level",
+     "name_id": "Level pedas",
+     "name_en": "Heat level",
+     "min": 1,
+     "max": 1,
+     "options": [
+      {
+       "id": "chill",
+       "name_id": "Tidak pedas",
+       "name_en": "Not spicy",
+       "price": 0
+      },
+      {
+       "id": "mild",
+       "name_id": "Sedang",
+       "name_en": "Medium",
+       "price": 0
+      },
+      {
+       "id": "hot",
+       "name_id": "Pedas",
+       "name_en": "Spicy",
+       "price": 0
+      }
+     ]
+    },
+    {
+     "id": "sauce",
+     "name_id": "Saus cocol",
+     "name_en": "Dipping sauce",
+     "min": 1,
+     "max": 1,
+     "options": [
+      {
+       "id": "cheez",
+       "name_id": "Cheez Sauce",
+       "name_en": "Cheez Sauce",
+       "price": 0
+      },
+      {
+       "id": "aioli",
+       "name_id": "Aioli Garlic",
+       "name_en": "Aioli Garlic",
+       "price": 0
+      },
+      {
+       "id": "dabomb",
+       "name_id": "Dabomb Mayo",
+       "name_en": "Dabomb Mayo",
+       "price": 0
+      },
+      {
+       "id": "gravy",
+       "name_id": "Gravy Sauce",
+       "name_en": "Gravy Sauce",
+       "price": 0
+      },
+      {
+       "id": "bbq",
+       "name_id": "Smokey BBQ",
+       "name_en": "Smokey BBQ",
+       "price": 0
+      },
+      {
+       "id": "tartar",
+       "name_id": "Tartar Sauce",
+       "name_en": "Tartar Sauce",
+       "price": 0
+      }
+     ]
+    }
+   ]
   },
   {
    "id": "70302154-62db-4781-ab63-a7922eb82c64",
@@ -684,7 +1638,57 @@
    "image_url": null,
    "include_in_new_menu": null,
    "available": true,
-   "is_visible": true
+   "is_visible": true,
+   "modifiers": [
+    {
+     "id": "level",
+     "name_id": "Level pedas",
+     "name_en": "Heat level",
+     "min": 1,
+     "max": 1,
+     "options": [
+      {
+       "id": "chill",
+       "name_id": "Tidak pedas",
+       "name_en": "Not spicy",
+       "price": 0
+      },
+      {
+       "id": "mild",
+       "name_id": "Sedang",
+       "name_en": "Medium",
+       "price": 0
+      },
+      {
+       "id": "hot",
+       "name_id": "Pedas",
+       "name_en": "Spicy",
+       "price": 0
+      }
+     ]
+    },
+    {
+     "id": "addfries",
+     "name_id": "Tambah fries",
+     "name_en": "Add fries",
+     "min": 0,
+     "max": 1,
+     "options": [
+      {
+       "id": "basic",
+       "name_id": "Basic Fries",
+       "name_en": "Basic Fries",
+       "price": 10000
+      },
+      {
+       "id": "majestical",
+       "name_id": "Majestical Fries",
+       "name_en": "Majestical Fries",
+       "price": 10000
+      }
+     ]
+    }
+   ]
   },
   {
    "id": "28e5dcea-388f-4d75-acc2-0e31556fc9b8",
@@ -713,7 +1717,57 @@
    "image_url": null,
    "include_in_new_menu": null,
    "available": true,
-   "is_visible": true
+   "is_visible": true,
+   "modifiers": [
+    {
+     "id": "level",
+     "name_id": "Level pedas",
+     "name_en": "Heat level",
+     "min": 1,
+     "max": 1,
+     "options": [
+      {
+       "id": "chill",
+       "name_id": "Tidak pedas",
+       "name_en": "Not spicy",
+       "price": 0
+      },
+      {
+       "id": "mild",
+       "name_id": "Sedang",
+       "name_en": "Medium",
+       "price": 0
+      },
+      {
+       "id": "hot",
+       "name_id": "Pedas",
+       "name_en": "Spicy",
+       "price": 0
+      }
+     ]
+    },
+    {
+     "id": "addfries",
+     "name_id": "Tambah fries",
+     "name_en": "Add fries",
+     "min": 0,
+     "max": 1,
+     "options": [
+      {
+       "id": "basic",
+       "name_id": "Basic Fries",
+       "name_en": "Basic Fries",
+       "price": 10000
+      },
+      {
+       "id": "majestical",
+       "name_id": "Majestical Fries",
+       "name_en": "Majestical Fries",
+       "price": 10000
+      }
+     ]
+    }
+   ]
   },
   {
    "id": "92fcb27c-22fb-4fec-ad77-4efbced531cc",
@@ -742,7 +1796,30 @@
    "image_url": null,
    "include_in_new_menu": null,
    "available": true,
-   "is_visible": true
+   "is_visible": true,
+   "modifiers": [
+    {
+     "id": "addfries",
+     "name_id": "Tambah fries",
+     "name_en": "Add fries",
+     "min": 0,
+     "max": 1,
+     "options": [
+      {
+       "id": "basic",
+       "name_id": "Basic Fries",
+       "name_en": "Basic Fries",
+       "price": 10000
+      },
+      {
+       "id": "majestical",
+       "name_id": "Majestical Fries",
+       "name_en": "Majestical Fries",
+       "price": 10000
+      }
+     ]
+    }
+   ]
   },
   {
    "id": "5ebadb7b-5512-4f24-a3ba-fa117cd27ce0",
@@ -771,7 +1848,30 @@
    "image_url": null,
    "include_in_new_menu": null,
    "available": true,
-   "is_visible": true
+   "is_visible": true,
+   "modifiers": [
+    {
+     "id": "addfries",
+     "name_id": "Tambah fries",
+     "name_en": "Add fries",
+     "min": 0,
+     "max": 1,
+     "options": [
+      {
+       "id": "basic",
+       "name_id": "Basic Fries",
+       "name_en": "Basic Fries",
+       "price": 10000
+      },
+      {
+       "id": "majestical",
+       "name_id": "Majestical Fries",
+       "name_en": "Majestical Fries",
+       "price": 10000
+      }
+     ]
+    }
+   ]
   },
   {
    "id": "a50ca025-ed98-4fce-aaa5-39dceda5b0af",
@@ -800,7 +1900,57 @@
    "image_url": null,
    "include_in_new_menu": null,
    "available": true,
-   "is_visible": true
+   "is_visible": true,
+   "modifiers": [
+    {
+     "id": "level",
+     "name_id": "Level pedas",
+     "name_en": "Heat level",
+     "min": 1,
+     "max": 1,
+     "options": [
+      {
+       "id": "chill",
+       "name_id": "Tidak pedas",
+       "name_en": "Not spicy",
+       "price": 0
+      },
+      {
+       "id": "mild",
+       "name_id": "Sedang",
+       "name_en": "Medium",
+       "price": 0
+      },
+      {
+       "id": "hot",
+       "name_id": "Pedas",
+       "name_en": "Spicy",
+       "price": 0
+      }
+     ]
+    },
+    {
+     "id": "addfries",
+     "name_id": "Tambah fries",
+     "name_en": "Add fries",
+     "min": 0,
+     "max": 1,
+     "options": [
+      {
+       "id": "basic",
+       "name_id": "Basic Fries",
+       "name_en": "Basic Fries",
+       "price": 10000
+      },
+      {
+       "id": "majestical",
+       "name_id": "Majestical Fries",
+       "name_en": "Majestical Fries",
+       "price": 10000
+      }
+     ]
+    }
+   ]
   },
   {
    "id": "d28ed981-528f-4bb9-a86c-42b85d68bfdb",
@@ -815,11 +1965,15 @@
    "sizes": [
     {
      "label": "Single",
-     "price": 75000
+     "price": 75000,
+     "desc_id": "1 beef patty, 1 keju cheddar",
+     "desc_en": "1 beef patty, 1 cheddar"
     },
     {
      "label": "Prime",
-     "price": 85000
+     "price": 85000,
+     "desc_id": "2 beef patty, 2 keju cheddar",
+     "desc_en": "2 beef patties, 2 cheddar"
     }
    ],
    "price_wings": null,
@@ -838,7 +1992,30 @@
    "image_url": null,
    "include_in_new_menu": null,
    "available": true,
-   "is_visible": true
+   "is_visible": true,
+   "modifiers": [
+    {
+     "id": "addfries",
+     "name_id": "Tambah fries",
+     "name_en": "Add fries",
+     "min": 0,
+     "max": 1,
+     "options": [
+      {
+       "id": "basic",
+       "name_id": "Basic Fries",
+       "name_en": "Basic Fries",
+       "price": 10000
+      },
+      {
+       "id": "majestical",
+       "name_id": "Majestical Fries",
+       "name_en": "Majestical Fries",
+       "price": 10000
+      }
+     ]
+    }
+   ]
   },
   {
    "id": "e5bb979d-50fb-4b60-a013-238514103cc0",
@@ -876,7 +2053,42 @@
    "image_url": null,
    "include_in_new_menu": null,
    "available": true,
-   "is_visible": true
+   "is_visible": true,
+   "modifiers": [
+    {
+     "id": "sauce",
+     "name_id": "Saus cocol",
+     "name_en": "Dipping sauce",
+     "min": 1,
+     "max": 1,
+     "options": [
+      {
+       "id": "aioli",
+       "name_id": "Aioli Garlic",
+       "name_en": "Aioli Garlic",
+       "price": 0
+      },
+      {
+       "id": "dabomb",
+       "name_id": "Dabomb Mayo",
+       "name_en": "Dabomb Mayo",
+       "price": 0
+      },
+      {
+       "id": "gravy",
+       "name_id": "Gravy Sauce",
+       "name_en": "Gravy Sauce",
+       "price": 0
+      },
+      {
+       "id": "bbq",
+       "name_id": "Smokey BBQ",
+       "name_en": "Smokey BBQ",
+       "price": 0
+      }
+     ]
+    }
+   ]
   },
   {
    "id": "0339c3dd-fe37-43bd-a716-0e656e116d80",
@@ -1291,7 +2503,34 @@
    "image_url": null,
    "include_in_new_menu": null,
    "available": true,
-   "is_visible": true
+   "is_visible": true,
+   "modifiers": [
+    {
+     "id": "choice",
+     "name_id": "Pilihan",
+     "name_en": "Choice",
+     "min": 1,
+     "max": 1,
+     "options": [
+      {
+       "id": "donut",
+       "name_id": "Donut",
+       "name_en": "Donut",
+       "price": 0,
+       "desc_id": "11 pcs donut",
+       "desc_en": "11 donuts"
+      },
+      {
+       "id": "ubi",
+       "name_id": "Bola Ubi",
+       "name_en": "Sweet potato balls",
+       "price": 0,
+       "desc_id": "8 pcs bola ubi",
+       "desc_en": "8 sweet potato balls"
+      }
+     ]
+    }
+   ]
   },
   {
    "id": "e8eeab96-e72f-48f6-aa99-70abe58ba0a6",
@@ -2045,7 +3284,30 @@
    "image_url": null,
    "include_in_new_menu": null,
    "available": true,
-   "is_visible": true
+   "is_visible": true,
+   "modifiers": [
+    {
+     "id": "flavor",
+     "name_id": "Rasa",
+     "name_en": "Flavour",
+     "min": 1,
+     "max": 1,
+     "options": [
+      {
+       "id": "lemonade",
+       "name_id": "Traditional Lemonade",
+       "name_en": "Traditional Lemonade",
+       "price": 0
+      },
+      {
+       "id": "blood",
+       "name_id": "Blood Orange",
+       "name_en": "Blood Orange",
+       "price": 0
+      }
+     ]
+    }
+   ]
   },
   {
    "id": "a2a75e21-eaef-4af2-a2e3-20aa72d0453f",
