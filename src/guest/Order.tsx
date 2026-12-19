@@ -300,6 +300,16 @@ export function OrderSheet({ cart, items, lang, now, onClose }: { cart: Cart; it
                       </span>
                     </button>
                   ))}
+                {ONLINE_PAYMENT !== 'off' && (
+                  <button type="button" className="co-opt co-pay co-soon" disabled>
+                    <span className="co-dot" aria-hidden="true" />
+                    <span className="co-pt">
+                      <b>{L.payLink}</b>
+                      <span>{L.payLinkSub}</span>
+                    </span>
+                    <em className="co-badge">{L.soon}</em>
+                  </button>
+                )}
               </div>
             </fieldset>
           </div>
