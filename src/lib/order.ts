@@ -163,6 +163,8 @@ export interface PlacedOrder {
   lines: PricedLine[]
   total: number
   notes: string
+  // How the guest paid, as staff read it in the message: 'QRIS' for now, more methods later.
+  payVia: string
 }
 
 // The message the guest sends to the outlet's WhatsApp. Always Indonesian: it is read by the staff.
@@ -172,7 +174,7 @@ export function waMessage(o: PlacedOrder): string {
     `No: ${o.code}`,
     `Nama: ${o.name}`,
     `Tipe: ${o.mode === 'pickup' ? `Bawa pulang, siap ± ${o.ready} (${o.minutes} menit)` : 'Makan di sini'}`,
-    `Bayar: QRIS ${rupiah(o.total)}, kata pelanggan sudah dibayar. Cek mutasi dulu sebelum dimasak (bukti bayar menyusul di chat ini)`,
+    `Bayar: PAID - ${o.payVia}`,
     '',
     ...o.lines.flatMap((l) => [`${l.qty}x ${l.nameId} = ${rupiah(l.total)}`, ...l.extrasId.map((e) => `   - ${e}`)]),
   ]

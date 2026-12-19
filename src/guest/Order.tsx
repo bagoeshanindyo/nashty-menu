@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import {
-  IconArrowLeft, IconBrandWhatsapp, IconCheck, IconDownload, IconInfoCircle, IconMinus, IconPlus, IconShoppingBag,
+  IconArrowLeft, IconBrandWhatsapp, IconCheck, IconDownload, IconInfoCircle, IconMinus, IconPlus, IconShoppingBag, IconTrash,
 } from '@tabler/icons-react'
 import { LINKS, QRIS_PAYLOAD } from '../config'
 import { rp } from '../lib/format'
@@ -141,6 +141,8 @@ export function OrderSheet({ cart, items, lang, now, onClose }: { cart: Cart; it
   const [plainQr, setPlainQr] = useState(false)
   const [order, setOrder] = useState<PlacedOrder | null>(null)
   const [sent, setSent] = useState(false)
+  // Emptying the cart takes two taps, so a stray tap doesn't lose the order.
+  const [sure, setSure] = useState(false)
   const headRef = useRef<HTMLHeadingElement>(null)
   const nameRef = useRef<HTMLInputElement>(null)
 
@@ -194,7 +196,7 @@ export function OrderSheet({ cart, items, lang, now, onClose }: { cart: Cart; it
     }
     setOrder({
       code: orderCode(), name: n, mode, minutes: pickMin, ready: readyAt(pickMin),
-      lines, total, notes: notes.trim().slice(0, 300),
+      lines, total, notes: notes.trim().slice(0, 300), payVia: 'QRIS',
     })
     setSent(false)
     setStep('pay')
@@ -219,6 +221,15 @@ export function OrderSheet({ cart, items, lang, now, onClose }: { cart: Cart; it
           <IconArrowLeft size={20} stroke={2} aria-hidden="true" />
         </button>
         <h2 className="co-title" id="co-title" tabIndex={-1} ref={headRef}>{title}</h2>
+        {step === 'cart' && lines.length > 0 && (
+          <button
+            type="button" className={`co-clear${sure ? ' sure' : ''}`}
+            onClick={() => (sure ? (cart.clear(), setSure(false)) : setSure(true))} onBlur={() => setSure(false)}
+          >
+            <IconTrash size={16} stroke={1.8} aria-hidden="true" />
+            {sure ? L.clearSure : L.clearCart}
+          </button>
+        )}
       </div>
 
       {step === 'cart' && (
