@@ -127,6 +127,87 @@ begin
   insert into pg_temp.results values ('change log records who', n >= 2 and who = 'Owner Test', n || ' entries by ' || who);
 end $$;
 
+-- ---------------------------------------------------------------------------
+-- Online orders
+-- ---------------------------------------------------------------------------
+\set NASI_ORDER '''[{"item_id":"9f7bd5c3-f79f-4bfd-a163-aeb893fac23c","size":null,"mods":["level.hot","sauce.dabomb","cut.thigh","rice.cajun","size.xl"],"qty":2,"unit":1}]'''
+select pg_temp.t('guest cannot read orders', 'anon', null, 'select * from public.orders', false);
+select pg_temp.t('guest cannot insert an order directly', 'anon', null, 'insert into public.orders(name, mode, pay_method, status, lines, total) values (''x'', ''dine'', ''qris'', ''new'', ''[]'', 1000)', false);
+select pg_temp.t('guest places an order', 'anon', null, format('select public.place_order(''Tes'', ''pickup'', 30, ''qris'', %L::jsonb, null)', :NASI_ORDER), true);
+select pg_temp.t('guest cannot pay at the cashier for take away', 'anon', null, format('select public.place_order(''Tes'', ''pickup'', 30, ''cashier'', %L::jsonb, null)', :NASI_ORDER), false);
+select pg_temp.t('guest cannot order 11 of a dish', 'anon', null, format('select public.place_order(''Tes'', ''dine'', null, ''qris'', %L::jsonb, null)', replace(:NASI_ORDER, '"qty":2', '"qty":11')), false);
+select pg_temp.t('guest cannot skip a required option', 'anon', null, format('select public.place_order(''Tes'', ''dine'', null, ''qris'', %L::jsonb, null)', replace(:NASI_ORDER, '"level.hot",', '')), false);
+select pg_temp.t('guest cannot pick XL with wings', 'anon', null, format('select public.place_order(''Tes'', ''dine'', null, ''qris'', %L::jsonb, null)', replace(:NASI_ORDER, 'cut.thigh', 'cut.wings')), false);
+do $$
+declare blocked boolean := false;
+begin
+  update public.menu_items set available = false where id = '9f7bd5c3-f79f-4bfd-a163-aeb893fac23c';
+  perform set_config('request.jwt.claim.sub', '', true);
+  set local role anon;
+  begin
+    perform public.place_order('Tes', 'dine', null, 'qris', '[{"item_id":"9f7bd5c3-f79f-4bfd-a163-aeb893fac23c","size":null,"mods":["level.hot","sauce.dabomb","cut.thigh","rice.cajun","size.l"],"qty":1}]', null);
+  exception when others then blocked := true;
+  end;
+  reset role;
+  update public.menu_items set available = true where id = '9f7bd5c3-f79f-4bfd-a163-aeb893fac23c';
+  insert into pg_temp.results values ('guest cannot order a sold-out dish', blocked, case when blocked then 'blocked' else 'allowed' end);
+end $$;
+select pg_temp.t('guest cannot call order_action', 'anon', null, 'select public.order_action(gen_random_uuid(), ''accept'')', false);
+
+-- End to end: prices come from the menu, numbers count up per day, only Operator moves orders on.
+do $$
+declare r jsonb; r2 jsonb; expect int; code1 text; code2 text; oid uuid; st text; ok_owner boolean := false;
+  ok_direct boolean := false; rc jsonb; n int;
+begin
+  select (price + 5000 + 20000) * 2 into expect from public.menu_items where id = '9f7bd5c3-f79f-4bfd-a163-aeb893fac23c';
+  perform set_config('request.jwt.claim.sub', '', true);
+  set local role anon;
+  r := public.place_order('Rina', 'pickup', 30, 'qris',
+    '[{"item_id":"9f7bd5c3-f79f-4bfd-a163-aeb893fac23c","size":null,"mods":["level.hot","sauce.dabomb","cut.thigh","rice.cajun","size.xl"],"qty":2,"unit":1,"total":1}]', 'saus dipisah');
+  r2 := public.place_order('Bagus', 'dine', null, 'cashier',
+    '[{"item_id":"9f7bd5c3-f79f-4bfd-a163-aeb893fac23c","size":null,"mods":["level.mild","sauce.bbq","cut.tender","rice.aromatic","size.l"],"qty":1}]', null);
+  code1 := public.claim_paid((r->>'token')::uuid);
+  code2 := r2->>'code';
+  rc := public.get_receipt((r->>'token')::uuid);
+  reset role;
+  insert into pg_temp.results values ('order total comes from the menu, not the phone', (r->>'total')::int = expect, (r->>'total') || ' vs ' || expect);
+  insert into pg_temp.results values ('QRIS order has no number until claimed paid', r->>'code' is null and code1 is not null, coalesce(r->>'code', 'null') || ' -> ' || coalesce(code1, 'null'));
+  insert into pg_temp.results values ('ticket numbers are date-based and count up', code2 ~ '^\d{6}-001$' and code1 ~ '^\d{6}-002$', code2 || ', ' || code1);
+  insert into pg_temp.results values ('guest sees own receipt waiting for the cashier', rc->>'state' = 'waiting' and rc->>'code' = code1, coalesce(rc->>'state', 'none'));
+  insert into pg_temp.results values ('wrong token shows no receipt', public.get_receipt(gen_random_uuid()) is null, 'ok');
+
+  select id into oid from public.orders where code = code1;
+  perform set_config('request.jwt.claim.sub', '00000000-0000-4000-a000-000000000001', true);
+  set local role authenticated;
+  begin perform public.order_action(oid, 'accept'); exception when others then ok_owner := true; end;
+  begin update public.orders set status = 'accepted' where id = oid; get diagnostics n = row_count; ok_direct := n = 0;
+  exception when others then ok_direct := true; end;
+  select count(*) into n from public.orders where status = 'pending';
+  reset role;
+  insert into pg_temp.results values ('owner cannot accept orders (operator only)', ok_owner, case when ok_owner then 'blocked' else 'allowed' end);
+  insert into pg_temp.results values ('staff cannot change an order directly', ok_direct, case when ok_direct then 'blocked' else 'allowed' end);
+  insert into pg_temp.results values ('staff do not see unclaimed QRIS orders', n = 0, n || ' visible');
+
+  perform set_config('request.jwt.claim.sub', '00000000-0000-4000-a000-000000000002', true);
+  set local role authenticated;
+  perform public.order_action(oid, 'accept');
+  perform public.order_action(oid, 'ready');
+  perform public.order_action(oid, 'done');
+  select status into st from public.orders where id = oid;
+  reset role;
+  insert into pg_temp.results values ('operator accepts, marks ready and done', st = 'done', st);
+  insert into pg_temp.results values ('receipt shows paid once accepted', public.get_receipt((r->>'token')::uuid)->>'state' = 'paid', 'ok');
+
+  perform set_config('request.jwt.claim.sub', '00000000-0000-4000-a000-000000000002', true);
+  set local role authenticated;
+  select id into oid from public.orders where code = code2;
+  begin perform public.order_action(oid, 'reject', ''); st := 'no error'; exception when others then st := 'needs reason'; end;
+  perform public.order_action(oid, 'reject', 'Tamu pergi');
+  reset role;
+  insert into pg_temp.results values ('reject needs a reason', st = 'needs reason', st);
+  insert into pg_temp.results values ('operator rejects with a reason', (select status = 'rejected' and reject_reason = 'Tamu pergi' from public.orders where id = oid), 'ok');
+end $$;
+
 \pset tuples_only off
 select case when ok then 'PASS' else 'FAIL' end as result, name, detail from pg_temp.results;
 select count(*) filter (where ok) as passed, count(*) filter (where not ok) as failed from pg_temp.results;

@@ -5,6 +5,7 @@ import { hasBackend } from '../lib/env'
 import { readJSON, remove, writeJSON } from '../lib/storage'
 import { db, fetchVersion, loadAll, type AdminData, type Staff } from './api'
 import Login from './Login'
+import { OrdersContext, unlockSound, useOrderFeed } from './orders'
 import { AdminContext, Toast, type Ctx, type ToastMsg } from './ui'
 import './admin.css'
 
@@ -16,12 +17,15 @@ const MerchTab = lazy(() => import('./MerchTab'))
 const EditMerch = lazy(() => import('./EditMerch'))
 const More = lazy(() => import('./More'))
 const Help = lazy(() => import('./Help'))
+const OrdersList = lazy(() => import('./Orders').then((m) => ({ default: m.OrdersList })))
+const OrderDetail = lazy(() => import('./Orders').then((m) => ({ default: m.OrderDetail })))
+const OrdersReport = lazy(() => import('./Orders').then((m) => ({ default: m.OrdersReport })))
 
 const LOGIN_AT = 'nashty-admin-login-at'
 const MAX_SESSION_MS = 30 * 24 * 3_600_000
 
 function useRoute(): string {
-  const read = () => window.location.hash.replace(/^#\/?/, '') || 'menu'
+  const read = () => window.location.hash.replace(/^#\/?/, '') || 'pesanan'
   const [r, setR] = useState(read)
   useEffect(() => {
     const on = () => {
@@ -202,6 +206,18 @@ export default function Admin() {
     }
   }, [me, data, online, now, reload, toast, logout])
 
+  // Orders are watched on every tab, so the chime and the count work wherever the cashier is.
+  const feed = useOrderFeed(hasBackend && !!me)
+  const waiting = feed.waiting
+  useEffect(() => {
+    document.title = waiting > 0 ? `(${waiting}) Pesanan baru · Nashty` : 'Dashboard Nashty Menu'
+  }, [waiting])
+  // Phones allow sound only after a tap on the page.
+  useEffect(() => {
+    window.addEventListener('pointerdown', unlockSound)
+    return () => window.removeEventListener('pointerdown', unlockSound)
+  }, [])
+
   if (!hasBackend)
     return (
       <Center>
@@ -248,7 +264,9 @@ export default function Admin() {
   const [path] = route.split('?')
   const [name, arg] = path.split('/')
   let screen: ReactNode
-  if (name === 'edit') screen = <EditItem key={arg ?? 'new'} id={arg ?? 'new'} />
+  if (name === 'pesanan') screen = arg === 'laporan' ? <OrdersReport /> : <OrdersList tab={arg === 'selesai' ? 'done' : 'run'} />
+  else if (name === 'order' && arg) screen = <OrderDetail id={arg} />
+  else if (name === 'edit') screen = <EditItem key={arg ?? 'new'} id={arg ?? 'new'} />
   else if (name === 'highlight') screen = <Highlight />
   else if (name === 'kategori') screen = <Categories />
   else if (name === 'merch' && arg) screen = <EditMerch key={arg} id={arg} />
@@ -259,6 +277,7 @@ export default function Admin() {
 
   return (
     <AdminContext.Provider value={ctx}>
+      <OrdersContext.Provider value={feed}>
       <div className="page admin">
         <Suspense
           fallback={
@@ -271,6 +290,7 @@ export default function Admin() {
         </Suspense>
         {toastMsg && <Toast msg={toastMsg} onClose={() => setToastMsg(null)} />}
       </div>
+      </OrdersContext.Provider>
     </AdminContext.Provider>
   )
 }

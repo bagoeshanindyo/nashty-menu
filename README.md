@@ -21,7 +21,7 @@ Digital menu for Nashty Hot Chicken (Galaxy, Bekasi Selatan): a guest menu opene
 | `src/admin` | Dashboard staf: saklar Habis, edit menu, foto, Highlight, promo, kategori, merch, tempat sampah, riwayat, akun. |
 | `src/qr` | Halaman QR "Scan untuk lihat menu". |
 | `src/config.ts` | Pengaturan yang mungkin kamu ubah: mode menu habis, jam buka, alamat, link, alamat QR. |
-| `supabase/migrations` | SQL database: `001_schema.sql` (tabel dan keamanan), `002_seed.sql` (61 menu), `003_storage.sql` (tempat foto), `004_lock_functions.sql` (mengunci fungsi internal), `005_menu_revision.sql` (revisi menu Desember 2026), `006_price_list_sync.sql` (sinkron dengan sheet Price List), `007_vanilla_milkshake_price.sql` dan `008_modifiers.sql` (pilihan pesanan: level, saus, bagian ayam, tambahan). |
+| `supabase/migrations` | SQL database: `001_schema.sql` (tabel dan keamanan), `002_seed.sql` (61 menu), `003_storage.sql` (tempat foto), `004_lock_functions.sql` (mengunci fungsi internal), `005_menu_revision.sql` (revisi menu Desember 2026), `006_price_list_sync.sql` (sinkron dengan sheet Price List), `007_vanilla_milkshake_price.sql`, `008_modifiers.sql` (pilihan pesanan: level, saus, bagian ayam, tambahan) dan `009_orders.sql` (pesanan, nomor pesanan, struk). |
 | `tests/local` | Tes keamanan database dan tes "staf ceroboh" di browser. |
 | `design` | Wireframe dan mockup yang sudah disetujui. |
 
@@ -39,6 +39,7 @@ Teknologi: React, TypeScript, Vite, Supabase (database, login, foto), Cloudflare
    6. `supabase/migrations/006_price_list_sync.sql`
    7. `supabase/migrations/007_vanilla_milkshake_price.sql`
    8. `supabase/migrations/008_modifiers.sql`
+   9. `supabase/migrations/009_orders.sql`
 3. Buka **Authentication, Sign In / Providers**. Matikan **Allow new users to sign up** (hanya Owner yang menambah staf).
 4. Buka **Authentication, URL Configuration**. Isi **Site URL** dengan `https://nashty-menu.pages.dev` dan tambahkan `https://nashty-menu.pages.dev/admin` ke **Redirect URLs** (untuk link "Lupa password").
 5. Hapus isi tempat sampah otomatis setelah 30 hari: buka **Database, Extensions**, aktifkan `pg_cron`, lalu jalankan di SQL Editor:
@@ -136,6 +137,8 @@ Kalau nanti pakai domain sendiri, ubah `SITE_URL` di `src/config.ts` lalu cetak 
 | Ubah harga normal, nama, deskripsi | Ya | Tidak |
 | Tambah, sembunyikan, hapus menu | Ya | Tidak |
 | Kategori, akun staf, riwayat perubahan | Ya | Tidak |
+| Lihat pesanan dan laporan | Ya | Ya |
+| Proses pesanan (terima, sudah bayar, siap, selesai, tolak) | Tidak | Ya |
 
 Aturan ini dijaga di database, bukan hanya dengan menyembunyikan tombol. Batas promo operator bisa diubah Owner di tabel `app_settings` (`operator_promo_min_pct`).
 
@@ -147,9 +150,20 @@ Aturan ini dijaga di database, bukan hanya dengan menyembunyikan tombol. Batas p
 - Isian yang belum disimpan tersimpan di HP (aman kalau tab tertutup atau internet putus).
 - Kalau dua orang mengedit menu yang sama, yang menyimpan kedua diberi tahu dan tidak menimpa.
 
+### Pesanan
+
+1. Tamu memilih menu, lalu **Kirim pesanan**. Harga dihitung ulang di database dari menu, bukan dari HP tamu.
+2. **QRIS** (wajib untuk bawa pulang): pesanan baru muncul di dashboard setelah tamu menekan **Saya sudah bayar**. Cek dulu pembayaran di aplikasi BCA sebelum menekan **Terima**.
+3. **Bayar di kasir** (khusus makan di sini): pesanan langsung muncul sebagai **Belum bayar**. Terima pembayaran, lalu tekan **Sudah bayar**.
+4. Nomor pesanan memakai tanggal, misalnya `201226-001`, dan mulai lagi dari 001 setiap hari (waktu Jakarta).
+5. Tamu tetap mengirim pesanan lewat WhatsApp (tanpa link). Tamu juga mendapat halaman struk `/struk/?t=...`.
+6. Di dashboard, tab **Pesanan**: Berjalan, Selesai, Laporan. Ada bunyi saat pesanan baru masuk (tap layar sekali dulu) dan saklar **Layar tetap aktif**.
+7. Status **Siap** hanya untuk staf (tidak terlihat oleh tamu) dan dipakai untuk menghitung lama penyajian di laporan.
+8. Laporan bisa dipilih periodenya dan diunduh sebagai CSV.
+
 ### Tes lokal
 
-Tes keamanan database (Postgres 16 lokal, 59 tes):
+Tes keamanan database (Postgres 16 lokal, 85 tes):
 
 ```bash
 bash tests/local/run.sh
@@ -169,7 +183,7 @@ Tes "staf ceroboh" di browser memakai pengganti Supabase lokal (Postgres + [Post
 | `src/admin` | Staff dashboard: sold-out switch, dish editing, photos, Highlight, promos, categories, merch, trash, change history, accounts. |
 | `src/qr` | "Scan to see the menu" QR page. |
 | `src/config.ts` | Settings you may change: sold-out mode, opening hours, address, links, QR address. |
-| `supabase/migrations` | Database SQL: `001_schema.sql` (tables and security), `002_seed.sql` (61 dishes), `003_storage.sql` (photo storage), `004_lock_functions.sql` (locks internal functions), `005_menu_revision.sql` (December 2026 menu revision), `006_price_list_sync.sql` (synced with the Price List sheet), `007_vanilla_milkshake_price.sql` and `008_modifiers.sql` (order options: heat level, sauce, chicken cut, add-ons). |
+| `supabase/migrations` | Database SQL: `001_schema.sql` (tables and security), `002_seed.sql` (61 dishes), `003_storage.sql` (photo storage), `004_lock_functions.sql` (locks internal functions), `005_menu_revision.sql` (December 2026 menu revision), `006_price_list_sync.sql` (synced with the Price List sheet), `007_vanilla_milkshake_price.sql`, `008_modifiers.sql` (order options: heat level, sauce, chicken cut, add-ons) and `009_orders.sql` (orders, order numbers, receipts). |
 | `tests/local` | Database security tests and in-browser "careless staff" tests. |
 | `design` | The approved wireframe and mockup. |
 
@@ -187,6 +201,7 @@ Stack: React, TypeScript, Vite, Supabase (database, login, photos), Cloudflare P
    6. `supabase/migrations/006_price_list_sync.sql`
    7. `supabase/migrations/007_vanilla_milkshake_price.sql`
    8. `supabase/migrations/008_modifiers.sql`
+   9. `supabase/migrations/009_orders.sql`
 3. Open **Authentication, Sign In / Providers** and turn off **Allow new users to sign up** (only the Owner adds staff).
 4. Open **Authentication, URL Configuration**. Set **Site URL** to `https://nashty-menu.pages.dev` and add `https://nashty-menu.pages.dev/admin` to **Redirect URLs** (for "forgot password" links).
 5. Empty the trash automatically after 30 days: in **Database, Extensions** enable `pg_cron`, then run in the SQL Editor:
@@ -284,6 +299,8 @@ If you move to your own domain later, change `SITE_URL` in `src/config.ts` and p
 | Change normal price, name, description | Yes | No |
 | Add, hide, delete dishes | Yes | No |
 | Categories, staff accounts, change history | Yes | No |
+| View orders and reports | Yes | Yes |
+| Process orders (accept, paid, ready, done, reject) | No | Yes |
 
 These rules are enforced in the database, not only by hiding buttons. The Owner can change the operator promo limit in the `app_settings` table (`operator_promo_min_pct`).
 
@@ -295,9 +312,20 @@ These rules are enforced in the database, not only by hiding buttons. The Owner 
 - Unsaved edits are kept on the phone (safe if the tab closes or the internet drops).
 - If two people edit the same dish, the second save is stopped with a message instead of overwriting.
 
+### Orders
+
+1. The guest picks dishes and taps **Kirim pesanan**. Prices are recalculated in the database from the menu, not taken from the phone.
+2. **QRIS** (required for take away): the order appears on the dashboard only after the guest taps **I've paid**. Check the payment in the BCA app before tapping **Terima**.
+3. **Pay at the cashier** (dine-in only): the order appears at once as **Belum bayar**. Take the payment, then tap **Sudah bayar**.
+4. Order numbers use the date, for example `201226-001`, and restart at 001 every day (Jakarta time).
+5. The guest still sends the order by WhatsApp (no link in the message) and gets a receipt page at `/struk/?t=...`.
+6. In the dashboard, the **Pesanan** tab has Berjalan, Selesai and Laporan. A chime plays for new orders (tap the screen once first), and there is a **Layar tetap aktif** switch.
+7. The **Siap** status is for staff only (guests do not see it) and is used to time orders in the report.
+8. The report has selectable periods and downloads as CSV.
+
 ### Local tests
 
-Database security tests (local Postgres 16, 59 tests):
+Database security tests (local Postgres 16, 85 tests):
 
 ```bash
 bash tests/local/run.sh

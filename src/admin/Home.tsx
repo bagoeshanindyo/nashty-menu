@@ -8,6 +8,7 @@ import { quickSet } from './actions'
 import { Confirm, Lock, Nav, OfflineBar, Switch, TopBar, useAdmin } from './ui'
 
 const RULES: [string, boolean][] = [
+  ['Proses pesanan (terima, siap, selesai, tolak)', true],
   ['Saklar Tersedia / Habis', true],
   ['Upload / ganti foto', true],
   ['Pilih Highlight', true],

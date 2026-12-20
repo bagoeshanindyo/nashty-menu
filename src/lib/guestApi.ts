@@ -57,3 +57,78 @@ export async function watchVersion(onChange: () => void): Promise<() => void> {
     client.removeChannel(channel)
   }
 }
+
+// ---------------------------------------------------------------------------
+// Online orders. The guest can only call these three database functions; prices are worked out there.
+// ---------------------------------------------------------------------------
+export interface ServerLine {
+  item_id: string
+  size: string | null
+  mods: string[]
+  qty: number
+  unit: number
+  total: number
+  name_id: string
+  name_en: string
+  extras_id: string[]
+  extras_en: string[]
+}
+
+export interface Placed {
+  token: string
+  code: string | null
+  status: 'pending' | 'unpaid'
+  lines: ServerLine[]
+  total: number
+}
+
+export interface Receipt {
+  code: string
+  name: string
+  mode: 'dine' | 'pickup'
+  pickup_minutes: number | null
+  pay_method: 'qris' | 'cashier'
+  lines: ServerLine[]
+  total: number
+  notes: string | null
+  placed_at: string
+  accepted_at: string | null
+  state: 'waiting' | 'unpaid' | 'paid' | 'rejected'
+}
+
+// Thrown with the database's own (Indonesian) message, or null when the phone could not reach it.
+export class OrderError extends Error {
+  constructor(public serverMsg: string | null) {
+    super(serverMsg ?? 'network')
+  }
+}
+
+async function rpc<T>(fn: string, body: Record<string, unknown>): Promise<T> {
+  let res: Response
+  try {
+    res = await fetch(`${SUPABASE_URL}/rest/v1/rpc/${fn}`, {
+      method: 'POST',
+      headers: { ...KEY_HEADERS, 'Content-Type': 'application/json' },
+      body: JSON.stringify(body),
+      cache: 'no-store',
+    })
+  } catch {
+    throw new OrderError(null)
+  }
+  if (!res.ok) {
+    const err = (await res.json().catch(() => null)) as { message?: string } | null
+    throw new OrderError(err?.message ?? null)
+  }
+  return (await res.json()) as T
+}
+
+export const placeOrder = (o: {
+  name: string; mode: 'dine' | 'pickup'; minutes: number | null; pay: 'qris' | 'cashier'
+  lines: { item_id: string; size: string | null; mods: string[]; qty: number }[]; notes: string
+}) => rpc<Placed>('place_order', {
+  p_name: o.name, p_mode: o.mode, p_minutes: o.minutes, p_pay: o.pay, p_lines: o.lines, p_notes: o.notes || null,
+})
+
+export const claimPaid = (token: string) => rpc<string>('claim_paid', { p_token: token })
+
+export const getReceipt = (token: string) => rpc<Receipt | null>('get_receipt', { p_token: token })

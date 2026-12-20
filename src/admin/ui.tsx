@@ -1,8 +1,9 @@
 import { createContext, useContext, useState, type ReactNode } from 'react'
 import {
-  IconAlertTriangle, IconArrowLeft, IconCheck, IconHelp, IconHistory, IconList, IconLock, IconPencil, IconShirt, IconStar, IconWifiOff,
+  IconAlertTriangle, IconArrowLeft, IconCheck, IconHelp, IconHistory, IconList, IconLock, IconPencil, IconReceipt, IconShirt, IconStar, IconWifiOff,
 } from '@tabler/icons-react'
 import type { AdminData, Role, Staff } from './api'
+import { useOrders } from './orders'
 
 export interface ToastMsg {
   text: string
@@ -92,6 +93,7 @@ export function Switch({ on, onChange, onLabel = 'Tersedia', offLabel = 'Habis',
 }
 
 const TABS = [
+  { key: 'pesanan', label: 'Pesanan', Icon: IconReceipt },
   { key: 'menu', label: 'Menu', Icon: IconList },
   { key: 'highlight', label: 'Highlight', Icon: IconStar },
   { key: 'kategori', label: 'Kategori', Icon: IconPencil },
@@ -101,6 +103,7 @@ const TABS = [
 
 export function Nav({ on }: { on: string }) {
   const { isOwner } = useAdmin()
+  const { waiting } = useOrders()
   return (
     <nav className="nav" aria-label="Menu dashboard">
       {TABS.map(({ key, label, Icon }) => {
@@ -110,6 +113,7 @@ export function Nav({ on }: { on: string }) {
           <a key={key} href={`#/${key}`} className={`${key === on ? 'on' : ''}${lock ? ' lock' : ''}`} aria-current={key === on ? 'page' : undefined}>
             <I size={22} stroke={1.6} aria-hidden="true" />
             {label}
+            {key === 'pesanan' && waiting > 0 && <span className="nav-bd" aria-label={`${waiting} pesanan menunggu`}>{waiting}</span>}
           </a>
         )
       })}

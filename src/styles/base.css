@@ -254,6 +254,28 @@ img{display:block;max-width:100%}
 .co-steps{padding-left:22px;display:flex;flex-direction:column;gap:6px;font-size:14px;line-height:1.45;color:var(--tx2)}
 .co-link{border:none;background:none;padding:0;color:var(--o);font:inherit;font-weight:700;text-decoration:underline;cursor:pointer;min-height:24px}
 .co-qr{display:flex;flex-direction:column;align-items:center;gap:8px;background:#fff;color:#080808;border-radius:var(--r-card);padding:12px 18px 16px;text-align:center;font-size:13px;font-weight:600}
+.rc-page{max-width:480px;margin:0 auto;padding:20px 16px 40px;min-height:100vh}
+.rc-msg{text-align:center;color:var(--mu);margin-top:40vh}
+.rc{background:var(--s2);border:1px solid var(--bw2);border-radius:var(--r-card);padding:20px 16px}
+.rc h1{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:26px;text-transform:uppercase;text-align:center;line-height:1.1}
+.rc-s{font-size:13px;color:var(--mu);text-align:center;line-height:1.5;margin-top:4px}
+.rc-left{text-align:left}
+.rc-no{font-size:28px;text-align:center;margin-top:12px}
+.rc-paid{display:block;width:max-content;margin:12px auto 0;border:2px solid var(--ok,#17773f);color:var(--ok,#17773f);font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:24px;letter-spacing:1px;padding:0 16px;border-radius:8px}
+.rc-wait{margin-top:12px;text-align:center;font-size:14px;line-height:1.45;border-radius:var(--r-sm);padding:10px 12px;background:rgba(255,107,0,.1);border:1px solid var(--bo);color:var(--o)}
+.rc hr{border:none;border-top:1px dashed var(--bw2);margin:14px 0}
+.rc-line{display:flex;justify-content:space-between;gap:12px;padding:6px 0;font-size:15px}
+.rc-line div{min-width:0}
+.rc-line b{font-weight:600;display:block}
+.rc-line span{font-size:12px;color:var(--mu);display:block;margin-top:2px}
+.rc-line em{font-style:normal;white-space:nowrap}
+.rc-tot{display:flex;justify-content:space-between;align-items:baseline;font-weight:700;font-size:16px}
+.rc-tot b{font-size:20px}
+.co-ticket{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;background:var(--s2);border:1px solid var(--bw);border-radius:var(--r-card);padding:16px 12px}
+.co-ticket span{font-size:12px;color:var(--mu)}
+.co-ticket b{font-size:30px;font-weight:500;letter-spacing:.5px}
+.co-rc{display:flex;justify-content:space-between;align-items:center;min-height:48px;padding:0 14px;background:var(--s2);border:1px solid var(--bw2);border-radius:var(--r-sm);font-weight:700;font-size:15px;text-decoration:none}
+.co-rc .tabler-icon{color:var(--o)}
 .co-ok{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;padding:8px 0 6px}
 .co-ok p{font-size:14px;line-height:1.45;color:var(--tx2);max-width:320px}
 .co-okic{width:64px;height:64px;border-radius:50%;background:rgba(255,107,0,.12);border:2px solid var(--bo);color:var(--o);display:flex;align-items:center;justify-content:center}

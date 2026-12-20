@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import {
-  IconArrowLeft, IconBrandWhatsapp, IconCheck, IconDownload, IconInfoCircle, IconMinus, IconPlus, IconShoppingBag, IconTrash,
+  IconArrowLeft, IconArrowRight, IconBrandWhatsapp, IconDownload, IconInfoCircle, IconMinus, IconPlus, IconShoppingBag, IconTrash,
 } from '@tabler/icons-react'
 import { LINKS, QRIS_PAYLOAD } from '../config'
 import { rp } from '../lib/format'
@@ -8,9 +8,10 @@ import { T, type Strings } from '../lib/i18n'
 import { pick } from '../lib/menu'
 import { qrisWithAmount } from '../lib/qris'
 import {
-  canOrder, lineKey, MAX_QTY, needsChoice, orderCode, orderWindow, pickupSlots, priceLines, readyAt, rupiah, waLink, waMessage,
-  type Mode, type PlacedOrder,
+  canOrder, lineKey, MAX_QTY, needsChoice, orderWindow, pickupSlots, priceLines, readyAt, rupiah, waLink, waMessage,
+  type Mode, type Pay, type PlacedOrder,
 } from '../lib/order'
+import { claimPaid, OrderError, placeOrder } from '../lib/guestApi'
 import { readJSON, writeJSON } from '../lib/storage'
 import type { Item, Lang } from '../lib/types'
 import type { Cart } from './useCart'
@@ -138,6 +139,9 @@ export function OrderSheet({ cart, items, lang, now, onClose }: { cart: Cart; it
   const [nameErr, setNameErr] = useState(false)
   const [mode, setMode] = useState<Mode>('pickup')
   const [minutes, setMinutes] = useState(30)
+  const [payPick, setPayPick] = useState<Pay>('qris')
+  const [busy, setBusy] = useState(false)
+  const [err, setErr] = useState<string | null>(null)
   const [plainQr, setPlainQr] = useState(false)
   const [order, setOrder] = useState<PlacedOrder | null>(null)
   const [sent, setSent] = useState(false)
@@ -154,6 +158,9 @@ export function OrderSheet({ cart, items, lang, now, onClose }: { cart: Cart; it
   const slots = pickupSlots(now)
   const pickMin = slots.includes(minutes) ? minutes : slots[0] ?? minutes
   const atMax = lines.some((l) => cart.qtyOf(l.itemId) >= MAX_QTY)
+  // Paying at the cashier is for dine-in only; take away always pays by QRIS first.
+  const pay: Pay = mode === 'dine' ? payPick : 'qris'
+  const failed = (e: unknown) => setErr(e instanceof OrderError && e.serverMsg ? e.serverMsg : L.orderNet)
 
   useEffect(() => {
     const prev = document.body.style.overflow
@@ -176,12 +183,14 @@ export function OrderSheet({ cart, items, lang, now, onClose }: { cart: Cart; it
   }, [onClose])
 
   const back = () => {
+    setErr(null)
     if (step === 'details') setStep('cart')
     else if (step === 'pay') setStep('details')
     else onClose()
   }
 
-  const submit = () => {
+  const submit = async () => {
+    if (busy) return
     const n = name.trim().slice(0, 40)
     if (!n) {
       setNameErr(true)
@@ -194,12 +203,41 @@ export function OrderSheet({ cart, items, lang, now, onClose }: { cart: Cart; it
       setStep('cart')
       return
     }
-    setOrder({
-      code: orderCode(), name: n, mode, minutes: pickMin, ready: readyAt(pickMin),
-      lines, total, notes: notes.trim().slice(0, 300), payVia: 'QRIS',
-    })
-    setSent(false)
-    setStep('pay')
+    const note = notes.trim().slice(0, 300)
+    setBusy(true)
+    setErr(null)
+    try {
+      const placed = await placeOrder({
+        name: n, mode, minutes: mode === 'pickup' ? pickMin : null, pay, notes: note,
+        lines: lines.map((l) => ({ item_id: l.itemId, size: l.size, mods: l.mods, qty: l.qty })),
+      })
+      setOrder({
+        token: placed.token, code: placed.code, name: n, mode, minutes: pickMin, ready: readyAt(pickMin), pay,
+        lines: placed.lines, total: placed.total, notes: note,
+      })
+      setSent(false)
+      setStep(pay === 'qris' ? 'pay' : 'done')
+    } catch (e) {
+      failed(e)
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  // QRIS: the guest says it is paid. The order now reaches the cashier and gets its number.
+  const claim = async () => {
+    if (!order || busy) return
+    setBusy(true)
+    setErr(null)
+    try {
+      const code = await claimPaid(order.token)
+      setOrder({ ...order, code })
+      setStep('done')
+    } catch (e) {
+      failed(e)
+    } finally {
+      setBusy(false)
+    }
   }
 
   const startOver = () => {
@@ -212,7 +250,7 @@ export function OrderSheet({ cart, items, lang, now, onClose }: { cart: Cart; it
   const title = { cart: L.cart, details: L.checkout, pay: L.payOnlineTitle, done: L.oneMore }[step]
   const text = order ? waMessage(order) : ''
   const qrPayload = step === 'pay' && order ? (plainQr ? QRIS_PAYLOAD : qrisWithAmount(QRIS_PAYLOAD, order.total)) : null
-  const qrUrl = useQrPng(qrPayload, order ? `NASHTY · ${order.code}${plainQr ? '' : ` · ${rupiah(order.total)}`}` : '')
+  const qrUrl = useQrPng(qrPayload, order ? `NASHTY${plainQr ? '' : ` · ${rupiah(order.total)}`}` : '')
 
   return (
     <div className="co" role="dialog" aria-modal="true" aria-labelledby="co-title">
@@ -322,13 +360,22 @@ export function OrderSheet({ cart, items, lang, now, onClose }: { cart: Cart; it
             <fieldset className="co-fs">
               <legend className="co-lbl">{L.payTitle}</legend>
               <div className="co-list">
-                <button type="button" className="co-opt co-pay on" aria-pressed="true">
+                <button type="button" className={`co-opt co-pay${pay === 'qris' ? ' on' : ''}`} aria-pressed={pay === 'qris'} onClick={() => setPayPick('qris')}>
                   <span className="co-dot" aria-hidden="true" />
                   <span className="co-pt">
                     <b>{L.payOnline}</b>
                     <span>{L.payOnlineSub}</span>
                   </span>
                 </button>
+                {mode === 'dine' && (
+                  <button type="button" className={`co-opt co-pay${pay === 'cashier' ? ' on' : ''}`} aria-pressed={pay === 'cashier'} onClick={() => setPayPick('cashier')}>
+                    <span className="co-dot" aria-hidden="true" />
+                    <span className="co-pt">
+                      <b>{L.payCashier}</b>
+                      <span>{L.payCashierSub}</span>
+                    </span>
+                  </button>
+                )}
                 <button type="button" className="co-opt co-pay co-soon" disabled>
                   <span className="co-dot" aria-hidden="true" />
                   <span className="co-pt">
@@ -349,8 +396,9 @@ export function OrderSheet({ cart, items, lang, now, onClose }: { cart: Cart; it
               <span>{count} item · {mode === 'pickup' ? `± ${readyAt(pickMin)}` : L.dine}</span>
               <b>{rupiah(total)}</b>
             </div>
-            <button type="button" className="btn-fire btn-block co-cta" disabled={count === 0} onClick={submit}>
-              {L.pay} {rupiah(total)}
+            {err && <p className="co-hint co-center err" role="alert">{err}</p>}
+            <button type="button" className="btn-fire btn-block co-cta" disabled={count === 0 || busy} onClick={submit}>
+              {busy ? L.sending : pay === 'qris' ? `${L.pay} ${rupiah(total)}` : L.placeOrder}
             </button>
           </div>
         </>
@@ -360,7 +408,7 @@ export function OrderSheet({ cart, items, lang, now, onClose }: { cart: Cart; it
         <>
           <div className="co-body">
             <div className="co-amt">
-              <span>{L.total} · {order.code}</span>
+              <span>{L.total}</span>
               <b>{rupiah(order.total)}</b>
             </div>
             <div className="co-qr">
@@ -372,7 +420,7 @@ export function OrderSheet({ cart, items, lang, now, onClose }: { cart: Cart; it
               <span>{plainQr ? `${L.qrPlain} ${rupiah(order.total)}` : L.qrAmount}</span>
             </div>
             {qrUrl && (
-              <a className="btn-ghost btn-block" href={qrUrl} download={`QRIS-Nashty-${order.code}.png`}>
+              <a className="btn-ghost btn-block" href={qrUrl} download="QRIS-Nashty.png">
                 <IconDownload size={20} stroke={1.8} aria-hidden="true" />
                 {L.saveQr}
               </a>
@@ -390,8 +438,9 @@ export function OrderSheet({ cart, items, lang, now, onClose }: { cart: Cart; it
             </p>
           </div>
           <div className="co-foot">
-            <button type="button" className="btn-fire btn-block co-cta" onClick={() => setStep('done')}>
-              {L.iPaid}
+            {err && <p className="co-hint co-center err" role="alert">{err}</p>}
+            <button type="button" className="btn-fire btn-block co-cta" disabled={busy} onClick={claim}>
+              {busy ? L.sending : L.iPaid}
             </button>
           </div>
         </>
@@ -400,16 +449,30 @@ export function OrderSheet({ cart, items, lang, now, onClose }: { cart: Cart; it
       {step === 'done' && order && (
         <>
           <div className="co-body">
+            <div className="co-ticket">
+              <span>{L.ticket}</span>
+              <b className="mono">{order.code}</b>
+              <span>{L.ticketSub}</span>
+            </div>
             <div className="co-ok">
-              <span className="co-okic"><IconCheck size={30} stroke={2.4} aria-hidden="true" /></span>
               <p>{L.oneMoreSub}</p>
             </div>
             <div className="co-grid">
               <div className="co-kv"><span>{L.calledAs}</span><b className="co-call">{order.name}</b></div>
               <div className="co-kv"><span>{order.mode === 'pickup' ? L.readyAt : L.dine}</span><b className="mono">{order.mode === 'pickup' ? `± ${order.ready}` : L.asap}</b></div>
             </div>
-            <p className="co-paid ok">{L.paidVia}</p>
-            <p className="co-hint co-center">{L.proof}</p>
+            {order.pay === 'qris' ? (
+              <>
+                <p className="co-paid ok">{L.paidVia}</p>
+                <p className="co-hint co-center">{L.proof}</p>
+              </>
+            ) : (
+              <p className="co-paid">{L.unpaidNote} · {rupiah(order.total)}</p>
+            )}
+            <a className="co-rc" href={`/struk/?t=${order.token}`} target="_blank" rel="noopener noreferrer">
+              {L.viewReceipt}
+              <IconArrowRight size={18} stroke={2} aria-hidden="true" />
+            </a>
             <p className="co-lbl">{L.waPreview}</p>
             <div className="co-wa">{text}</div>
           </div>

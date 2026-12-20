@@ -1,5 +1,6 @@
 import { LAST_ORDER_MIN, ORDER_HOURS, ORDER_HOURS_ON, ORDER_WHATSAPP } from '../config'
 import { pick, promoLive } from './menu'
+import type { ServerLine } from './guestApi'
 import type { Item, Lang, ModGroup } from './types'
 
 // One row in the cart: a dish with its size and chosen options ("group.option"). The same dish with
@@ -139,14 +140,6 @@ export function priceLines(lines: CartLine[], items: Map<string, Item>, lang: La
 // 161000 -> "Rp161.000", for totals the cashier reads.
 export const rupiah = (n: number) => 'Rp' + n.toLocaleString('id-ID')
 
-// Short code the cashier and guest can both read out: no 0/O or 1/I.
-export function orderCode(): string {
-  const abc = '23456789ABCDEFGHJKLMNPQRSTUVWXYZ'
-  const bytes = new Uint8Array(4)
-  crypto.getRandomValues(bytes)
-  return 'N-' + Array.from(bytes, (b) => abc[b % abc.length]).join('')
-}
-
 // "14.30" in Jakarta time, minutes from now.
 export function readyAt(minutes: number, now = Date.now()): string {
   return new Intl.DateTimeFormat('id-ID', { timeZone: 'Asia/Jakarta', hour: '2-digit', minute: '2-digit', hour12: false })
@@ -154,29 +147,32 @@ export function readyAt(minutes: number, now = Date.now()): string {
     .replace(':', '.')
 }
 
+export type Pay = 'qris' | 'cashier'
+
+// An order as the database saved it: the ticket number, prices and option text all come from there.
 export interface PlacedOrder {
-  code: string
+  token: string
+  code: string | null
   name: string
   mode: Mode
   minutes: number
   ready: string
-  lines: PricedLine[]
+  pay: Pay
+  lines: ServerLine[]
   total: number
   notes: string
-  // How the guest paid, as staff read it in the message: 'QRIS' for now, more methods later.
-  payVia: string
 }
 
 // The message the guest sends to the outlet's WhatsApp. Always Indonesian: it is read by the staff.
 export function waMessage(o: PlacedOrder): string {
   const rows = [
     '*PESANAN BARU · NASHTY GALAXY*',
-    `No: ${o.code}`,
+    `No: ${o.code ?? '-'}`,
     `Nama: ${o.name}`,
     `Tipe: ${o.mode === 'pickup' ? `Bawa pulang, siap ± ${o.ready} (${o.minutes} menit)` : 'Makan di sini'}`,
-    `Bayar: PAID - ${o.payVia}`,
+    `Bayar: ${o.pay === 'qris' ? 'PAID - QRIS' : 'UNPAID - KASIR'}`,
     '',
-    ...o.lines.flatMap((l) => [`${l.qty}x ${l.nameId} = ${rupiah(l.total)}`, ...l.extrasId.map((e) => `   - ${e}`)]),
+    ...o.lines.flatMap((l) => [`${l.qty}x ${l.name_id} = ${rupiah(l.total)}`, ...l.extras_id.map((e) => `   - ${e}`)]),
   ]
   if (o.notes) rows.push('', `Catatan: ${o.notes}`)
   rows.push('', `*Total: ${rupiah(o.total)}*`)
